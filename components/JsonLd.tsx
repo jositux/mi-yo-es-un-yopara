@@ -1,8 +1,8 @@
 import { EMAIL, OG_IMAGE, SITE_URL, TEASER_MP4, TEASER_POSTER } from '@/lib/data';
 
 const DESC = {
-  es: 'Ensayo audiovisual de Josi Guaimas que cruza animación e imagen real, basado en el poema homónimo de Cristino Bogado. Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas, los apyká, criaturas de madera, reciben el lenguaje y lo transmiten.',
-  en: 'An audiovisual essay by Josi Guaimas combining animation and live action, based on the poem of the same name by Cristino Bogado. Where words blend, skins become territory. Across them, the apyká, wooden creatures, receive language and pass it on.',
+  es: 'Ensayo audiovisual de Josi Guaimas que cruza animación e imagen real, basado en el poema homónimo de Cristino Bogado. Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas circulan los apyká, criaturas de madera que reciben el lenguaje y lo transmiten.',
+  en: 'An audiovisual essay by Josi Guaimas combining animation and live action, based on the poem of the same name by Cristino Bogado. Where words blend, skins become territory. Across them move the apyká, wooden creatures that receive language and pass it on.',
 };
 
 /** Datos estructurados: sitio, personas y la película, en el idioma de la página. */
