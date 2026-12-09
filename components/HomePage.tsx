@@ -209,10 +209,6 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
       </section>
 
 
-      {/* DIVISOR */}
-      <figure className="divider" data-reveal>
-        <img src="/img/stills/criatura-sobre-la-piel.jpg" alt={t.dividerAlt} loading="lazy" />
-      </figure>
 
       {/* TEASER */}
       <section className="teaser" data-reveal>
@@ -230,6 +226,11 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
       <section className="reel" aria-label={t.reel.label} data-reveal>
         <Slider slides={slides(lang)} labels={t.reel} />
       </section>
+
+      {/* DIVISOR */}
+      <figure className="divider" data-reveal>
+        <img src="/img/stills/criatura-sobre-la-piel.jpg" alt={t.dividerAlt} loading="lazy" />
+      </figure>
 
       {/* CRÉDITOS FINALES */}
       <section className="credits" aria-label={t.creditsLabel}>
