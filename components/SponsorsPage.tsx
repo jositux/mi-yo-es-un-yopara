@@ -1,0 +1,188 @@
+import Lightbox from '@/components/Lightbox';
+import { Footer, Poster, Section, Teaser, TopBar } from '@/components/ui';
+import { EMAIL, PHONE, POSTER_V, SPONSOR_GALLERY, STILLS } from '@/lib/data';
+
+type Lang = 'es' | 'en';
+
+const T = {
+  es: {
+    top: 'Sponsors · Mi yo es un yopará · 2026',
+    kicker: 'Sponsors · 2027–2028',
+    h1a: 'Sé parte de',
+    intro:
+      'Un cortometraje de género fantástico hecho en Oberá, Misiones, Argentina, que estrena en mayo de 2027 en sala IMAX y recorre festivales internacionales durante 2027 y 2028. Buscamos marcas que nos acompañen en esa etapa.',
+    meta: [['Aporte', 'USD 2.000'], ['Presencia', '2 años'], ['Estreno', 'Mayo 2027 · IMAX Posadas, Argentina'], ['Circuito', 'Festivales 2027–2028']],
+    support: 'Con el apoyo del Instituto de Artes Audiovisuales de Misiones (IAAviM) · Gobierno de Misiones',
+    poster: 'Afiche oficial',
+    s1: 'Propuesta', h1: 'Paquete sponsor', price: 'USD 2.000',
+    priceNote: 'Aporte único. Dos años de presencia de tu marca junto a la película.',
+    inc: [
+      ['Web · 2 años', 'Presencia corporativa en el sitio', 'Tu logo con link en el sitio oficial del cortometraje y en la página de prensa, durante dos años.'],
+      ['Película', 'Créditos del cortometraje', 'Tu marca en los créditos finales, que acompañan cada proyección: el estreno y todo el circuito de festivales.'],
+      ['Gráfica', 'Afiches', 'Tu logo en los afiches oficiales, en versión impresa y digital.'],
+      ['Gráfica', 'Flyers', 'Tu logo en los flyers de difusión del estreno y de las proyecciones en festivales.'],
+      ['Redes sociales', 'Facebook, Instagram y TikTok', 'Menciones y etiquetas a tu marca en las publicaciones del cortometraje en Facebook, Instagram y TikTok: teaser, estreno y novedades del circuito de festivales.'],
+      ['Mercados', 'Eventos de mercado', 'Tu marca en los materiales del proyecto en mercados audiovisuales y encuentros de la industria donde se presente el cortometraje.'],
+    ],
+    s2: 'Destino', h2: 'Para qué es el aporte',
+    lead2: 'El cortometraje está terminado. El aporte se destina principalmente a su promoción: que la obra llegue al público y a los festivales.',
+    p2: 'Inscripciones y envíos a festivales internacionales, diseño e impresión de afiches y flyers, difusión del estreno y del teaser, y materiales de prensa.',
+    s3: 'Recorrido', h3: 'Dónde va a estar tu marca',
+    time: [
+      ['Mayo 2027', 'Estreno en sala IMAX', 'Primera proyección pública del cortometraje, en IMAX Posadas.'],
+      ['2027', 'Circuito de festivales internacionales', 'Postulación a festivales de cortometraje, animación y nuevos medios.'],
+      ['2028', 'Continuidad del circuito de festivales', 'Proyecciones, muestras y difusión en el segundo año.'],
+      ['2027 – 2028', 'Sitio web oficial', 'Tu logo y link presentes durante los dos años.'],
+      ['2027 – 2028', 'Redes sociales', 'Menciones en Facebook, Instagram y TikTok durante la difusión del cortometraje.'],
+      ['2027 – 2028', 'Mercados audiovisuales', 'Presentación del cortometraje en mercados y encuentros de la industria.'],
+    ],
+    s4: 'La obra',
+    lead4: 'En la Triple Frontera, donde las lenguas se mezclan en cada palabra, una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella. Un viaje sensorial por una identidad hecha de mezclas.',
+    p4: 'Cortometraje de 14:44 min que cruza animación 3D e imagen real, basado en el poema de Cristino Bogado. Dirigido por Josi Guaimas y hecho en Oberá, Misiones, con un equipo de 25 personas.',
+    teaser: 'Teaser oficial',
+    press: 'Más información para prensa:',
+    s5: 'Director',
+    bio: 'Artista e ingeniero de software de la Triple Frontera. Trabaja entre el arte y la tecnología: cortometrajes animados, instalaciones interactivas y experiencias inmersivas. Junto a sus equipos recibió los premios India Catalina, Interactive Media Awards, Horizon Interactive Awards, Plataforma Futuro, el Sello Buen Diseño Argentino y RTVCPlay, y mostró sus proyectos en La Marca Original (CCK), el Creative Commons Global Summit y el festival Narrar el Futuro.',
+    s6: 'Contacto', h6: 'Sumate como sponsor',
+    lead6: 'Escribinos y te enviamos el detalle de piezas, medidas de logo y la propuesta formal.',
+    cta: 'Quiero ser sponsor',
+    subject: 'Sponsor Mi yo es un yopará',
+    foot: 'Mi yo es un yopará · Josi Guaimas · Hecho en Oberá, Misiones',
+    lb: { close: 'Cerrar', prev: 'Anterior', next: 'Siguiente' },
+  },
+  en: {
+    top: 'Sponsors · Mi yo es un yopará · 2026',
+    kicker: 'Sponsors · 2027–2028',
+    h1a: 'Be part of',
+    intro:
+      'A fantasy short film made in Oberá, Misiones, Argentina. It premieres in May 2027 at an IMAX theater and tours international festivals throughout 2027 and 2028. We are looking for brands to join us on this journey.',
+    meta: [['Contribution', 'USD 2,000'], ['Visibility', '2 years'], ['Premiere', 'May 2027 · IMAX Posadas, Argentina'], ['Circuit', 'Festivals 2027–2028']],
+    support: 'Supported by the Instituto de Artes Audiovisuales de Misiones (IAAviM) · Government of Misiones',
+    poster: 'Official poster',
+    s1: 'Proposal', h1: 'Sponsor package', price: 'USD 2,000',
+    priceNote: 'One-time contribution. Two years of brand visibility alongside the film.',
+    inc: [
+      ['Web · 2 years', 'Corporate presence on the website', 'Your logo, linked to your site, on the film’s official website and press page for two years.'],
+      ['Film', 'End credits', 'Your brand in the end credits, seen at every screening: the premiere and the entire festival circuit.'],
+      ['Print & digital', 'Posters', 'Your logo on the official posters, in print and digital versions.'],
+      ['Print & digital', 'Flyers', 'Your logo on the flyers promoting the premiere and festival screenings.'],
+      ['Social media', 'Facebook, Instagram and TikTok', 'Mentions and tags of your brand in the film’s posts on Facebook, Instagram and TikTok: teaser, premiere and festival news.'],
+      ['Markets', 'Film market events', 'Your brand on the project’s materials at film markets and industry events where the short is presented.'],
+    ],
+    s2: 'Use of funds', h2: 'What the contribution supports',
+    lead2: 'The film is finished. The contribution goes mainly to promotion: bringing the work to audiences and festivals.',
+    p2: 'International festival submissions, poster and flyer design and printing, promotion of the premiere and the teaser, and press materials.',
+    s3: 'Roadmap', h3: 'Where your brand will be seen',
+    time: [
+      ['May 2027', 'IMAX premiere', 'The film’s first public screening, at IMAX Posadas.'],
+      ['2027', 'International festival circuit', 'Submissions to short film, animation and new media festivals.'],
+      ['2028', 'Festival circuit continues', 'Screenings, exhibitions and promotion in the second year.'],
+      ['2027 – 2028', 'Official website', 'Your logo and link visible for two full years.'],
+      ['2027 – 2028', 'Social media', 'Mentions on Facebook, Instagram and TikTok throughout the film’s promotion.'],
+      ['2027 – 2028', 'Film markets', 'The short presented at film markets and industry events.'],
+    ],
+    s4: 'The film',
+    lead4: 'In the Triple Frontier, where languages blend in every word, a skin becomes territory and small wooden creatures awaken upon it. A sensory journey through an identity made of mixtures.',
+    p4: 'A 14:44-minute short film combining 3D animation and live action, based on the poem by Paraguayan writer Cristino Bogado. Directed by Josi Guaimas and made in Oberá, Misiones, with a team of 25 people.',
+    teaser: 'Official teaser',
+    press: 'Press kit (Spanish):',
+    s5: 'Director',
+    bio: 'Artist and software engineer from the Triple Frontier. He works between art and technology: animated short films, interactive installations and immersive experiences. Together with his teams he has received the India Catalina award, the Interactive Media Awards, the Horizon Interactive Awards, Plataforma Futuro, the Argentine Good Design Seal (Sello Buen Diseño) and RTVCPlay, and has shown his work at La Marca Original (CCK), the Creative Commons Global Summit and the Narrar el Futuro festival.',
+    s6: 'Contact', h6: 'Become a sponsor',
+    lead6: 'Write to us and we will send you the full list of materials, logo specifications and the formal proposal.',
+    cta: 'I want to be a sponsor',
+    subject: 'Sponsorship — Mi yo es un yopará',
+    foot: 'Mi yo es un yopará · Josi Guaimas · Made in Oberá, Misiones, Argentina',
+    lb: { close: 'Close', prev: 'Previous', next: 'Next' },
+  },
+} as const;
+
+export default function SponsorsPage({ lang }: { lang: Lang }) {
+  const t = T[lang];
+  const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}`;
+  return (
+    <div lang={lang}>
+      <TopBar left={t.top} lang={lang} />
+
+      <header className="d-cover">
+        <Poster src={POSTER_V} caption={t.poster} />
+        <div className="d-intro">
+          <p className="k">{t.kicker}</p>
+          <h1>{t.h1a} <em>Mi yo es un yopará</em></h1>
+          <p>{t.intro}</p>
+          <div className="d-meta">
+            {t.meta.map(([k, v]) => (
+              <div key={k}><b>{k}</b><span>{v}</span></div>
+            ))}
+          </div>
+          <p className="d-support">{t.support}</p>
+        </div>
+      </header>
+
+      <main className="d-wrap">
+        <Section n="01" label={t.s1}>
+          <h2>{t.h1}</h2>
+          <div className="s-price"><strong>{t.price}</strong><span>{t.priceNote}</span></div>
+          <div className="s-inc">
+            {t.inc.map(([tag, title, text]) => (
+              <div key={title}><i>{tag}</i><b>{title}</b><span>{text}</span></div>
+            ))}
+          </div>
+        </Section>
+
+        <Section n="02" label={t.s2}>
+          <h2>{t.h2}</h2>
+          <p className="d-lead">{t.lead2}</p>
+          <p>{t.p2}</p>
+        </Section>
+
+        <Section n="03" label={t.s3}>
+          <h2>{t.h3}</h2>
+          <ul className="s-time">
+            {t.time.map(([when, what, note]) => (
+              <li key={when + what}><b>{when}</b><span>{what}<small>{note}</small></span></li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section n="04" label={t.s4}>
+          <h2>Mi yo es un yopará</h2>
+          <p className="d-lead">{t.lead4}</p>
+          <p>{t.p4}</p>
+          <div style={{ marginTop: 32 }}><Teaser title={t.teaser} /></div>
+          <div className="s-strip">
+            {SPONSOR_GALLERY.map((key) => {
+              const s = STILLS[key];
+              const cap = lang === 'es' ? s.es : s.en;
+              return (
+                <a key={key} href={s.src} data-lb data-cap={cap}>
+                  <img loading="lazy" src={s.src} alt={cap} />
+                </a>
+              );
+            })}
+          </div>
+          <p style={{ marginTop: 28 }}>
+            {t.press} <a href="/prensa">miyoesunyopara.com/prensa</a>
+          </p>
+        </Section>
+
+        <Section n="05" label={t.s5}>
+          <h2>Josi Guaimas</h2>
+          <p>{t.bio}</p>
+        </Section>
+
+        <Section n="06" label={t.s6}>
+          <h2>{t.h6}</h2>
+          <p className="d-lead">{t.lead6}</p>
+          <a className="s-cta" href={mail}>{t.cta}</a>
+          <p style={{ marginTop: 24 }}>
+            Josi Guaimas · <a href={mail}>{EMAIL}</a> · {PHONE}
+          </p>
+        </Section>
+      </main>
+
+      <Footer right={t.foot} />
+      <Lightbox labels={t.lb} />
+    </div>
+  );
+}
