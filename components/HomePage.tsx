@@ -179,10 +179,13 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
             <Link href="/prensa" className="btn">{t.press}</Link>
           </div>
         </div>
+        <a href="#poema" className="scroll-cue" aria-label={lang === 'es' ? 'Bajar' : 'Scroll down'}>
+          <span />
+        </a>
       </header>
 
       {/* POEMA: verso en amarillo, segunda línea en blanco */}
-      <section className="poem" data-reveal>
+      <section className="poem" id="poema" data-reveal>
         <div className="frame frame-iris">
           <img className="frame-media" src="/img/stills/nina-en-el-altar.jpg" alt={t.poemAlt} loading="lazy" />
         </div>
@@ -244,9 +247,22 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
         </dl>
 
         <dl className="team music">
-          {MUSIC.map(([r, n], i) => (
-            <div key={r} data-reveal style={d(i * 90)}><dt>{role(r)}</dt><dd>{name(n)}</dd></div>
-          ))}
+          {MUSIC.map(([r, n], i) => {
+            // El nombre con el mismo tamaño que el resto del equipo; el detalle (temas, licencias) más chico
+            const full = name(n);
+            const cut = [full.indexOf(' · '), full.indexOf('. ')].filter((x) => x > 0).sort((x, y) => x - y)[0];
+            const main = cut ? full.slice(0, cut + (full[cut] === '.' ? 1 : 0)) : full;
+            const rest = cut ? full.slice(cut + (full[cut] === '.' ? 2 : 3)) : '';
+            return (
+              <div key={r} data-reveal style={d(i * 90)}>
+                <dt>{role(r)}</dt>
+                <dd>
+                  {main}
+                  {rest && <small>{rest}</small>}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
 
         <div className="thanks" data-reveal>

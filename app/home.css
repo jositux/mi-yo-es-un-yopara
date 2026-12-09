@@ -87,7 +87,7 @@
 .team dd { margin: 6px 0 0; font: 300 18px/1.4 var(--serif); }
 .team.music { margin-top: 34px; padding-top: 34px; }
 .team.music div:first-child { grid-column: span 2; }
-.team.music dd { font-size: 16px; opacity: .85; }
+.team.music dd small { display: block; margin-top: 4px; font: 300 15px/1.45 var(--serif); color: var(--piel); }
 .dedic { margin: 72px 0 0; font: 300 20px/1.4 var(--serif); }
 .ficha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; max-width: 1100px; margin: 64px auto 0; padding-top: 40px; border-top: 1px solid var(--linea); }
 .ficha dt { font: 400 13px/1.4 var(--sans); color: var(--humo); }
@@ -170,3 +170,14 @@
 .thanks h3 { margin: 0 0 22px; font: 400 14px/1.4 var(--sans); color: var(--piel); }
 .thanks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 30px; }
 .thanks li { font: 300 18px/1.4 var(--serif); }
+
+/* Indicador de scroll: rayita con una luz que baja */
+.scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 0; width: 24px; height: 40px; transform: translateX(-50%); display: block; animation: logoIn 1.6s 2.6s ease both; }
+.scroll-cue::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(237, 230, 218, .1); }
+.scroll-cue span { position: absolute; left: 50%; top: 0; width: 1px; height: 100%; overflow: hidden; }
+.scroll-cue span::after { content: ''; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: linear-gradient(rgba(237, 230, 218, 0), rgba(237, 230, 218, .6)); animation: cue 2.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+@keyframes cue { 0% { top: -45%; } 70%, 100% { top: 100%; } }
+.scroll-cue:hover::before { background: rgba(237, 230, 218, .4); }
+html { scroll-behavior: smooth; }
+@media (max-width: 900px) { .scroll-cue { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue span::after { animation: none; top: 0; height: 100%; opacity: .5; } html { scroll-behavior: auto; } }
