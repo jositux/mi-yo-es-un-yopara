@@ -76,7 +76,6 @@ const T = {
       ['Circuito', 'Festivales internacionales 2027–2028'],
     ],
     support: 'Con el apoyo de',
-    made: 'Hecho en Oberá, Misiones, Argentina.',
     ctaPress: 'Press kit completo',
     ctaSponsor: 'Ser sponsor',
     sponsorHref: '/sponsors',
@@ -110,7 +109,6 @@ const T = {
       ['Circuit', 'International festivals 2027–2028'],
     ],
     support: 'Supported by',
-    made: 'Made in Oberá, Misiones, Argentina.',
     ctaPress: 'Full press kit',
     ctaSponsor: 'Become a sponsor',
     sponsorHref: '/en/sponsors',
@@ -259,7 +257,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
           <Support label={t.support} />
         </div>
         <p className="made">
-          {t.made} <Link href={lang === 'es' ? '/preguntas' : '/en/faq'}>{lang === 'es' ? 'Preguntas frecuentes' : 'FAQ'}</Link>
+          <Link href={lang === 'es' ? '/preguntas' : '/en/faq'}>{lang === 'es' ? 'Preguntas frecuentes' : 'FAQ'}</Link>
         </p>
 
         <div className="cta">
