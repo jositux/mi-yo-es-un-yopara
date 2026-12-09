@@ -90,7 +90,8 @@ export function ScrubText({ children, as: Tag = 'h2', className }: { children: s
       {words.map((w, i) => (
         <span key={i} aria-hidden="true" className="scrub-w">
           {w}
-          {i < words.length - 1 ? ' ' : ''}
+          {/* la última palabra nunca queda sola en una línea */}
+          {i < words.length - 2 ? ' ' : i === words.length - 2 ? '\u00a0' : ''}
         </span>
       ))}
     </Tag>

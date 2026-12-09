@@ -4,7 +4,7 @@ import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
 import Slider, { type Slide } from '@/components/Slider';
 import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
 import { LOGO, Nav, Support } from '@/components/ui';
-import { CREDITS, STILLS } from '@/lib/data';
+import { CREDITS, STILLS, THANKS } from '@/lib/data';
 
 type Lang = 'es' | 'en';
 
@@ -85,7 +85,7 @@ const T = {
     teaser: 'Ver teaser',
     press: 'Press kit',
     poemAlt: 'La niña en el Kurusú Jegua',
-    lines: ['Es una comida verbal, una oración gastronómica.'],
+    lines: ['Mi Yo es un Yopará de española balbuceante y guaraní guarango.', 'Es una comida verbal, una oración gastronómica.'],
     aside: ['Oberá, Misiones', 'Triple Frontera'],
     story:
       'Donde las lenguas se mezclan una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella.',
@@ -95,6 +95,7 @@ const T = {
     dividerAlt: 'Yaguareté Apyká sobre la piel',
     watch: 'Ver teaser',
     creditsLabel: 'Créditos',
+    thanks: 'Agradecimientos especiales',
     dedic: 'Dedicado a mamá y papá.',
     ficha: [
       ['Duración', '14:44 min'],
@@ -117,10 +118,7 @@ const T = {
     teaser: 'Watch the teaser',
     press: 'Press kit',
     poemAlt: 'The girl at the Kurusú Jegua',
-    lines: [
-      'My Self is a Yopará of stammering Spanish and rough Guaraní.',
-      'It is a verbal meal, a gastronomic prayer.',
-    ],
+    lines: ['My Self is a Yopará of stammering Spanish and rough Guaraní.', 'It is a verbal meal, a gastronomic prayer.'],
     aside: ['Oberá, Misiones', 'Triple Frontier'],
     story: 'Where languages blend, skin becomes territory and small wooden creatures awaken upon it.',
     storyP:
@@ -129,6 +127,7 @@ const T = {
     dividerAlt: 'Apyká jaguar on the skin',
     watch: 'Watch the teaser',
     creditsLabel: 'Credits',
+    thanks: 'Special thanks',
     dedic: 'Dedicated to Mom and Dad.',
     ficha: [
       ['Running time', '14:44 min'],
@@ -182,19 +181,15 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
         </div>
       </header>
 
-      {/* POEMA: el verso original siempre en amarillo */}
+      {/* POEMA: verso en amarillo, segunda línea en blanco */}
       <section className="poem" data-reveal>
         <div className="frame frame-iris">
           <img className="frame-media" src="/img/stills/nina-en-el-altar.jpg" alt={t.poemAlt} loading="lazy" />
         </div>
         <blockquote className="poem-lines">
-          <p className="line" lang="es" data-reveal style={d(500)}>
-            Mi Yo es un Yopará de española balbuceante y guaraní guarango.
-          </p>
-          {t.lines.map((l, i) => (
-            <p key={l} className="line line-b" data-reveal style={d(1500 + i * 700)}>{l}</p>
-          ))}
-          <cite data-reveal style={d(1500 + t.lines.length * 700 + 300)}>Cristino Bogado</cite>
+          <p className="line" data-reveal style={d(500)}>{t.lines[0]}</p>
+          <p className="line line-b" data-reveal style={d(1500)}>{t.lines[1]}</p>
+          <cite data-reveal style={d(2300)}>Cristino Bogado</cite>
         </blockquote>
       </section>
 
@@ -253,6 +248,15 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
             <div key={r} data-reveal style={d(i * 90)}><dt>{role(r)}</dt><dd>{name(n)}</dd></div>
           ))}
         </dl>
+
+        <div className="thanks" data-reveal>
+          <h3>{t.thanks}</h3>
+          <ul>
+            {THANKS.split(' · ').map((n) => (
+              <li key={n}>{lang === 'en' ? n.replace('Familia Antar por el Kurusú Jegua', 'Antar family, for the Kurusú Jegua') : n}</li>
+            ))}
+          </ul>
+        </div>
 
         <p className="dedic" data-reveal>{t.dedic}</p>
 

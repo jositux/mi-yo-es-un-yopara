@@ -142,8 +142,9 @@ export default function PressPage() {
           <p>
             Forma parte de Filmar Música y de Poéticas Ensayísticas Decoloniales (PED), es cofundador de Interfaz.co y
             creó Kube y su Conjunto. Junto a sus equipos recibió los premios India Catalina, Interactive Media Awards,
-            Horizon Interactive Awards, Plataforma Futuro, el Sello Buen Diseño Argentino y RTVCPlay. Sus proyectos se
-            mostraron en La Marca Original (CCK), el Creative Commons Global Summit y el festival Narrar el Futuro.
+            Horizon Interactive Awards, Plataforma Futuro y el Sello Buen Diseño Argentino. Sus proyectos se
+            mostraron en La Marca Original (CCK), el Creative Commons Global Summit (Portugal) y el festival Narrar el Futuro
+            (Colombia).
           </p>
         </Section>
 

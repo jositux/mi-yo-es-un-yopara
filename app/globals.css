@@ -193,3 +193,16 @@ img, video { display: block; max-width: 100%; }
 .home, .inner, .nf { position: relative; z-index: 1; }
 
 .nav-home.is-solid { background: rgba(0, 0, 0, .78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--linea); }
+
+/* ===== Minimalismo: sin líneas divisorias, el aire separa ===== */
+.d-meta { border-top: 0; padding-top: 0; margin-top: 40px; }
+.blk { border-top: 0; padding-top: 72px; padding-bottom: 72px; }
+.p-ficha { row-gap: 14px; }
+.p-ficha b, .p-ficha span { padding: 0; border-bottom: 0; }
+.d-audio { border: 0; padding: 0; }
+.s-price { border-bottom: 0; padding-bottom: 0; margin-bottom: 56px; }
+.s-inc { gap: 44px 56px; }
+.s-inc div { border-top: 0; padding-top: 0; }
+.s-time li { border-bottom: 0; padding: 0 0 26px; }
+.s-time li:last-child { padding-bottom: 0; }
+.sfoot { border-top: 0; padding-top: 96px; }
