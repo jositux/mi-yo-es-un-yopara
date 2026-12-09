@@ -58,7 +58,7 @@ const T = {
     lines: ['Mi Yo es un Yopará de española balbuceante y guaraní guarango.', 'Es una comida verbal, una oración gastronómica.'],
     aside: ['Oberá, Misiones, AR', 'Triple Frontera'],
     story:
-      'Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas despiertan los apyká, pequeñas criaturas de madera, y así despierta el lenguaje.',
+      'Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas, los apyká, criaturas de madera, reciben el lenguaje y lo transmiten.',
     storyP:
       'Un viaje sensorial por una identidad mestiza. Animación e imagen real, en guaraní, español, portugués y otras voces: el yopará haciéndose visible.',
     reel: { label: 'Fotogramas', prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' },
@@ -92,7 +92,7 @@ const T = {
     poemAlt: 'The girl at the Kurusú Jegua',
     lines: ['My Self is a Yopará of stammering Spanish and rough Guaraní.', 'It is a verbal meal, a gastronomic prayer.'],
     aside: ['Oberá, Misiones, AR', 'Triple Frontier'],
-    story: 'Where words blend, skins become territory. Upon them the apyká awaken, small wooden creatures, and so language awakens.',
+    story: 'Where words blend, skins become territory. Across them, the apyká, wooden creatures, receive language and pass it on.',
     storyP:
       'A sensory journey through a mestizo identity. Animation and live action, in Guaraní, Spanish, Portuguese and other voices: yopará becoming visible.',
     reel: { label: 'Stills', prev: 'Previous', next: 'Next', of: 'of', unit: 'stills' },
