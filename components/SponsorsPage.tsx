@@ -25,8 +25,8 @@ const T = {
       ['Mercados', 'Eventos de mercado', 'Tu marca en los materiales del proyecto en mercados audiovisuales y encuentros de la industria donde se presente el cortometraje.'],
     ],
     s2: 'Destino', h2: 'Para qué es el aporte',
-    lead2: 'El cortometraje está terminado. El aporte se destina principalmente a su promoción: que la obra llegue al público y a los festivales.',
-    p2: 'Inscripciones y envíos a festivales internacionales, diseño e impresión de afiches y flyers, difusión del estreno y del teaser, y materiales de prensa.',
+    lead2: 'El cortometraje está terminado. El aporte se destina a que la obra llegue al público y a los festivales: su promoción, los traslados y la producción de cada presentación.',
+    p2: 'Traslados del equipo y de la obra a estrenos y festivales; producción de las presentaciones in situ, como la instalación del altar Kurusú Jegua y experiencias para el público; inscripciones y envíos a festivales internacionales; diseño e impresión de afiches y flyers; difusión del estreno y del teaser, y materiales de prensa.',
     s3: 'Recorrido', h3: 'Dónde va a estar tu marca',
     time: [
       ['Mayo 2027', 'Estreno', 'Primera proyección pública del cortometraje.'],
@@ -70,8 +70,8 @@ const T = {
       ['Markets', 'Film market events', 'Your brand on the project’s materials at film markets and industry events where the short is presented.'],
     ],
     s2: 'Use of funds', h2: 'What the contribution supports',
-    lead2: 'The film is finished. The contribution goes mainly to promotion: bringing the work to audiences and festivals.',
-    p2: 'International festival submissions, poster and flyer design and printing, promotion of the premiere and the teaser, and press materials.',
+    lead2: 'The film is finished. The contribution goes to bringing the work to audiences and festivals: promotion, travel and the production of each screening.',
+    p2: 'Travel for the team and the work to premieres and festivals; on-site production of each presentation, such as installing the Kurusú Jegua altar and experiences for the audience; international festival submissions; poster and flyer design and printing; promotion of the premiere and the teaser, and press materials.',
     s3: 'Roadmap', h3: 'Where your brand will be seen',
     time: [
       ['May 2027', 'Premiere', 'The film’s first public screening.'],
