@@ -44,6 +44,15 @@ img, video { display: block; max-width: 100%; }
 .tm { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .94); display: flex; align-items: center; justify-content: center; padding: 24px; }
 .tm-frame { width: min(1200px, 100%, calc((100vh - 96px) * 16 / 9)); aspect-ratio: 16 / 9; }
 .tm-frame iframe, .tm-frame video { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.tm { animation: tmIn .5s ease both; }
+.tm-frame { animation: tmFrameIn .6s .05s cubic-bezier(.2, .7, .2, 1) both; }
+.tm.is-closing { animation: tmOut .45s ease both; }
+.tm.is-closing .tm-frame { animation: tmFrameOut .45s ease both; }
+@keyframes tmIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tmOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes tmFrameIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes tmFrameOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .tm, .tm-frame, .tm.is-closing, .tm.is-closing .tm-frame { animation-duration: .01s; } }
 .tm-x { position: absolute; top: 14px; right: 20px; background: none; border: 0; color: #fff; font-size: 40px; cursor: pointer; opacity: .8; }
 
 /* ---------- Lightbox ---------- */
@@ -299,7 +308,7 @@ body { font-weight: 300; }
 .screen:hover img { transform: scale(1.03); }
 .screen.is-playing { cursor: auto; background: #000; }
 .screen.is-playing::after { content: none; }
-.screen video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+.screen video { animation: tmIn .6s ease both; position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
 .screen:hover i { transform: translate(-50%, -50%) scale(1.06); }
 .screen, .screen video { border-radius: 12px; }
 @media (max-width: 700px) { .screen i { width: 60px; height: 60px; } .screen i svg { width: 16px; height: 16px; margin-left: 3px; } }

@@ -25,11 +25,21 @@ export default function TeaserButton({
   ariaLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+
+  // Cierre con fade out: se marca como "closing" y se desmonta al terminar la transición.
+  const close = () => {
+    setClosing(true);
+    window.setTimeout(() => {
+      setOpen(false);
+      setClosing(false);
+    }, 450);
+  };
 
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
@@ -48,8 +58,8 @@ export default function TeaserButton({
       </button>
       {open &&
         createPortal(
-          <div className="tm" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
-            <button className="tm-x" aria-label="Cerrar" onClick={() => setOpen(false)}>×</button>
+          <div className={closing ? 'tm is-closing' : 'tm'} role="dialog" aria-modal="true" onClick={close}>
+            <button className="tm-x" aria-label="Cerrar" onClick={close}>×</button>
             <div className="tm-frame" onClick={(e) => e.stopPropagation()}>
               <video
                 src={TEASER_MP4}
