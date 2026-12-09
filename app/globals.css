@@ -4,7 +4,7 @@
   --hueso: #ede6da;      /* texto principal: luz del proyector */
   --piel: #c49a7e;       /* tono piel: texto secundario */
   --humo: #8a8178;       /* datos menores */
-  --subtitulo: #f2c94c;  /* amarillo de subtítulo */
+  --subtitulo: #c49a7e;  /* piel: acento de frases y destacados */
   --linea: rgba(237, 230, 218, .14);
   --serif: var(--font-serif), Georgia, serif;
   --sans: var(--font-sans), system-ui, sans-serif;
