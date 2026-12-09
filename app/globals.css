@@ -112,8 +112,9 @@ img { max-width: 100%; }
 .d-foot { max-width: 1160px; margin: 0 auto; padding: 48px 32px 64px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--mute); }
 
 /* lightbox */
-.lb { position: fixed; inset: 0; background: rgba(10, 8, 6, .94); display: flex; align-items: center; justify-content: center; z-index: 1000; }
-.lb img { max-width: 92vw; max-height: 84vh; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.lb { position: fixed; inset: 0; overflow: hidden; background: rgba(10, 8, 6, .94); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.lb img { max-width: 92vw; max-height: 84vh; object-fit: contain; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); cursor: zoom-in; transition: transform .35s cubic-bezier(.2, .7, .2, 1); user-select: none; }
+.lb img.is-zoom { transform: scale(2.4); cursor: zoom-out; box-shadow: none; position: relative; z-index: 1; }
 .lb button { position: absolute; background: none; border: 0; color: #fff; font: 300 44px/1 var(--font-inter), system-ui, sans-serif; cursor: pointer; padding: 16px; opacity: .75; }
 .lb button:hover { opacity: 1; }
 .lb-x { top: 10px; right: 14px; font-size: 38px !important; }

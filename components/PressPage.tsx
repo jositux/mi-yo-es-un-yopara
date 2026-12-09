@@ -59,7 +59,7 @@ export default function PressPage() {
             <div><b>País</b><span>Argentina (Oberá, Misiones)</span></div>
             <div><b>Género</b><span>Experimental</span></div>
             <div><b>Técnica</b><span>Animación 3D (Blender) e imagen real</span></div>
-            <div><b>Idiomas</b><span>Guaraní, español y portugués</span></div>
+            <div><b>Idiomas</b><span>Guaraní, español, portugués y otros idiomas</span></div>
             <div><b>Basado en</b><span>“Mi yo es un yopará”, de Cristino Bogado</span></div>
             <div><b>Apoyo</b><span>Instituto de Artes Audiovisuales de Misiones (IAAviM) · Gobierno de Misiones</span></div>
           </div>

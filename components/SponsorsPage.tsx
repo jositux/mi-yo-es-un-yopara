@@ -10,8 +10,8 @@ const T = {
     kicker: 'Sponsors · 2027–2028',
     h1a: 'Sé parte de',
     intro:
-      'Un cortometraje de género fantástico hecho en Oberá, Misiones, Argentina, que estrena en mayo de 2027 en sala IMAX y recorre festivales internacionales durante 2027 y 2028. Buscamos marcas que nos acompañen en esa etapa.',
-    meta: [['Aporte', 'USD 2.000'], ['Presencia', '2 años'], ['Estreno', 'Mayo 2027 · IMAX Posadas, Argentina'], ['Circuito', 'Festivales 2027–2028']],
+      'Un cortometraje de género fantástico hecho en Oberá, Misiones, Argentina, que estrena en mayo de 2027 y recorre festivales internacionales durante 2027 y 2028. Buscamos marcas que nos acompañen en esa etapa.',
+    meta: [['Aporte', 'USD 2.000'], ['Presencia', '2 años'], ['Estreno', 'Mayo 2027'], ['Circuito', 'Festivales 2027–2028']],
     support: 'Con el apoyo del Instituto de Artes Audiovisuales de Misiones (IAAviM) · Gobierno de Misiones',
     poster: 'Afiche oficial',
     s1: 'Propuesta', h1: 'Paquete sponsor', price: 'USD 2.000',
@@ -29,7 +29,7 @@ const T = {
     p2: 'Inscripciones y envíos a festivales internacionales, diseño e impresión de afiches y flyers, difusión del estreno y del teaser, y materiales de prensa.',
     s3: 'Recorrido', h3: 'Dónde va a estar tu marca',
     time: [
-      ['Mayo 2027', 'Estreno en sala IMAX', 'Primera proyección pública del cortometraje, en IMAX Posadas.'],
+      ['Mayo 2027', 'Estreno', 'Primera proyección pública del cortometraje.'],
       ['2027', 'Circuito de festivales internacionales', 'Postulación a festivales de cortometraje, animación y nuevos medios.'],
       ['2028', 'Continuidad del circuito de festivales', 'Proyecciones, muestras y difusión en el segundo año.'],
       ['2027 – 2028', 'Sitio web oficial', 'Tu logo y link presentes durante los dos años.'],
@@ -55,8 +55,8 @@ const T = {
     kicker: 'Sponsors · 2027–2028',
     h1a: 'Be part of',
     intro:
-      'A fantasy short film made in Oberá, Misiones, Argentina. It premieres in May 2027 at an IMAX theater and tours international festivals throughout 2027 and 2028. We are looking for brands to join us on this journey.',
-    meta: [['Contribution', 'USD 2,000'], ['Visibility', '2 years'], ['Premiere', 'May 2027 · IMAX Posadas, Argentina'], ['Circuit', 'Festivals 2027–2028']],
+      'A fantasy short film made in Oberá, Misiones, Argentina. It premieres in May 2027 and tours international festivals throughout 2027 and 2028. We are looking for brands to join us on this journey.',
+    meta: [['Contribution', 'USD 2,000'], ['Visibility', '2 years'], ['Premiere', 'May 2027'], ['Circuit', 'Festivals 2027–2028']],
     support: 'Supported by the Instituto de Artes Audiovisuales de Misiones (IAAviM) · Government of Misiones',
     poster: 'Official poster',
     s1: 'Proposal', h1: 'Sponsor package', price: 'USD 2,000',
@@ -74,7 +74,7 @@ const T = {
     p2: 'International festival submissions, poster and flyer design and printing, promotion of the premiere and the teaser, and press materials.',
     s3: 'Roadmap', h3: 'Where your brand will be seen',
     time: [
-      ['May 2027', 'IMAX premiere', 'The film’s first public screening, at IMAX Posadas.'],
+      ['May 2027', 'Premiere', 'The film’s first public screening.'],
       ['2027', 'International festival circuit', 'Submissions to short film, animation and new media festivals.'],
       ['2028', 'Festival circuit continues', 'Screenings, exhibitions and promotion in the second year.'],
       ['2027 – 2028', 'Official website', 'Your logo and link visible for two full years.'],

@@ -10,24 +10,25 @@ const LOGO = '/img/logo-mi-yo-es-un-yopara.png';
 const N = (file: string, cap: string): Slide => ({ src: `/img/stills/${file}.jpg`, cap });
 const O = (k: keyof typeof STILLS): Slide => ({ src: STILLS[k].src, cap: STILLS[k].es });
 const SLIDES: Slide[] = [
-  N('retrato-en-el-altar', 'Retrato en el altar Kurusu Jeguá'),
-  N('animales-sobre-la-piel', 'Animales de madera recorren la piel'),
+  N('retrato-en-el-altar', 'Retrato en el Kurusú Jegua'),
+  N('animales-sobre-la-piel', 'Apyká recorren la piel'),
   O('manada'),
-  N('cruz-de-neon', 'Cruz de neón en el altar'),
+  N('cruz-de-neon', 'Cruz de neón en el Kurusú Jegua'),
+  N('bandera-micelio', 'Bandera micelio'),
   N('chipa', 'Chipa'),
   O('coati'),
-  N('la-muneca', 'La muñeca'),
-  N('criatura-sobre-la-piel', 'Criatura de madera sobre la piel'),
-  N('rosarios-de-chipa', 'Rosarios de chipa y porotos'),
+  N('la-muneca', 'Linda La Blair'),
+  N('criatura-sobre-la-piel', 'Yaguareté Apyká'),
+  N('rosarios-de-chipa', 'Rosario de porotos y caramelos'),
   O('tatu'),
-  N('mascara-en-el-desierto', 'Máscara en el desierto de piel'),
+  N('mascara-en-el-desierto', 'Máscara leporino'),
   N('bolsos-con-mandioca', 'Bolsos del mercado con mandioca'),
   O('yaguarete'),
-  N('nina-en-el-altar', 'La niña en el altar'),
+  N('nina-en-el-altar', 'La niña en el Kurusú Jegua'),
   N('almidon', 'Almidón de mandioca'),
   O('tortugas'),
-  N('yuyos-en-el-altar', 'Yuyos en el altar'),
-  N('filamentos-de-luz', 'Filamentos de luz'),
+  N('yuyos-en-el-altar', 'Yuyos en el Kurusú Jegua'),
+  N('filamentos-de-luz', 'Luz de lenguajes'),
   O('pecari'),
   O('mandarina'),
   O('maiz'),
@@ -69,11 +70,10 @@ export default function HomePage() {
       <section className="h-poem">
         <p className="h-kicker">Mi yo es un jopará</p>
         <blockquote>
-          “Mi Yo es un jopará de española balbuceante y guaraní guarango.
-          <br />
-          Una mancha colorida, un mix nutritivo.”
+          “Mi Yo es un jopará de española balbuceante y guaraní guarango.”
         </blockquote>
         <cite>Cristino Bogado</cite>
+        <p className="h-poem-sub">Es una comida verbal, una oración gastronómica.</p>
       </section>
 
       {/* STORYLINE + STRIP */}
@@ -81,11 +81,11 @@ export default function HomePage() {
         <div className="h-story-text">
           <p className="h-kicker">Storyline</p>
           <h2>
-            En la Triple Frontera, donde las lenguas se mezclan en cada palabra, una piel se vuelve territorio y
-            pequeñas criaturas de madera despiertan sobre ella.
+            Donde las lenguas se mezclan una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre
+            ella.
           </h2>
           <p>
-            Un viaje sensorial por una identidad hecha de mezclas. Animación 3D e imagen real, guaraní, español y
+            Un viaje sensorial por una identidad hecha de mezclas. Animación e imagen real, guaraní, español y
             portugués: el yopará convertido en paisaje.
           </p>
         </div>
@@ -127,9 +127,9 @@ export default function HomePage() {
               <div><dt>Poema y voz</dt><dd>Cristino Bogado</dd></div>
               <div><dt>Duración</dt><dd>14:44 min</dd></div>
               <div><dt>Técnica</dt><dd>Animación 3D e imagen real</dd></div>
-              <div><dt>Idiomas</dt><dd>Guaraní, español y portugués</dd></div>
+              <div><dt>Idiomas</dt><dd>Guaraní, español, portugués y otros idiomas</dd></div>
               <div><dt>Origen</dt><dd>Oberá, Misiones, Argentina</dd></div>
-              <div><dt>Estreno</dt><dd>Mayo 2027 · IMAX Posadas</dd></div>
+              <div><dt>Estreno</dt><dd>Mayo 2027</dd></div>
               <div><dt>Circuito</dt><dd>Festivales internacionales 2027 – 2028</dd></div>
             </dl>
             <div className="h-cta" style={{ justifyContent: 'flex-start', marginTop: 32 }}>
