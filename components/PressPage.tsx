@@ -124,7 +124,7 @@ export default function PressPage() {
         <Section n="06" label="Música">
           <div className="d-audio">
             <div className="t"><span>Música del final</span><span>3:10</span></div>
-            <p className="n">Leandro Yannhi · Música altar</p>
+            <p className="n">Leandro Yahni · Música altar</p>
             <p>Arpa paraguaya, cuerdas y coros sobre una polka deconstruida.</p>
             <audio controls preload="metadata" src={AUDIO_ALTAR} />
           </div>

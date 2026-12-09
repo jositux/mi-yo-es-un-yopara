@@ -9,6 +9,16 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
  * recibe la clase "in" cuando entra en pantalla (una sola vez).
  */
 export function RevealOnScroll() {
+  // El menú de la home es transparente sobre el video y toma fondo al bajar
+  useEffect(() => {
+    const nav = document.querySelector<HTMLElement>('.nav-home');
+    if (!nav) return;
+    const onScroll = () => nav.classList.toggle('is-solid', window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
     if (reduced() || !('IntersectionObserver' in window)) {

@@ -6,7 +6,7 @@ export const PHONE = '+54 9 3755 655531';
 
 export const POSTER_V = '/img/mi-yo-es-un-yopara-afiche-800x1200.jpg';
 export const POSTER_H = '/img/mi-yo-es-un-yopara-afiche-horizontal-1200x800.jpg';
-export const AUDIO_ALTAR = '/audio/leandro-yannhi-final-kurusu-jegua.mp3';
+export const AUDIO_ALTAR = '/audio/leandro-yahni-final-kurusu-jegua.mp3';
 
 const img = (n: string, slug: string) => `/img/mi-yo-es-un-yopara-prensa-${n}-${slug}.jpg`;
 
@@ -54,7 +54,7 @@ export const CREDITS: [string, string][] = [
   ['Música apykás', 'Tonolec – Fonoteca INAMU. “Toke mitã”, álbum Cantos de la Tierra sin Mal. Coro de Niños de la comunidad mbya guaraní Yryapu y Pindo Poty de Misiones'],
   ['Música', 'Ignacia Etcheverry · Track Animalitos · Track Monsters'],
   ['Música banderas', 'Ambient Space Texture – Andrewkn · freesound.org, licencia CC0'],
-  ['Música altar', 'Leandro Yannhi'],
+  ['Música altar', 'Leandro Yahni'],
   ['Sonido de campo y foley', 'Héctor Borges'],
   ['Producción de campo', 'Judith Aguirre'],
   ['Asistente de producción', 'Héctor Borges'],
