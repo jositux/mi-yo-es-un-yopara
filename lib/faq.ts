@@ -8,7 +8,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Qué significa yopará?',
-    a: 'Yopará (o jopará) es la mezcla cotidiana de guaraní y español que se habla en Paraguay y en la región de la Triple Frontera. En la película es la metáfora de una identidad mestiza, hecha de lenguas, objetos y memorias que se mezclan.',
+    a: 'Jopará quiere decir “mezcla” en guaraní y se pronuncia yopará. Así se llama al habla cotidiana que combina guaraní y español en Paraguay, y que muchos consideran su tercera lengua: nació del contacto entre ambos idiomas hace más de dos siglos. Paraguay tiene al guaraní y al español como lenguas oficiales, y según la Encuesta Permanente de Hogares 2022, alrededor de un tercio de la población mezcla los dos en casa. La mezcla cruza también a Misiones y a la Triple Frontera, donde se suma el portugués. En la película, el yopará es la metáfora de una identidad mestiza hecha de lenguas, objetos y memorias.',
   },
   {
     q: '¿De qué trata la película?',
@@ -16,15 +16,19 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Quién es Cristino Bogado?',
-    a: 'Es un escritor paraguayo, autor del poema “Mi yo es un yopará”, en el que se basa la película. También pone la voz en off.',
+    a: 'Es poeta, narrador y periodista cultural nacido en Asunción, Paraguay, también conocido como Paranaländer. Publicó, entre otros, Perro prole (2008), el ensayo La filosofía del pop (2009), Amor Karaiva (2012), la “no-vela” Pindó Kuñakaraí (2018) y Mandyju (2023). Su escritura juega con el jopará, el portuñol y el guarañol, en diálogo con la escena del portuñol salvaje de Douglas Diegues. Es autor del poema “Mi yo es un yopará”, en el que se basa la película, y pone la voz en off.',
   },
   {
     q: '¿Qué son los apyká?',
-    a: 'Son esculturas de madera de la región, catalogadas en el Museo del Barro de Asunción, Paraguay. En la película recorren una piel que se vuelve paisaje y dan origen al lenguaje.',
+    a: 'Apyká es una palabra guaraní que nombra al asiento o banco ritual (de apy, sentarse): entre los mbya guaraní es un objeto ceremonial tallado en madera, un centro desde el cual se ordena el mundo. Muchos de estos bancos tienen forma de animales, y se conservan en colecciones como la del Museo del Barro de Asunción. En la película, estas criaturas de madera recorren una piel que se vuelve paisaje y dan origen al lenguaje.',
   },
   {
     q: '¿Qué es el Kurusú Jegua?',
-    a: 'Es un rito vivo de la región: una cruz adornada. En el cierre de la película, filmado en imagen real, aparece un Kurusú Jegua cubierto de chipas, collares de porotos y luces.',
+    a: 'Kurusú jegua quiere decir “cruz adornada”. Es parte del Kurusu Ára, el Día de la Cruz que se celebra cada 3 de mayo en Paraguay y la región: la cruz se viste con chipas, rosarios de maní y caramelos, flores y hojas, y después del rezo se reparte entre quienes participan. La tradición llegó con las misiones jesuitas y franciscanas y sigue viva en muchas familias, como la familia Antar de Asunción, a quien la película agradece. En el cierre, filmado en imagen real, aparece un Kurusú Jegua cubierto de chipas, collares de porotos y luces.',
+  },
+  {
+    q: '¿Qué es el Museo del Barro?',
+    a: 'Es el Centro de Artes Visuales / Museo del Barro de Asunción, Paraguay, fundado en 1979. Reúne arte indígena, arte popular y arte contemporáneo, y es una referencia para conocer la talla en madera y la imaginería de la región, incluidos los apyká que inspiran a las criaturas de la película.',
   },
   {
     q: '¿Cuándo se estrena?',
@@ -36,7 +40,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿En qué idiomas está?',
-    a: 'En guaraní, español, portugués y otras lenguas.',
+    a: 'En guaraní, español, portugués y otras lenguas, mezcladas como en el habla cotidiana de la región.',
   },
   {
     q: '¿Quién apoya el proyecto?',
@@ -44,7 +48,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Cómo puedo usar las imágenes en un medio?',
-    a: 'En la página de prensa hay afiches y fotogramas en alta calidad para descargar, libres para uso periodístico citando Mi yo es un yopará, de Josi Guaimas.',
+    a: 'En la página de prensa hay afiches y fotogramas en alta calidad para descargar, uno por uno o en un ZIP, libres para uso periodístico citando Mi yo es un yopará, de Josi Guaimas.',
   },
   {
     q: '¿Cómo puede mi marca ser sponsor?',
@@ -59,7 +63,7 @@ export const FAQ_EN: Faq[] = [
   },
   {
     q: 'What does yopará mean?',
-    a: 'Yopará (or jopará) is the everyday blend of Guaraní and Spanish spoken in Paraguay and across the Triple Frontier region. In the film it is a metaphor for a mixed identity, made of languages, objects and memories that blend together.',
+    a: 'Jopará means “mixture” in Guaraní and is pronounced yopará. It names the everyday speech that blends Guaraní and Spanish in Paraguay, often called the country’s third language, which grew out of contact between the two over more than two centuries. Guaraní and Spanish are both official languages of Paraguay, and according to the 2022 Permanent Household Survey about a third of the population mixes them at home. The blend also reaches Misiones and the Triple Frontier, where Portuguese joins in. In the film, yopará is a metaphor for a mixed identity made of languages, objects and memories.',
   },
   {
     q: 'What is the film about?',
@@ -67,15 +71,19 @@ export const FAQ_EN: Faq[] = [
   },
   {
     q: 'Who is Cristino Bogado?',
-    a: 'He is a Paraguayan writer, author of the poem “Mi yo es un yopará”, on which the film is based. He also voices the narration.',
+    a: 'He is a poet, fiction writer and cultural journalist born in Asunción, Paraguay, also known as Paranaländer. His books include Perro prole (2008), the essay La filosofía del pop (2009), Amor Karaiva (2012), the “non-novel” Pindó Kuñakaraí (2018) and Mandyju (2023). His writing plays with jopará, Portuñol and Guarañol, in dialogue with Douglas Diegues and the portuñol salvaje scene. He wrote the poem “Mi yo es un yopará”, on which the film is based, and voices the narration.',
   },
   {
     q: 'What are apyká?',
-    a: 'They are wooden sculptures from the region, catalogued at the Museo del Barro in Asunción, Paraguay. In the film they travel across a skin that becomes landscape and give rise to language.',
+    a: 'Apyká is a Guaraní word for a ritual seat or bench (from apy, to sit). Among the Mbya Guaraní it is a ceremonial object carved in wood, a centre from which the world is ordered. Many of these benches take the shape of animals, and they are kept in collections such as that of the Museo del Barro in Asunción. In the film, these wooden creatures travel across a skin that becomes landscape and give rise to language.',
   },
   {
     q: 'What is the Kurusú Jegua?',
-    a: 'It is a living ritual of the region: an adorned cross. The film closes in live action with a Kurusú Jegua covered in chipa bread, bean necklaces and lights.',
+    a: 'Kurusú jegua means “adorned cross”. It belongs to Kurusu Ára, the Day of the Cross celebrated every 3 May in Paraguay and the surrounding region: the cross is dressed with chipa bread, rosaries of peanuts and candies, flowers and leaves, which are shared among everyone after the prayers. The tradition arrived with the Jesuit and Franciscan missions and is still kept by many families, such as the Antar family of Asunción, whom the film thanks. The film closes in live action with a Kurusú Jegua covered in chipa, bean necklaces and lights.',
+  },
+  {
+    q: 'What is the Museo del Barro?',
+    a: 'The Centro de Artes Visuales / Museo del Barro in Asunción, Paraguay, was founded in 1979. It brings together Indigenous art, popular art and contemporary art, and is a key reference for the wood carving and imagery of the region, including the apyká that inspire the creatures in the film.',
   },
   {
     q: 'When does it premiere?',
@@ -87,7 +95,7 @@ export const FAQ_EN: Faq[] = [
   },
   {
     q: 'What languages is it in?',
-    a: 'Guaraní, Spanish, Portuguese and other languages.',
+    a: 'Guaraní, Spanish, Portuguese and other languages, mixed the way people speak in the region every day.',
   },
   {
     q: 'Who supports the project?',
@@ -95,7 +103,7 @@ export const FAQ_EN: Faq[] = [
   },
   {
     q: 'Can I use the images in a publication?',
-    a: 'The press page offers posters and high-resolution stills to download, free for editorial use with credit to Mi yo es un yopará, by Josi Guaimas.',
+    a: 'The press page offers posters and high-resolution stills to download, one by one or as a ZIP, free for editorial use with credit to Mi yo es un yopará, by Josi Guaimas.',
   },
   {
     q: 'How can my brand become a sponsor?',
