@@ -179,5 +179,24 @@
 @keyframes cue { 0% { top: -45%; } 70%, 100% { top: 100%; } }
 .scroll-cue:hover::before { background: rgba(237, 230, 218, .4); }
 html { scroll-behavior: smooth; }
-@media (max-width: 900px) { .scroll-cue { display: none; } }
+@media (max-width: 900px) { .scroll-cue { bottom: 10px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .scroll-cue span::after { animation: none; top: 0; height: 100%; opacity: .5; } html { scroll-behavior: auto; } }
+
+/* Crédito de apertura: versión corta en mobile */
+.credit b { font-weight: inherit; display: block; }
+.credit .mob { display: none; }
+@media (max-width: 900px) {
+  .credit .desk { display: none; }
+  .credit .mob { display: block; }
+  .credit { font-size: 20px; }
+  .credit span.mob { font-size: 14px; margin-top: 4px; }
+  .open-bottom { gap: 20px; padding-bottom: 28px; }
+  .actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions .btn { justify-content: center; padding: 15px 12px; }
+}
+
+/* Hero en mobile: logo un poco más grande y más arriba, espacio para el indicador */
+@media (max-width: 900px) {
+  .open-logo { width: 56vw; max-width: 250px; top: 40%; }
+  .open-bottom { padding-bottom: 56px; }
+}

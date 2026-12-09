@@ -49,6 +49,8 @@ const T = {
   es: {
     credit: 'Un ensayo audiovisual de Josi Guaimas',
     based: 'Basado en el poema homónimo de Cristino Bogado',
+    creditMob: 'Dirigido por Josi Guaimas',
+    basedMob: 'Basado en el poema de Cristino Bogado',
     teaser: 'Ver teaser',
     press: 'Press kit',
     poemAlt: 'La niña en el Kurusú Jegua',
@@ -82,6 +84,8 @@ const T = {
   en: {
     credit: 'An audiovisual essay by Josi Guaimas',
     based: 'Based on the poem of the same name by Cristino Bogado',
+    creditMob: 'Directed by Josi Guaimas',
+    basedMob: 'Based on the poem by Cristino Bogado',
     teaser: 'Watch the teaser',
     press: 'Press kit',
     poemAlt: 'The girl at the Kurusú Jegua',
@@ -136,8 +140,10 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
         </div>
         <div className="open-bottom">
           <p className="credit">
-            {t.credit}
-            <span>{t.based}</span>
+            <b className="desk">{t.credit}</b>
+            <b className="mob">{t.creditMob}</b>
+            <span className="desk">{t.based}</span>
+            <span className="mob">{t.basedMob}</span>
           </p>
           <div className="actions">
             <TeaserButton className="btn btn-light">

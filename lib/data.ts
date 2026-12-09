@@ -49,7 +49,7 @@ export const CREDITS: [string, string][] = [
   ['Dirección de fotografía', 'Leandro Ríos'],
   ['Filmación', 'Leandro Ríos, Jonathan Holoveski'],
   ['Diseño de altar', 'Henry Kleiven'],
-  ['Dirección de arte altar', 'Carla Fleitas, Melanie Quintana Braga'],
+  ['Dirección de arte altar', 'Carla Fleitas, Melanie Quintana'],
   ['Esculturas apyká y máscara', 'Oscar Ortega, Roberto Rivas Meza'],
   ['Música apykás', 'Tonolec – Fonoteca INAMU. “Toke mitã”, álbum Cantos de la Tierra sin Mal. Coro de Niños de la comunidad mbya guaraní Yryapu y Pindo Poty de Misiones'],
   ['Música', 'Ignacia Etcheverry · Track Animalitos · Track Monsters'],

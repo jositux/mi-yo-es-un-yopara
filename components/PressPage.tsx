@@ -61,6 +61,8 @@ const T = {
     downloadJpg: 'Descargar JPG',
     downloadJpgLower: 'descargar JPG',
     stillsH: 'Imágenes para prensa',
+    zip: 'Descargar todo en ZIP',
+    zipMeta: '18 imágenes · 4,3 MB',
     stillsP: (
       <>
         Fotogramas del cortometraje en JPG, libres para uso periodístico citando <em>Mi yo es un yopará</em>, de Josi
@@ -138,6 +140,8 @@ const T = {
     downloadJpg: 'Download JPG',
     downloadJpgLower: 'download JPG',
     stillsH: 'Press images',
+    zip: 'Download all as ZIP',
+    zipMeta: '18 images · 4.3 MB',
     stillsP: (
       <>
         Stills from the film in JPG, free for editorial use with credit to <em>Mi yo es un yopará</em>, by Josi
@@ -236,19 +240,25 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
 
           <h2>{t.stillsH}</h2>
           <p>{t.stillsP}</p>
+          <p className="zip">
+            <a className="btn btn-light" href="/descargas/mi-yo-es-un-yopara-imagenes-prensa.zip" download>
+              <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7M2.5 5 6 8.5 9.5 5M1.5 11h9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              {t.zip}
+            </a>
+            <span>{t.zipMeta}</span>
+          </p>
           <div className="p-gal">
-            {PRESS_GALLERY.map((key, i) => {
+            {PRESS_GALLERY.map((key) => {
               const s = STILLS[key];
               const cap = lang === 'es' ? s.es : s.en;
-              const n = String(i + 1).padStart(2, '0');
               return (
-                <figure key={key} className={s.wide ? 'w' : undefined}>
+                <figure key={key}>
                   <a href={s.src} data-lb data-cap={cap}>
                     <img loading="lazy" src={s.src} alt={`Mi yo es un yopará — ${cap}`} />
                   </a>
                   <figcaption className="fig-cap">
-                    <span>{n} · {cap}</span>
-                    <a href={s.src} download>{t.downloadJpg}</a>
+                    <span>{cap}</span>
+                    <a href={s.src} download title={`${t.downloadJpg}: ${cap}`} aria-label={`${t.downloadJpg}: ${cap}`}>{t.downloadJpg}</a>
                   </figcaption>
                 </figure>
               );
