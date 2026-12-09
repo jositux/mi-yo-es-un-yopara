@@ -85,7 +85,7 @@ const T = {
     lead4: 'In the Triple Frontier, where languages blend in every word, a skin becomes territory and small wooden creatures awaken upon it. A sensory journey through an identity made of mixtures.',
     p4: 'A 14:44-minute short film combining animation and live action, based on the poem by Paraguayan writer Cristino Bogado. Directed by Josi Guaimas and made in Oberá, Misiones, with a team of 25 people.',
     teaser: 'Official teaser',
-    press: 'Press kit (Spanish):',
+    press: 'More information for the press:',
     s5: 'Director',
     bio: 'Artist and software engineer. He works between art and technology: animated short films, interactive installations and immersive experiences. With his teams he has received the India Catalina, Interactive Media Awards, Horizon Interactive Awards and Plataforma Futuro awards and the Sello Buen Diseño Argentino, and has shown his projects at La Marca Original (CCK), the Creative Commons Global Summit (Portugal) and the Narrar el Futuro festival (Colombia).',
     s6: 'Contact', h6: 'Become a sponsor',
@@ -161,7 +161,8 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
             })}
           </div>
           <p style={{ marginTop: 28 }}>
-            {t.press} <a href="/prensa">miyoesunyopara.com/prensa</a>
+            {t.press}{' '}
+            <a href={lang === 'es' ? '/prensa' : '/en/press'}>{lang === 'es' ? 'miyoesunyopara.com/prensa' : 'miyoesunyopara.com/en/press'}</a>
           </p>
         </Section>
 

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: 'Prensa · Press kit',
   description:
     'Press kit de Mi yo es un yopará, ensayo audiovisual de Josi Guaimas: sinopsis, ficha técnica, afiches, fotogramas en alta, música, director y créditos.',
-  alternates: { canonical: '/prensa' },
+  alternates: { canonical: '/prensa', languages: { es: '/prensa', en: '/en/press' } },
   openGraph: {
     url: '/prensa',
     title: 'Mi yo es un yopará · Press kit',

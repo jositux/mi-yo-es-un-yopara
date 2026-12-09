@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/data';
 // Cada página con su versión en el otro idioma (hreflang).
 const PAIRS: { es: string; en: string | null; priority: number }[] = [
   { es: '/', en: '/en', priority: 1 },
-  { es: '/prensa', en: null, priority: 0.9 },
+  { es: '/prensa', en: '/en/press', priority: 0.9 },
   { es: '/sponsors', en: '/en/sponsors', priority: 0.7 },
   { es: '/preguntas', en: '/en/faq', priority: 0.8 },
 ];

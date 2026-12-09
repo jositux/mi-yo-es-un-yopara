@@ -12,13 +12,15 @@ const T = {
     more: 'Para más información, imágenes y créditos completos, visitá el',
     press: 'press kit',
     url: '/preguntas',
+    pressHref: '/prensa',
   },
   en: {
     title: 'Frequently asked questions',
     lead: 'The essentials about Mi yo es un yopará: what it is, what it is about, when it premieres and how to support it.',
     more: 'For more information, images and full credits, see the',
-    press: 'press kit (Spanish)',
+    press: 'press kit',
     url: '/en/faq',
+    pressHref: '/en/press',
   },
 };
 
@@ -54,7 +56,7 @@ export default function FaqPage({ lang }: { lang: Lang }) {
         </div>
 
         <p className="faq-more">
-          {t.more} <Link href="/prensa">{t.press}</Link>.
+          {t.more} <Link href={t.pressHref}>{t.press}</Link>.
         </p>
       </main>
 

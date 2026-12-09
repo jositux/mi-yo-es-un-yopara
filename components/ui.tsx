@@ -31,7 +31,7 @@ export function Nav({
   home?: boolean;
 }) {
   const links: ['home' | 'prensa' | 'sponsors', string, string][] = [
-    ['prensa', lang === 'es' ? 'Prensa' : 'Press', '/prensa'],
+    ['prensa', lang === 'es' ? 'Prensa' : 'Press', lang === 'es' ? '/prensa' : '/en/press'],
     ['sponsors', 'Sponsors', lang === 'es' ? '/sponsors' : '/en/sponsors'],
   ];
   return (

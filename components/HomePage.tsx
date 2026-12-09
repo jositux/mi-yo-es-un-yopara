@@ -4,6 +4,7 @@ import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
 import Slider, { type Slide } from '@/components/Slider';
 import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
 import { LOGO, Nav, Support } from '@/components/ui';
+import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import { CREDITS, STILLS, THANKS } from '@/lib/data';
 
 type Lang = 'es' | 'en';
@@ -38,40 +39,6 @@ const slides = (lang: Lang): Slide[] =>
     return { src: s.src, cap: lang === 'es' ? s.es : s.en };
   });
 
-// Créditos en inglés (los nombres no cambian)
-const ROLE_EN: Record<string, string> = {
-  'Guion y dirección': 'Written and directed by',
-  'Producción general': 'Producer',
-  'Poema y voz en off': 'Poem and voice-over',
-  'Actriz niña': 'Child actress',
-  'Storyboard, montaje y edición': 'Storyboard and editing',
-  'Concept art, animación, VFX y SFX': 'Concept art, animation, VFX and SFX',
-  'Modelado 3D y texturizado': '3D modeling and texturing',
-  'Dirección de fotografía': 'Director of photography',
-  Filmación: 'Camera',
-  'Diseño de altar': 'Altar design',
-  'Dirección de arte altar': 'Altar art direction',
-  'Esculturas apyká y máscara': 'Apyká sculptures and mask',
-  'Música apykás': 'Music, apykás',
-  Música: 'Music',
-  'Música banderas': 'Music, flags',
-  'Música altar': 'Music, altar',
-  'Sonido de campo y foley': 'Field sound and foley',
-  'Producción de campo': 'Field producer',
-  'Asistente de producción': 'Production assistant',
-  'Técnicos altar': 'Altar crew',
-  Iluminación: 'Lighting',
-  'Foto fija': 'Stills photographer',
-  'Foto de archivo': 'Archival photography',
-  Maquillaje: 'Makeup',
-  'Diseño gráfico': 'Graphic design',
-  'Vestuario muñeca': 'Doll costume',
-};
-const NAME_EN: Record<string, string> = {
-  'Tonolec – Fonoteca INAMU. “Toke mitã”, álbum Cantos de la Tierra sin Mal. Coro de Niños de la comunidad mbya guaraní Yryapu y Pindo Poty de Misiones':
-    'Tonolec – Fonoteca INAMU. “Toke mitã”, from the album Cantos de la Tierra sin Mal. Children’s choir of the Mbya Guaraní communities Yryapu and Pindo Poty, Misiones',
-  'Ambient Space Texture – Andrewkn · freesound.org, licencia CC0': 'Ambient Space Texture – Andrewkn · freesound.org, CC0 license',
-};
 
 const LEAD_ROLES = ['Guion y dirección', 'Poema y voz en off', 'Producción general'];
 const LEAD = LEAD_ROLES.map((r) => CREDITS.find(([role]) => role === r)!).filter(Boolean);
@@ -139,7 +106,7 @@ const T = {
     ],
     support: 'Supported by',
     made: 'Made in Oberá, Misiones, Argentina.',
-    ctaPress: 'Press kit (Spanish)',
+    ctaPress: 'Full press kit',
     ctaSponsor: 'Become a sponsor',
     sponsorHref: '/en/sponsors',
     lb: { close: 'Close', prev: 'Previous', next: 'Next' },
@@ -176,7 +143,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
             <TeaserButton className="btn btn-light">
               <PlayIcon /> {t.teaser}
             </TeaserButton>
-            <Link href="/prensa" className="btn">{t.press}</Link>
+            <Link href={lang === 'es' ? '/prensa' : '/en/press'} className="btn">{t.press}</Link>
           </div>
         </div>
         <a href="#poema" className="scroll-cue" aria-label={lang === 'es' ? 'Bajar' : 'Scroll down'}>
@@ -271,7 +238,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
           <h3>{t.thanks}</h3>
           <ul>
             {THANKS.split(' · ').map((n) => (
-              <li key={n}>{lang === 'en' ? n.replace('Familia Antar por el Kurusú Jegua', 'Antar family, for the Kurusú Jegua') : n}</li>
+              <li key={n}>{lang === 'en' ? thanksEn(n) : n}</li>
             ))}
           </ul>
         </div>
@@ -292,7 +259,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
         </p>
 
         <div className="cta">
-          <Link href="/prensa" className="btn">{t.ctaPress}</Link>
+          <Link href={lang === 'es' ? '/prensa' : '/en/press'} className="btn">{t.ctaPress}</Link>
           <Link href={t.sponsorHref} className="btn">{t.ctaSponsor}</Link>
         </div>
       </section>
