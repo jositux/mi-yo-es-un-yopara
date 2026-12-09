@@ -2,7 +2,8 @@ import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
 import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
 import Slider, { type Slide } from '@/components/Slider';
-import InlineTeaser, { TeaserJump } from '@/components/InlineTeaser';
+import InlineTeaser from '@/components/InlineTeaser';
+import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
 import { LOGO, Nav, Support } from '@/components/ui';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import { CREDITS, STILLS, THANKS } from '@/lib/data';
@@ -146,7 +147,9 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
             <span className="mob">{t.basedMob}</span>
           </p>
           <div className="actions">
-            <TeaserJump label={t.teaser} />
+            <TeaserButton className="btn btn-light">
+              <PlayIcon /> {t.teaser}
+            </TeaserButton>
             <Link href={lang === 'es' ? '/prensa' : '/en/press'} className="btn">{t.press}</Link>
           </div>
         </div>

@@ -25,8 +25,8 @@
 /* ---------- Poema ---------- */
 .poem { padding: 18vh 0 0; }
 .poem-lines { margin: 0 auto; max-width: 1240px; padding: 44px var(--pad) 0; text-align: center; }
-.poem-lines .line { margin: 0; text-wrap: balance; font: 300 clamp(22px, 2.3vw, 34px)/1.32 var(--serif); color: var(--subtitulo); }
-.poem-lines .line-b { color: var(--hueso); }
+.poem-lines .line { margin: 0; text-wrap: balance; font: 300 clamp(22px, 2.3vw, 34px)/1.32 var(--serif); color: var(--hueso); }
+.poem-lines .line-b { color: var(--piel); }
 .poem-lines cite { display: block; margin-top: 26px; font: 400 15px/1.5 var(--sans); color: var(--piel); font-style: normal; }
 
 /* ---------- Storyline ---------- */
