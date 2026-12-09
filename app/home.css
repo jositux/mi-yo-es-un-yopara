@@ -172,7 +172,7 @@
 .thanks li { font: 300 18px/1.4 var(--serif); }
 
 /* Indicador de scroll: rayita con una luz que baja */
-.scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 0; width: 24px; height: 40px; transform: translateX(-50%); display: block; animation: logoIn 1.6s 2.6s ease both; }
+.scroll-cue { position: absolute; z-index: 3; left: 50%; bottom: 52px; width: 24px; height: 40px; transform: translateX(-50%); display: block; animation: logoIn 1.6s 2.6s ease both; }
 .scroll-cue::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(237, 230, 218, .1); }
 .scroll-cue span { position: absolute; left: 50%; top: 0; width: 1px; height: 100%; overflow: hidden; }
 .scroll-cue span::after { content: ''; position: absolute; left: 0; top: -45%; width: 1px; height: 45%; background: linear-gradient(rgba(237, 230, 218, 0), rgba(237, 230, 218, .6)); animation: cue 2.8s cubic-bezier(.65, 0, .35, 1) infinite; }

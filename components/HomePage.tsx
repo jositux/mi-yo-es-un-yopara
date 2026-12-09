@@ -208,10 +208,6 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
         <p data-reveal style={d(200)}>{t.storyP}</p>
       </section>
 
-      {/* FOTOGRAMAS */}
-      <section className="reel" aria-label={t.reel.label} data-reveal>
-        <Slider slides={slides(lang)} labels={t.reel} />
-      </section>
 
       {/* DIVISOR */}
       <figure className="divider" data-reveal>
@@ -228,6 +224,11 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
           <img src="/img/stills/dunas-al-anochecer.jpg" alt="" loading="lazy" />
           <i><PlayIcon size={22} /></i>
         </TeaserButton>
+      </section>
+
+      {/* FOTOGRAMAS */}
+      <section className="reel" aria-label={t.reel.label} data-reveal>
+        <Slider slides={slides(lang)} labels={t.reel} />
       </section>
 
       {/* CRÉDITOS FINALES */}
