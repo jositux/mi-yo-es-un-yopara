@@ -194,7 +194,7 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
 
       <main className="d-wrap">
         <Section label={t.sTeaser}>
-          <Teaser title={t.teaser} />
+          <Teaser title={t.teaser} lang={lang} />
         </Section>
 
         <Section label={t.sSyn}>

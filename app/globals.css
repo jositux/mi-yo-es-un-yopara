@@ -289,3 +289,17 @@ body { font-weight: 300; }
 .p-gal .fig-cap a { flex: none; width: 28px; height: 28px; border-radius: 99px; border: 1px solid var(--linea); display: grid; place-items: center; font-size: 0; color: var(--piel); transition: border-color .2s, color .2s; }
 .p-gal .fig-cap a::before { content: ''; width: 12px; height: 12px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1v7M2.5 5 6 8.5 9.5 5M1.5 11h9' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1v7M2.5 5 6 8.5 9.5 5M1.5 11h9' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; }
 .p-gal .fig-cap a:hover { border-color: var(--hueso); color: var(--hueso); }
+
+/* ---------- Teaser con portada y play al centro (home, prensa, sponsors) ---------- */
+.screen { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; overflow: hidden; background: #050505; cursor: pointer; }
+.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.screen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .35)); }
+.screen i { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 99px; background: var(--hueso); color: #000; display: grid; place-items: center; transition: transform .3s; }
+.screen i svg { margin-left: 4px; }
+.screen:hover img { transform: scale(1.03); }
+.screen.is-playing { cursor: auto; background: #000; }
+.screen.is-playing::after { content: none; }
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+.screen:hover i { transform: translate(-50%, -50%) scale(1.06); }
+.screen, .screen video { border-radius: 12px; }
+@media (max-width: 700px) { .screen i { width: 60px; height: 60px; } .screen i svg { width: 16px; height: 16px; margin-left: 3px; } }

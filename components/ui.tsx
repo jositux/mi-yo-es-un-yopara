@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { EMAIL, TEASER_MP4, TEASER_POSTER } from '@/lib/data';
+import InlineTeaser from '@/components/InlineTeaser';
+import { EMAIL } from '@/lib/data';
 
 export const LOGO = '/img/logo-mi-yo-es-un-yopara.png';
 export const LOGO_IAAVIM = '/img/logo-iaavim-blanco.png';
@@ -89,21 +90,10 @@ export function Poster({ src, caption, download }: { src: string; caption: strin
   );
 }
 
-export function Teaser({ title }: { title: string }) {
+export function Teaser({ title, lang = 'es' }: { title: string; lang?: Lang }) {
   return (
     <div className="vid">
-      <div className="embed">
-        <video
-          src={TEASER_MP4}
-          poster={TEASER_POSTER}
-          title="Mi yo es un yopará — Teaser"
-          controls
-          playsInline
-          preload="none"
-          controlsList="nodownload noremoteplayback"
-          disablePictureInPicture
-        />
-      </div>
+      <InlineTeaser label={lang === 'es' ? 'Ver teaser' : 'Watch teaser'} />
       <p className="vid-title">{title}</p>
     </div>
   );

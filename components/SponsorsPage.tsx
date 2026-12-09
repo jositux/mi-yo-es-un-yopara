@@ -148,7 +148,7 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
           <h2>Mi yo es un yopará</h2>
           <p className="d-lead">{t.lead4}</p>
           <p>{t.p4}</p>
-          <div style={{ marginTop: 32 }}><Teaser title={t.teaser} /></div>
+          <div style={{ marginTop: 32 }}><Teaser title={t.teaser} lang={lang} /></div>
           <div className="s-strip">
             {SPONSOR_GALLERY.map((key) => {
               const s = STILLS[key];

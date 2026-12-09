@@ -68,16 +68,6 @@
 .teaser-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px; }
 .teaser-head h2 { margin: 0; font: 300 34px/1 var(--serif); }
 .teaser-head span { font: 400 14px/1 var(--sans); color: var(--humo); }
-.screen { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; overflow: hidden; background: #050505; cursor: pointer; }
-.screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
-.screen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .35)); }
-.screen i { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 96px; height: 96px; border-radius: 99px; background: var(--hueso); color: #000; display: grid; place-items: center; transition: transform .3s; }
-.screen i svg { margin-left: 4px; }
-.screen:hover img { transform: scale(1.03); }
-.screen.is-playing { cursor: auto; background: #000; }
-.screen.is-playing::after { content: none; }
-.screen video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
-.screen:hover i { transform: translate(-50%, -50%) scale(1.06); }
 
 /* ---------- Créditos finales ---------- */
 .credits { padding: 10vh var(--pad) 16vh; text-align: center; }
