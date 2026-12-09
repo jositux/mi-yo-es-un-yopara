@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
 import TeaserButton from '@/components/TeaserButton';
+import { LangSwitch } from '@/components/ui';
 import { EMAIL, POSTER_V, STILLS } from '@/lib/data';
 
 const LOGO = '/img/logo-mi-yo-es-un-yopara.png';
@@ -17,11 +18,11 @@ export default function HomePage() {
         </video>
         <div className="h-shade" />
         <nav className="h-nav">
-          <span className="h-mark">Un cortometraje de Josi Guaimas</span>
+          <span className="h-mark">Un ensayo audiovisual de Josi Guaimas</span>
           <span className="h-links">
             <Link href="/prensa">Prensa</Link>
             <Link href="/sponsors">Sponsors</Link>
-            <Link href="/en/sponsors">EN</Link>
+            <LangSwitch lang="es" esHref="/" enHref="/en/sponsors" />
           </span>
         </nav>
         <div className="h-center">
@@ -33,10 +34,6 @@ export default function HomePage() {
             <TeaserButton label="Ver teaser" className="btn btn-light" />
             <Link href="/prensa" className="btn btn-ghost">Press kit</Link>
           </div>
-        </div>
-        <div className="h-bottom">
-          <span>Estreno · Mayo 2027 · IMAX Posadas</span>
-          <span>Festivales 2027 – 2028</span>
         </div>
       </header>
 

@@ -7,7 +7,7 @@ import {
 export default function PressPage() {
   return (
     <div>
-      <TopBar left="Prensa · Mi yo es un yopará · 2026" />
+      <TopBar left="Prensa · Mi yo es un yopará · 2026" esHref="/prensa" />
 
       <header className="d-cover">
         <Poster src={POSTER_V} caption="Afiche oficial" download="Descargar afiche" />

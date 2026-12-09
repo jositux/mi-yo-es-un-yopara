@@ -2,15 +2,25 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { EMAIL, TEASER_ID } from '@/lib/data';
 
-export function TopBar({ left, lang = 'es' }: { left: string; lang?: 'es' | 'en' }) {
+export function LangSwitch({ lang, esHref, enHref }: { lang: 'es' | 'en'; esHref: string; enHref: string }) {
+  return (
+    <span className="lang">
+      <Link href={enHref} className={lang === 'en' ? 'on' : undefined}>EN</Link>
+      <i>|</i>
+      <Link href={esHref} className={lang === 'es' ? 'on' : undefined}>ES</Link>
+    </span>
+  );
+}
+
+export function TopBar({ left, lang = 'es', esHref = '/', enHref = '/en/sponsors' }: { left: string; lang?: 'es' | 'en'; esHref?: string; enHref?: string }) {
   return (
     <nav className="d-top">
-      <span>{left}</span>
+      <Link href="/" className="d-home">{left}</Link>
       <span className="d-nav">
-        <Link href="/">{lang === 'es' ? 'Inicio' : 'Home'}</Link>
+        <Link href="/">Home</Link>
         <Link href="/prensa">{lang === 'es' ? 'Prensa' : 'Press'}</Link>
-        <Link href="/sponsors">Sponsors</Link>
-        <Link href="/en/sponsors">EN</Link>
+        <Link href={lang === 'es' ? '/sponsors' : '/en/sponsors'}>Sponsors</Link>
+        <LangSwitch lang={lang} esHref={esHref} enHref={enHref} />
       </span>
     </nav>
   );

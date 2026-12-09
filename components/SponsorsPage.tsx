@@ -102,7 +102,7 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}`;
   return (
     <div lang={lang}>
-      <TopBar left={t.top} lang={lang} />
+      <TopBar left={t.top} lang={lang} esHref="/sponsors" enHref="/en/sponsors" />
 
       <header className="d-cover">
         <Poster src={POSTER_V} caption={t.poster} />

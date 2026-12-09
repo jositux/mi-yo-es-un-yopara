@@ -22,6 +22,8 @@ img { max-width: 100%; }
 
 /* top bar */
 .d-top { display: flex; justify-content: space-between; gap: 16px; max-width: 1160px; margin: 0 auto; padding: 28px 32px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.d-home { color: inherit; text-decoration: none; }
+.d-home:hover { color: var(--ink, #111); }
 .d-nav { display: flex; gap: 22px; }
 .d-nav a { color: var(--mute); text-decoration: none; }
 .d-nav a:hover { color: var(--ink); }
@@ -130,3 +132,7 @@ img { max-width: 100%; }
   .s-strip { grid-template-columns: repeat(2, 1fr); }
   .d-top { flex-direction: column; gap: 10px; }
 }
+
+.lang { display: inline-flex; gap: 7px; align-items: center; }
+.lang i { font-style: normal; opacity: .4; }
+.lang a.on { font-weight: 600; }
