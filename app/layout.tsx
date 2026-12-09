@@ -11,7 +11,7 @@ const sans = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '500'], vari
 const FX = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')}catch(e){}`;
 
 const DESCRIPTION =
-  'Ensayo audiovisual de Josi Guaimas basado en el poema homónimo de Cristino Bogado. Animación 3D e imagen real sobre la identidad mestiza de la Triple Frontera. Hecho en Oberá, Misiones, Argentina.';
+  'Ensayo audiovisual de Josi Guaimas basado en el poema homónimo de Cristino Bogado. Animación e imagen real sobre la identidad mestiza de la Triple Frontera. Hecho en Oberá, Misiones, Argentina.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     'ensayo audiovisual',
     'cortometraje',
     'cine experimental',
-    'animación 3D',
+    'animación',
     'Triple Frontera',
     'Misiones',
     'Oberá',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     'Kurusu Jeguá',
   ],
   category: 'film',
-  alternates: { canonical: '/' },
+  alternates: { canonical: '/', languages: { es: '/', en: '/en' } },
   openGraph: {
     type: 'website',
     url: '/',

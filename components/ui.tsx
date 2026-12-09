@@ -21,7 +21,7 @@ export function Nav({
   active,
   lang = 'es',
   esHref = '/',
-  enHref = '/en/sponsors',
+  enHref = '/en',
   home = false,
 }: {
   active: 'home' | 'prensa' | 'sponsors';
@@ -31,14 +31,13 @@ export function Nav({
   home?: boolean;
 }) {
   const links: [typeof active, string, string][] = [
-    ['home', 'Home', '/'],
     ['prensa', lang === 'es' ? 'Prensa' : 'Press', '/prensa'],
     ['sponsors', 'Sponsors', lang === 'es' ? '/sponsors' : '/en/sponsors'],
   ];
   return (
     <nav className={home ? 'nav nav-home' : 'nav'}>
-      <Link href="/" className="nav-logo" aria-label="Mi yo es un yopará">
-        {!home && <img src={LOGO} alt="" width={1400} height={1049} />}
+      <Link href={lang === 'en' ? '/en' : '/'} className="nav-logo" aria-label="Mi yo es un yopará · Home" aria-current={active === 'home' ? 'page' : undefined}>
+        <img src={LOGO} alt="" width={1400} height={1049} />
       </Link>
       <div className="nav-links">
         {links.map(([key, label, href]) => (

@@ -10,11 +10,11 @@ export default function PressPage() {
       <Nav active="prensa" esHref="/prensa" />
 
       <header className="d-cover">
-        <Poster src={POSTER_V} caption="Afiche oficial" download="Descargar afiche" />
+        <Poster src={POSTER_V} caption="Afiche oficial" download="Descargar" />
         <div className="d-intro">
           <h1>Mi yo es un yopará</h1>
           <p>
-            Un ensayo audiovisual sobre la identidad mestiza de la Triple Frontera, en animación 3D e imagen real,
+            Un ensayo audiovisual sobre la identidad mestiza de la Triple Frontera, en animación e imagen real,
             basado en el poema homónimo de Cristino Bogado.
           </p>
           <div className="d-meta">
@@ -37,7 +37,7 @@ export default function PressPage() {
           <p className="d-lead">
             El yopará, la mezcla cotidiana de guaraní y español, es la metáfora de un yo mestizo y fragmentado,
             atravesado por las lenguas, los objetos y las memorias de la Triple Frontera. <em>Mi yo es un yopará</em>{' '}
-            es un cortometraje experimental que cruza animación 3D e imagen real para convertir ese poema en paisaje.
+            es un cortometraje experimental que cruza animación e imagen real para convertir ese poema en paisaje.
           </p>
           <p>
             Una cámara sobrevuela una Triple Frontera en miniatura. Surge una piel que se vuelve territorio, recorrida
@@ -55,7 +55,7 @@ export default function PressPage() {
             <div><b>Duración</b><span>14:44 min</span></div>
             <div><b>País</b><span>Argentina (Oberá, Misiones)</span></div>
             <div><b>Género</b><span>Experimental</span></div>
-            <div><b>Técnica</b><span>Animación 3D (Blender) e imagen real</span></div>
+            <div><b>Técnica</b><span>Animación e imagen real</span></div>
             <div><b>Idiomas</b><span>Guaraní, español, portugués y otros idiomas</span></div>
             <div><b>Basado en</b><span>“Mi yo es un yopará”, de Cristino Bogado</span></div>
             <div><b>Apoyo</b><span>Instituto de Artes Audiovisuales de Misiones (IAAviM) · Gobierno de Misiones</span></div>

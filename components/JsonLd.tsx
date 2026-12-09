@@ -8,7 +8,7 @@ const data = {
   url: SITE_URL,
   image: `${SITE_URL}/img/og-mi-yo-es-un-yopara.jpg`,
   description:
-    'Ensayo audiovisual que cruza animación 3D e imagen real, basado en el poema de Cristino Bogado. En la Triple Frontera, una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella.',
+    'Ensayo audiovisual que cruza animación e imagen real, basado en el poema de Cristino Bogado. En la Triple Frontera, una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella.',
   genre: ['Experimental', 'Fantasía', 'Animación'],
   duration: 'PT14M44S',
   dateCreated: '2026',
