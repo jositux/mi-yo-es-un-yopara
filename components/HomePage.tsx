@@ -60,7 +60,7 @@ const T = {
     story:
       'Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas despiertan los apyká, pequeñas criaturas de madera, y así despierta el lenguaje.',
     storyP:
-      'Un viaje sensorial por una identidad mestiza. Animación e imagen real, en guaraní, español, portugués y otras voces: el yopará convertido en paisaje.',
+      'Un viaje sensorial por una identidad mestiza. Animación e imagen real, en guaraní, español, portugués y otras voces: el yopará hecho imagen.',
     reel: { label: 'Fotogramas', prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' },
     dividerAlt: 'Yaguareté Apyká sobre la piel',
     watch: 'Ver teaser',
@@ -94,7 +94,7 @@ const T = {
     aside: ['Oberá, Misiones', 'Triple Frontier'],
     story: 'Where words blend, skins become territory. Upon them the apyká awaken, small wooden creatures, and so language awakens.',
     storyP:
-      'A sensory journey through a mestizo identity. Animation and live action, in Guaraní, Spanish, Portuguese and other voices: yopará turned into landscape.',
+      'A sensory journey through a mestizo identity. Animation and live action, in Guaraní, Spanish, Portuguese and other voices: yopará made visible.',
     reel: { label: 'Stills', prev: 'Previous', next: 'Next', of: 'of', unit: 'stills' },
     dividerAlt: 'Apyká jaguar on the skin',
     watch: 'Watch the teaser',

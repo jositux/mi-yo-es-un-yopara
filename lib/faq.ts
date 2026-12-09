@@ -12,7 +12,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿De qué trata la película?',
-    a: 'Donde las lenguas se mezclan, una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella. Es un viaje sensorial por una identidad hecha de mezclas, con guaraní, español, portugués y otras lenguas: el yopará convertido en paisaje.',
+    a: 'Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas despiertan los apyká, pequeñas criaturas de madera, y así despierta el lenguaje. Es un viaje sensorial por una identidad mestiza, en guaraní, español, portugués y otras voces: el yopará hecho imagen.',
   },
   {
     q: '¿Quién es Cristino Bogado?',
@@ -67,7 +67,7 @@ export const FAQ_EN: Faq[] = [
   },
   {
     q: 'What is the film about?',
-    a: 'Where languages blend, skin becomes territory and small wooden creatures awaken upon it. It is a sensory journey through an identity made of mixtures, with Guaraní, Spanish, Portuguese and other languages: yopará turned into landscape.',
+    a: 'Where words blend, skins become territory. Upon them the apyká awaken, small wooden creatures, and so language awakens. It is a sensory journey through a mestizo identity, in Guaraní, Spanish, Portuguese and other voices: yopará made visible.',
   },
   {
     q: 'Who is Cristino Bogado?',
