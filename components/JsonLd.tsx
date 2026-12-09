@@ -1,4 +1,4 @@
-import { EMAIL, OG_IMAGE, SITE_URL, TEASER_ID } from '@/lib/data';
+import { EMAIL, OG_IMAGE, SITE_URL, TEASER_MP4, TEASER_POSTER } from '@/lib/data';
 
 const DESC = {
   es: 'Ensayo audiovisual de Josi Guaimas que cruza animación e imagen real, basado en el poema homónimo de Cristino Bogado. Donde las lenguas se mezclan, una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella.',
@@ -63,16 +63,15 @@ export default function JsonLd({ lang = 'es' }: { lang?: 'es' | 'en' }) {
           { '@type': 'Organization', name: 'Instituto de Artes Audiovisuales de Misiones (IAAviM)' },
           { '@type': 'GovernmentOrganization', name: lang === 'es' ? 'Gobierno de Misiones' : 'Government of Misiones' },
         ],
-        sameAs: [`https://www.youtube.com/watch?v=${TEASER_ID}`],
         trailer: {
           '@type': 'VideoObject',
           name: 'Mi yo es un yopará — Teaser',
           description: lang === 'es' ? 'Teaser oficial de Mi yo es un yopará.' : 'Official teaser for Mi yo es un yopará.',
-          thumbnailUrl: `https://i.ytimg.com/vi/${TEASER_ID}/maxresdefault.jpg`,
+          thumbnailUrl: `${SITE_URL}${TEASER_POSTER}`,
           uploadDate: '2026-12-01',
           duration: 'PT30S',
-          embedUrl: `https://www.youtube.com/embed/${TEASER_ID}`,
-          contentUrl: `https://www.youtube.com/watch?v=${TEASER_ID}`,
+          contentUrl: `${SITE_URL}${TEASER_MP4}`,
+          encodingFormat: 'video/mp4',
         },
       },
     ],

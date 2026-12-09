@@ -36,7 +36,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Dónde puedo ver el teaser?',
-    a: 'El teaser oficial, de 30 segundos, está en la página principal de miyoesunyopara.com y en YouTube.',
+    a: 'El teaser oficial, de 30 segundos, está en la página principal de miyoesunyopara.com.',
   },
   {
     q: '¿En qué idiomas está?',
@@ -91,7 +91,7 @@ export const FAQ_EN: Faq[] = [
   },
   {
     q: 'Where can I watch the teaser?',
-    a: 'The official 30-second teaser is on the home page of miyoesunyopara.com and on YouTube.',
+    a: 'The official 30-second teaser is on the home page of miyoesunyopara.com.',
   },
   {
     q: 'What languages is it in?',

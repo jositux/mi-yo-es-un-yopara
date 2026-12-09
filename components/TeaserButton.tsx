@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { TEASER_ID } from '@/lib/data';
+import { TEASER_MP4, TEASER_POSTER } from '@/lib/data';
 
 export function PlayIcon({ size = 12 }: { size?: number }) {
   return (
@@ -51,11 +51,15 @@ export default function TeaserButton({
           <div className="tm" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
             <button className="tm-x" aria-label="Cerrar" onClick={() => setOpen(false)}>×</button>
             <div className="tm-frame" onClick={(e) => e.stopPropagation()}>
-              <iframe
-                src={`https://www.youtube.com/embed/${TEASER_ID}?autoplay=1&rel=0`}
+              <video
+                src={TEASER_MP4}
+                poster={TEASER_POSTER}
                 title="Mi yo es un yopará — Teaser"
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
+                controls
+                autoPlay
+                playsInline
+                controlsList="nodownload noremoteplayback"
+                disablePictureInPicture
               />
             </div>
           </div>,

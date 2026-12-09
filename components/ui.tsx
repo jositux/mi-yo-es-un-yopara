@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { EMAIL, TEASER_ID } from '@/lib/data';
+import { EMAIL, TEASER_MP4, TEASER_POSTER } from '@/lib/data';
 
 export const LOGO = '/img/logo-mi-yo-es-un-yopara.png';
 export const LOGO_IAAVIM = '/img/logo-iaavim-blanco.png';
@@ -93,12 +93,15 @@ export function Teaser({ title }: { title: string }) {
   return (
     <div className="vid">
       <div className="embed">
-        <iframe
-          src={`https://www.youtube.com/embed/${TEASER_ID}?rel=0`}
+        <video
+          src={TEASER_MP4}
+          poster={TEASER_POSTER}
           title="Mi yo es un yopará — Teaser"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
+          controls
+          playsInline
+          preload="none"
+          controlsList="nodownload noremoteplayback"
+          disablePictureInPicture
         />
       </div>
       <p className="vid-title">{title}</p>

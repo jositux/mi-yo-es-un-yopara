@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
 import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
 import Slider, { type Slide } from '@/components/Slider';
-import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
+import InlineTeaser, { TeaserJump } from '@/components/InlineTeaser';
 import { LOGO, Nav, Support } from '@/components/ui';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import { CREDITS, STILLS, THANKS } from '@/lib/data';
@@ -86,7 +86,7 @@ const T = {
     based: 'Based on the poem of the same name by Cristino Bogado',
     creditMob: 'Directed by Josi Guaimas',
     basedMob: 'Based on the poem by Cristino Bogado',
-    teaser: 'Watch the teaser',
+    teaser: 'Watch teaser',
     press: 'Press kit',
     poemAlt: 'The girl at the Kurusú Jegua',
     lines: ['My Self is a Yopará of stammering Spanish and rough Guaraní.', 'It is a verbal meal, a gastronomic prayer.'],
@@ -146,9 +146,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
             <span className="mob">{t.basedMob}</span>
           </p>
           <div className="actions">
-            <TeaserButton className="btn btn-light">
-              <PlayIcon /> {t.teaser}
-            </TeaserButton>
+            <TeaserJump label={t.teaser} />
             <Link href={lang === 'es' ? '/prensa' : '/en/press'} className="btn">{t.press}</Link>
           </div>
         </div>
@@ -184,15 +182,12 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
 
 
       {/* TEASER */}
-      <section className="teaser" data-reveal>
+      <section className="teaser" id="teaser" data-reveal>
         <div className="teaser-head">
           <h2>Teaser</h2>
           <span>30 s</span>
         </div>
-        <TeaserButton className="screen" ariaLabel={t.watch}>
-          <img src="/img/stills/dunas-al-anochecer.jpg" alt="" loading="lazy" />
-          <i><PlayIcon size={22} /></i>
-        </TeaserButton>
+        <InlineTeaser label={t.watch} />
       </section>
 
       {/* FOTOGRAMAS */}
