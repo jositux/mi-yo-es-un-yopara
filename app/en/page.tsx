@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default function HomeEn() {
   return (
     <>
-      <JsonLd />
+      <JsonLd lang="en" />
       <HomePage lang="en" />
     </>
   );

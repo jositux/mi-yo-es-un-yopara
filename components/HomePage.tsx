@@ -287,7 +287,9 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
         <div data-reveal>
           <Support label={t.support} />
         </div>
-        <p className="made">{t.made}</p>
+        <p className="made">
+          {t.made} <Link href={lang === 'es' ? '/preguntas' : '/en/faq'}>{lang === 'es' ? 'Preguntas frecuentes' : 'FAQ'}</Link>
+        </p>
 
         <div className="cta">
           <Link href="/prensa" className="btn">{t.ctaPress}</Link>

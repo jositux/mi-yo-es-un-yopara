@@ -24,13 +24,13 @@ export function Nav({
   enHref = '/en',
   home = false,
 }: {
-  active: 'home' | 'prensa' | 'sponsors';
+  active?: 'home' | 'prensa' | 'sponsors';
   lang?: Lang;
   esHref?: string;
   enHref?: string;
   home?: boolean;
 }) {
-  const links: [typeof active, string, string][] = [
+  const links: ['home' | 'prensa' | 'sponsors', string, string][] = [
     ['prensa', lang === 'es' ? 'Prensa' : 'Press', '/prensa'],
     ['sponsors', 'Sponsors', lang === 'es' ? '/sponsors' : '/en/sponsors'],
   ];
@@ -114,6 +114,7 @@ export function Footer({ lang = 'es' }: { right?: string; lang?: Lang }) {
       </Link>
       <Support label={lang === 'es' ? 'Con el apoyo de' : 'Supported by'} className="sfoot-support" />
       <p className="sfoot-meta">
+        <Link href={lang === 'es' ? '/preguntas' : '/en/faq'}>{lang === 'es' ? 'Preguntas frecuentes' : 'FAQ'}</Link>
         {lang === 'es' ? 'Hecho en Oberá, Misiones, Argentina' : 'Made in Oberá, Misiones, Argentina'}
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </p>
