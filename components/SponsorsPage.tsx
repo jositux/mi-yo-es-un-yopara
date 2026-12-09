@@ -1,5 +1,5 @@
 import Lightbox from '@/components/Lightbox';
-import { Footer, Poster, Section, Teaser, TopBar } from '@/components/ui';
+import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
 import { EMAIL, PHONE, POSTER_V, SPONSOR_GALLERY, STILLS } from '@/lib/data';
 
 type Lang = 'es' | 'en';
@@ -101,21 +101,20 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
   const t = T[lang];
   const mail = `mailto:${EMAIL}?subject=${encodeURIComponent(t.subject)}`;
   return (
-    <div lang={lang}>
-      <TopBar left={t.top} lang={lang} esHref="/sponsors" enHref="/en/sponsors" />
+    <div lang={lang} className="inner">
+      <Nav active="sponsors" lang={lang} esHref="/sponsors" enHref="/en/sponsors" />
 
       <header className="d-cover">
         <Poster src={POSTER_V} caption={t.poster} />
         <div className="d-intro">
-          <p className="k">{t.kicker}</p>
-          <h1>{t.h1a} <em>Mi yo es un yopará</em></h1>
+          <h1>{t.h1a} Mi yo es un yopará</h1>
           <p>{t.intro}</p>
           <div className="d-meta">
             {t.meta.map(([k, v]) => (
               <div key={k}><b>{k}</b><span>{v}</span></div>
             ))}
           </div>
-          <p className="d-support">{t.support}</p>
+          <Support className="d-support" label={lang === 'es' ? 'Con el apoyo de' : 'Supported by'} />
         </div>
       </header>
 
@@ -181,7 +180,7 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
         </Section>
       </main>
 
-      <Footer right={t.foot} />
+      <Footer lang={lang} />
       <Lightbox labels={t.lb} />
     </div>
   );

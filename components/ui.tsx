@@ -2,39 +2,77 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { EMAIL, TEASER_ID } from '@/lib/data';
 
-export function LangSwitch({ lang, esHref, enHref }: { lang: 'es' | 'en'; esHref: string; enHref: string }) {
+export const LOGO = '/img/logo-mi-yo-es-un-yopara.png';
+export const LOGO_IAAVIM = '/img/logo-iaavim-blanco.png';
+
+type Lang = 'es' | 'en';
+
+export function LangSwitch({ lang, esHref, enHref }: { lang: Lang; esHref: string; enHref: string }) {
   return (
-    <span className="lang">
-      <Link href={enHref} className={lang === 'en' ? 'on' : undefined}>EN</Link>
-      <i>|</i>
-      <Link href={esHref} className={lang === 'es' ? 'on' : undefined}>ES</Link>
-    </span>
+    <div className="lang" role="group" aria-label={lang === 'es' ? 'Idioma' : 'Language'}>
+      <Link href={enHref} className={lang === 'en' ? 'on' : undefined} hrefLang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</Link>
+      <Link href={esHref} className={lang === 'es' ? 'on' : undefined} hrefLang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</Link>
+    </div>
   );
 }
 
-export function TopBar({ left, lang = 'es', esHref = '/', enHref = '/en/sponsors' }: { left: string; lang?: 'es' | 'en'; esHref?: string; enHref?: string }) {
+/** Menú común a todas las páginas. EN | ES siempre a la derecha. */
+export function Nav({
+  active,
+  lang = 'es',
+  esHref = '/',
+  enHref = '/en/sponsors',
+  home = false,
+}: {
+  active: 'home' | 'prensa' | 'sponsors';
+  lang?: Lang;
+  esHref?: string;
+  enHref?: string;
+  home?: boolean;
+}) {
+  const links: [typeof active, string, string][] = [
+    ['home', 'Home', '/'],
+    ['prensa', lang === 'es' ? 'Prensa' : 'Press', '/prensa'],
+    ['sponsors', 'Sponsors', lang === 'es' ? '/sponsors' : '/en/sponsors'],
+  ];
   return (
-    <nav className="d-top">
-      <Link href="/" className="d-home">{left}</Link>
-      <span className="d-nav">
-        <Link href="/">Home</Link>
-        <Link href="/prensa">{lang === 'es' ? 'Prensa' : 'Press'}</Link>
-        <Link href={lang === 'es' ? '/sponsors' : '/en/sponsors'}>Sponsors</Link>
-        <LangSwitch lang={lang} esHref={esHref} enHref={enHref} />
-      </span>
+    <nav className={home ? 'nav nav-home' : 'nav'}>
+      <Link href="/" className="nav-logo" aria-label="Mi yo es un yopará">
+        {!home && <img src={LOGO} alt="" width={1400} height={1049} />}
+      </Link>
+      <div className="nav-links">
+        {links.map(([key, label, href]) => (
+          <Link key={key} href={href} className={active === key ? 'on' : undefined} aria-current={active === key ? 'page' : undefined}>
+            {label}
+          </Link>
+        ))}
+      </div>
+      <LangSwitch lang={lang} esHref={esHref} enHref={enHref} />
     </nav>
   );
 }
 
-export function Section({ n, label, children }: { n: string; label: string; children: ReactNode }) {
+/** @deprecated se mantiene por compatibilidad: usa Nav */
+export function TopBar({ lang = 'es', esHref, enHref }: { left?: string; lang?: Lang; esHref?: string; enHref?: string }) {
+  return <Nav active={esHref === '/prensa' ? 'prensa' : 'sponsors'} lang={lang} esHref={esHref} enHref={enHref} />;
+}
+
+/** Bloque de página interna: nombre de la sección a la izquierda, contenido a la derecha. */
+export function Section({ label, children }: { n?: string; label: string; children: ReactNode }) {
   return (
-    <section className="d-sec">
-      <div className="d-side">
-        <span className="d-num">{n}</span>
-        <span className="d-label">{label}</span>
-      </div>
-      <div className="d-main">{children}</div>
+    <section className="blk">
+      <h2 className="blk-label">{label}</h2>
+      <div className="blk-body">{children}</div>
     </section>
+  );
+}
+
+export function Support({ label = 'Con el apoyo de', className = 'support' }: { label?: string; className?: string }) {
+  return (
+    <div className={className}>
+      <span>{label}</span>
+      <img src={LOGO_IAAVIM} alt="Gobierno de Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)" width={1200} height={201} />
+    </div>
   );
 }
 
@@ -44,40 +82,42 @@ export function Poster({ src, caption, download }: { src: string; caption: strin
       <a href={src} data-lb data-cap={caption}>
         <img src={src} width={800} height={1200} alt={`Mi yo es un yopará — ${caption}`} />
       </a>
-      {download && (
-        <figcaption>
-          <span>{caption} · 800 × 1200 px</span>
-          <a href={src} download>{download}</a>
-        </figcaption>
-      )}
+      <figcaption>
+        <span>{caption}</span>
+        {download && <a href={src} download>{download}</a>}
+      </figcaption>
     </figure>
   );
 }
 
 export function Teaser({ title }: { title: string }) {
   return (
-    <div className="d-vid">
-      <div className="d-embed">
+    <div className="vid">
+      <div className="embed">
         <iframe
-          src={`https://www.youtube.com/embed/${TEASER_ID}`}
+          src={`https://www.youtube.com/embed/${TEASER_ID}?rel=0`}
           title="Mi yo es un yopará — Teaser"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
       </div>
-      <div className="d-vmeta">
-        <p className="d-vt">{title}</p>
-      </div>
+      <p className="vid-title">{title}</p>
     </div>
   );
 }
 
-export function Footer({ right }: { right: string }) {
+export function Footer({ lang = 'es' }: { right?: string; lang?: Lang }) {
   return (
-    <footer className="d-foot">
-      <span>{right}</span>
-      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+    <footer className="sfoot">
+      <Link href="/" className="sfoot-logo" aria-label="Mi yo es un yopará">
+        <img src={LOGO} alt="" width={1400} height={1049} />
+      </Link>
+      <Support label={lang === 'es' ? 'Con el apoyo de' : 'Supported by'} className="sfoot-support" />
+      <p className="sfoot-meta">
+        {lang === 'es' ? 'Hecho en Oberá, Misiones, Argentina' : 'Made in Oberá, Misiones, Argentina'}
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      </p>
     </footer>
   );
 }

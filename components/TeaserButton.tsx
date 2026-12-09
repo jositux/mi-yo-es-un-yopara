@@ -1,10 +1,29 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { TEASER_ID } from '@/lib/data';
 
-export default function TeaserButton({ label, className }: { label: string; className?: string }) {
+export function PlayIcon({ size = 12 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2.5 1.2 10.5 6l-8 4.8z" fill="currentColor" />
+    </svg>
+  );
+}
+
+/** Botón que abre el teaser a pantalla completa. */
+export default function TeaserButton({
+  label,
+  className,
+  children,
+  ariaLabel,
+}: {
+  label?: string;
+  className?: string;
+  children?: ReactNode;
+  ariaLabel?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -20,23 +39,28 @@ export default function TeaserButton({ label, className }: { label: string; clas
 
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)}>
-        <span className="play" aria-hidden>▶</span> {label}
+      <button type="button" className={className} onClick={() => setOpen(true)} aria-label={ariaLabel}>
+        {children ?? (
+          <>
+            <PlayIcon /> {label}
+          </>
+        )}
       </button>
-      {open && createPortal(
-        <div className="tm" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
-          <button className="tm-x" aria-label="Cerrar" onClick={() => setOpen(false)}>×</button>
-          <div className="tm-frame" onClick={(e) => e.stopPropagation()}>
-            <iframe
-              src={`https://www.youtube.com/embed/${TEASER_ID}?autoplay=1&rel=0`}
-              title="Mi yo es un yopará — Teaser"
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
-          </div>
-        </div>,
-        document.body
-      )}
+      {open &&
+        createPortal(
+          <div className="tm" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
+            <button className="tm-x" aria-label="Cerrar" onClick={() => setOpen(false)}>×</button>
+            <div className="tm-frame" onClick={(e) => e.stopPropagation()}>
+              <iframe
+                src={`https://www.youtube.com/embed/${TEASER_ID}?autoplay=1&rel=0`}
+                title="Mi yo es un yopará — Teaser"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
     </>
   );
 }

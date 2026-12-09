@@ -1,11 +1,10 @@
 import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
 import Slider, { type Slide } from '@/components/Slider';
-import TeaserButton from '@/components/TeaserButton';
-import { LangSwitch } from '@/components/ui';
-import { EMAIL, POSTER_V, STILLS } from '@/lib/data';
-
-const LOGO = '/img/logo-mi-yo-es-un-yopara.png';
+import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
+import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
+import { LOGO, Nav, Support } from '@/components/ui';
+import { CREDITS, STILLS } from '@/lib/data';
 
 const N = (file: string, cap: string): Slide => ({ src: `/img/stills/${file}.jpg`, cap });
 const O = (k: keyof typeof STILLS): Slide => ({ src: STILLS[k].src, cap: STILLS[k].es });
@@ -37,117 +36,143 @@ const SLIDES: Slide[] = [
   O('manito'),
 ];
 
+// Créditos: los tres principales arriba, el resto del equipo y la música debajo.
+const LEAD_ROLES = ['Guion y dirección', 'Poema y voz en off', 'Producción general'];
+const LEAD = LEAD_ROLES.map((r) => CREDITS.find(([role]) => role === r)!).filter(Boolean);
+const MUSIC = CREDITS.filter(([role]) => role.startsWith('Música'));
+const TEAM = CREDITS.filter(([role]) => !LEAD_ROLES.includes(role) && !role.startsWith('Música'));
+
+const FICHA: [string, string][] = [
+  ['Duración', '14:44 min'],
+  ['Técnica', 'Animación 3D e imagen real'],
+  ['Idiomas', 'Guaraní, español, portugués y otros idiomas'],
+  ['Origen', 'Oberá, Misiones, Argentina'],
+  ['Estreno', 'Mayo 2027'],
+  ['Circuito', 'Festivales internacionales 2027–2028'],
+];
+
 export default function HomePage() {
   return (
     <div className="home">
-      {/* HERO */}
-      <header className="h-hero">
-        <video className="h-video" autoPlay muted loop playsInline preload="auto" poster="/img/hero-poster.jpg">
-          <source src="/video/hero-loop.mp4" type="video/mp4" />
-        </video>
-        <div className="h-shade" />
-        <nav className="h-nav">
-          <span className="h-mark">Un ensayo audiovisual de Josi Guaimas</span>
-          <span className="h-links">
-            <Link href="/prensa">Prensa</Link>
-            <Link href="/sponsors">Sponsors</Link>
-            <LangSwitch lang="es" esHref="/" enHref="/en/sponsors" />
-          </span>
-        </nav>
-        <div className="h-center">
-          <h1 className="h-logo">
+      <Nav active="home" home />
+
+      {/* APERTURA: formato cine */}
+      <header className="open">
+        <div className="frame frame-open">
+          <video className="frame-media h-video" autoPlay muted loop playsInline preload="auto" poster="/img/hero-poster.jpg">
+            <source src="/video/hero-loop.mp4" type="video/mp4" />
+          </video>
+          <h1 className="open-logo">
             <img src={LOGO} alt="Mi yo es un yopará" width={1400} height={1049} />
           </h1>
-          <p className="h-sub">Basado en el poema de <b>Cristino Bogado</b></p>
-          <div className="h-cta">
-            <TeaserButton label="Ver teaser" className="btn btn-light" />
-            <Link href="/prensa" className="btn btn-ghost">Press kit</Link>
+        </div>
+        <div className="open-bottom">
+          <p className="credit">
+            Un ensayo audiovisual de Josi Guaimas
+            <span>Basado en el poema homónimo de Cristino Bogado</span>
+          </p>
+          <div className="actions">
+            <TeaserButton className="btn btn-light">
+              <PlayIcon /> Ver teaser
+            </TeaserButton>
+            <Link href="/prensa" className="btn">Press kit</Link>
           </div>
         </div>
       </header>
 
       {/* POEMA */}
-      <section className="h-poem">
-        <p className="h-kicker">Mi yo es un jopará</p>
-        <blockquote>
-          “Mi Yo es un jopará de española balbuceante y guaraní guarango.”
+      <section className="poem" data-reveal>
+        <div className="frame frame-iris">
+          <img className="frame-media" src="/img/stills/nina-en-el-altar.jpg" alt="La niña en el Kurusú Jegua" loading="lazy" />
+        </div>
+        <blockquote className="poem-lines">
+          <p className="line" data-reveal style={{ ['--d' as string]: '500ms' }}>Mi Yo es un Yopará de española balbuceante y guaraní guarango.</p>
+          <p className="line line-b" data-reveal style={{ ['--d' as string]: '1500ms' }}>Es una comida verbal, una oración gastronómica.</p>
+          <cite data-reveal style={{ ['--d' as string]: '2300ms' }}>Cristino Bogado</cite>
         </blockquote>
-        <cite>Cristino Bogado</cite>
-        <p className="h-poem-sub">Es una comida verbal, una oración gastronómica.</p>
       </section>
 
-      {/* STORYLINE + STRIP */}
-      <section className="h-story">
-        <div className="h-story-text">
-          <p className="h-kicker">Storyline</p>
-          <h2>
-            Donde las lenguas se mezclan una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre
-            ella.
-          </h2>
-          <p>
-            Un viaje sensorial por una identidad hecha de mezclas. Animación e imagen real, guaraní, español y
-            portugués: el yopará convertido en paisaje.
-          </p>
-        </div>
-        <Slider slides={SLIDES} labels={{ prev: 'Anterior', next: 'Siguiente' }} />
+      {/* STORYLINE */}
+      <section className="story">
+        <aside data-reveal>
+          <b>14:44 min</b>
+          Oberá, Misiones
+          <br />
+          Triple Frontera
+        </aside>
+        <ScrubText>
+          {'Donde las lenguas se mezclan una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella.'}
+        </ScrubText>
+        <p data-reveal style={{ ['--d' as string]: '200ms' }}>
+          Un viaje sensorial por una identidad hecha de mezclas. Animación e imagen real, guaraní, español y portugués:
+          el yopará convertido en paisaje.
+        </p>
+      </section>
+
+      {/* FOTOGRAMAS */}
+      <section className="reel" aria-label="Fotogramas" data-reveal>
+        <Slider slides={SLIDES} labels={{ prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' }} />
       </section>
 
       {/* DIVISOR */}
-      <figure className="h-divider">
-        <img src="/img/stills/dunas-al-anochecer.jpg" alt="Dunas de piel al anochecer" loading="lazy" />
+      <figure className="divider" data-reveal>
+        <img src="/img/stills/criatura-sobre-la-piel.jpg" alt="Yaguareté Apyká sobre la piel" loading="lazy" />
       </figure>
 
       {/* TEASER */}
-      <section className="h-teaser">
-        <div className="h-wrap">
-          <p className="h-kicker">Teaser oficial</p>
-          <div className="h-embed">
-            <iframe
-              src="https://www.youtube.com/embed/CzjgdyKqQMA?rel=0"
-              title="Mi yo es un yopará — Teaser"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
+      <section className="teaser" data-reveal>
+        <div className="teaser-head">
+          <h2>Teaser</h2>
+          <span>30 s</span>
+        </div>
+        <TeaserButton className="screen" ariaLabel="Ver teaser">
+          <img src="/img/stills/dunas-al-anochecer.jpg" alt="" loading="lazy" />
+          <i><PlayIcon size={22} /></i>
+        </TeaserButton>
+      </section>
+
+      {/* CRÉDITOS FINALES */}
+      <section className="credits" aria-label="Créditos">
+        <img data-reveal className="credits-logo" src={LOGO} alt="Mi yo es un yopará" width={1400} height={1049} loading="lazy" />
+
+        <dl className="lead-cr">
+          {LEAD.map(([role, name], i) => (
+            <div key={role} data-reveal style={{ ['--d' as string]: `${i * 180}ms` }}><dt>{role}</dt><dd>{name}</dd></div>
+          ))}
+        </dl>
+
+        <dl className="team">
+          {TEAM.map(([role, name], i) => (
+            <div key={role} data-reveal style={{ ['--d' as string]: `${(i % 4) * 90}ms` }}><dt>{role}</dt><dd>{name}</dd></div>
+          ))}
+        </dl>
+
+        <dl className="team music">
+          {MUSIC.map(([role, name], i) => (
+            <div key={role} data-reveal style={{ ['--d' as string]: `${i * 90}ms` }}><dt>{role}</dt><dd>{name}</dd></div>
+          ))}
+        </dl>
+
+        <p className="dedic" data-reveal>Dedicado a mamá y papá.</p>
+
+        <dl className="ficha" data-reveal>
+          {FICHA.map(([k, v]) => (
+            <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+
+        <div data-reveal>
+          <Support />
+        </div>
+        <p className="made">Hecho en Oberá, Misiones, Argentina.</p>
+
+        <div className="cta">
+          <Link href="/prensa" className="btn">Press kit completo</Link>
+          <Link href="/sponsors" className="btn">Ser sponsor</Link>
         </div>
       </section>
 
-
-      {/* FICHA */}
-      <section className="h-facts">
-        <div className="h-wrap h-facts-grid">
-          <a href={POSTER_V} data-lb data-cap="Afiche oficial" className="h-poster">
-            <img src={POSTER_V} alt="Afiche de Mi yo es un yopará" width={800} height={1200} loading="lazy" />
-          </a>
-          <div>
-            <p className="h-kicker">El cortometraje</p>
-            <dl className="h-dl">
-              <div><dt>Dirección</dt><dd>Josi Guaimas</dd></div>
-              <div><dt>Poema y voz</dt><dd>Cristino Bogado</dd></div>
-              <div><dt>Duración</dt><dd>14:44 min</dd></div>
-              <div><dt>Técnica</dt><dd>Animación 3D e imagen real</dd></div>
-              <div><dt>Idiomas</dt><dd>Guaraní, español, portugués y otros idiomas</dd></div>
-              <div><dt>Origen</dt><dd>Oberá, Misiones, Argentina</dd></div>
-              <div><dt>Estreno</dt><dd>Mayo 2027</dd></div>
-              <div><dt>Circuito</dt><dd>Festivales internacionales 2027 – 2028</dd></div>
-            </dl>
-            <div className="h-cta" style={{ justifyContent: 'flex-start', marginTop: 32 }}>
-              <Link href="/prensa" className="btn btn-light">Press kit</Link>
-              <Link href="/sponsors" className="btn btn-ghost">Ser sponsor</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="h-foot">
-        <img src={LOGO} alt="" width={1400} height={1049} className="h-foot-logo" />
-        <p>Con el apoyo del Instituto de Artes Audiovisuales de Misiones (IAAviM) · Gobierno de Misiones</p>
-        <p>Inspirado en nuestra querida Triple Frontera · Hecho en Oberá, Misiones, Argentina</p>
-        <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-      </footer>
-
+      <RevealOnScroll />
       <Lightbox labels={{ close: 'Cerrar', prev: 'Anterior', next: 'Siguiente' }} />
     </div>
   );

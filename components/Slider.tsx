@@ -4,20 +4,48 @@ import { useEffect, useRef, useState } from 'react';
 
 export type Slide = { src: string; cap: string };
 
+const Arrow = ({ dir }: { dir: 'l' | 'r' }) => (
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+    <path
+      d={dir === 'l' ? 'M12.5 4.5 7 10l5.5 5.5' : 'M7.5 4.5 13 10l-5.5 5.5'}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
 /**
- * Horizontal film-strip slider.
- * Arrows, mouse drag, trackpad / touch swipe and keyboard arrows move it.
- * Each slide is an <a data-lb> so the page Lightbox opens it large.
+ * Tira de fotogramas: 3 por vista en desktop, 1 en mobile.
+ * Flechas, arrastre con mouse, swipe y teclado. Cada imagen abre el Lightbox.
  */
-export default function Slider({ slides, labels }: { slides: Slide[]; labels: { prev: string; next: string } }) {
+export default function Slider({
+  slides,
+  labels,
+}: {
+  slides: Slide[];
+  labels: { prev: string; next: string; of: string; unit: string };
+}) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, x: 0, left: 0, moved: false });
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const [view, setView] = useState({ first: 1, last: 3, start: true, end: false });
 
   const update = () => {
     const el = track.current;
-    if (!el) return;
-    setEdge({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+    if (!el || !el.firstElementChild) return;
+    const item = el.firstElementChild as HTMLElement;
+    const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
+    const step = item.offsetWidth + gap;
+    const perView = Math.max(1, Math.round((el.clientWidth - parseFloat(getComputedStyle(el).paddingLeft) * 2 + gap) / step));
+    const first = Math.min(slides.length, Math.round(el.scrollLeft / step) + 1);
+    setView({
+      first,
+      last: Math.min(slides.length, first + perView - 1),
+      start: el.scrollLeft < 8,
+      end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8,
+    });
   };
 
   useEffect(() => {
@@ -30,12 +58,13 @@ export default function Slider({ slides, labels }: { slides: Slide[]; labels: { 
       el.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const move = (dir: number) => {
     const el = track.current;
     if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: 'smooth' });
   };
 
   const onDown = (e: React.PointerEvent) => {
@@ -55,7 +84,6 @@ export default function Slider({ slides, labels }: { slides: Slide[]; labels: { 
     drag.current.down = false;
     track.current?.classList.remove('is-drag');
   };
-  // A drag should not open the lightbox
   const onClickCapture = (e: React.MouseEvent) => {
     if (drag.current.moved) {
       e.preventDefault();
@@ -70,6 +98,7 @@ export default function Slider({ slides, labels }: { slides: Slide[]; labels: { 
         ref={track}
         className="sl-track"
         tabIndex={0}
+        aria-label={labels.unit}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') move(1);
           if (e.key === 'ArrowLeft') move(-1);
@@ -82,15 +111,22 @@ export default function Slider({ slides, labels }: { slides: Slide[]; labels: { 
         onDragStart={(e) => e.preventDefault()}
       >
         {slides.map((s) => (
-          <a key={s.src} href={s.src} data-lb data-cap={s.cap} className="sl-item">
-            <img src={s.src} alt={s.cap} loading="lazy" draggable={false} />
-            <span>{s.cap}</span>
-          </a>
+          <figure key={s.src} className="sl-item">
+            <a href={s.src} data-lb data-cap={s.cap}>
+              <img src={s.src} alt={s.cap} loading="lazy" draggable={false} width={1920} height={1080} />
+            </a>
+            <figcaption>{s.cap}</figcaption>
+          </figure>
         ))}
       </div>
-      <div className="sl-nav">
-        <button type="button" aria-label={labels.prev} onClick={() => move(-1)} disabled={edge.start}>←</button>
-        <button type="button" aria-label={labels.next} onClick={() => move(1)} disabled={edge.end}>→</button>
+      <div className="sl-bar">
+        <p className="sl-count">
+          <b>{view.first === view.last ? view.first : `${view.first}–${view.last}`}</b> {labels.of} {slides.length} {labels.unit}
+        </p>
+        <div className="sl-nav">
+          <button type="button" aria-label={labels.prev} onClick={() => move(-1)} disabled={view.start}><Arrow dir="l" /></button>
+          <button type="button" aria-label={labels.next} onClick={() => move(1)} disabled={view.end}><Arrow dir="r" /></button>
+        </div>
       </div>
     </div>
   );

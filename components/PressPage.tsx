@@ -1,22 +1,21 @@
 import Lightbox from '@/components/Lightbox';
-import { Footer, Poster, Section, Teaser, TopBar } from '@/components/ui';
+import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
 import {
   AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, PRESS_GALLERY, STILLS, SUPPORT_ES, THANKS,
 } from '@/lib/data';
 
 export default function PressPage() {
   return (
-    <div>
-      <TopBar left="Prensa · Mi yo es un yopará · 2026" esHref="/prensa" />
+    <div className="inner">
+      <Nav active="prensa" esHref="/prensa" />
 
       <header className="d-cover">
         <Poster src={POSTER_V} caption="Afiche oficial" download="Descargar afiche" />
         <div className="d-intro">
-          <p className="k">Cortometraje experimental · 2026</p>
-          <h1>Mi yo es un <em>yopará</em></h1>
+          <h1>Mi yo es un yopará</h1>
           <p>
-            Un poema audiovisual sobre la identidad mestiza de la Triple Frontera, en animación 3D e imagen real,
-            basado en el poema de Cristino Bogado.
+            Un ensayo audiovisual sobre la identidad mestiza de la Triple Frontera, en animación 3D e imagen real,
+            basado en el poema homónimo de Cristino Bogado.
           </p>
           <div className="d-meta">
             <div><b>Dirección</b><span>Josi Guaimas</span></div>
@@ -24,9 +23,7 @@ export default function PressPage() {
             <div><b>Duración</b><span>14:44 min</span></div>
             <div><b>País</b><span>Argentina</span></div>
           </div>
-          <p className="d-support">
-            Con el apoyo del Instituto de Artes Audiovisuales de Misiones (IAAviM) · Gobierno de Misiones
-          </p>
+          <Support className="d-support" />
         </div>
       </header>
 
@@ -79,7 +76,7 @@ export default function PressPage() {
             ese yo digital en un rito vivo de la región, el altar de kurusu jeguá.
           </p>
           <blockquote className="d-quote">
-            “Mi Yo es un jopará de española balbuceante y guaraní guarango”
+            Mi Yo es un Yopará de española balbuceante y guaraní guarango.
             <cite>Cristino Bogado</cite>
           </blockquote>
         </Section>
@@ -174,7 +171,7 @@ export default function PressPage() {
         </Section>
       </main>
 
-      <Footer right="Mi yo es un yopará · Josi Guaimas · 2026 · Hecho en Oberá, Misiones" />
+      <Footer />
       <Lightbox labels={{ close: 'Cerrar', prev: 'Anterior', next: 'Siguiente' }} />
     </div>
   );

@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Familjen_Grotesk, Newsreader } from 'next/font/google';
 import './globals.css';
+import Particles from '@/components/Particles';
 import { OG_IMAGE, SITE_URL } from '@/lib/data';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const serif = Newsreader({ subsets: ['latin'], weight: ['300', '400'], variable: '--font-serif', display: 'swap' });
+const sans = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-sans', display: 'swap' });
+
+// Activa las apariciones al hacer scroll antes del primer pintado (evita parpadeos).
+const FX = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')}catch(e){}`;
 
 const DESCRIPTION =
-  'Ensayo audiovisual de Josi Guaimas basado en el poema de Cristino Bogado. Animación 3D e imagen real sobre la identidad mestiza de la Triple Frontera. Hecho en Oberá, Misiones, Argentina.';
+  'Ensayo audiovisual de Josi Guaimas basado en el poema homónimo de Cristino Bogado. Animación 3D e imagen real sobre la identidad mestiza de la Triple Frontera. Hecho en Oberá, Misiones, Argentina.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,12 +60,18 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 
-export const viewport: Viewport = { themeColor: '#14100c' };
+export const viewport: Viewport = { themeColor: '#000000' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={inter.variable}>
-      <body>{children}</body>
+    <html lang="es" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: FX }} />
+      </head>
+      <body>
+        <Particles />
+        {children}
+      </body>
     </html>
   );
 }
