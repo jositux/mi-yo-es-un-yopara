@@ -56,7 +56,7 @@ const T = {
     press: 'Press kit',
     poemAlt: 'La niña en el Kurusú Jegua',
     lines: ['Mi Yo es un Yopará de española balbuceante y guaraní guarango.', 'Es una comida verbal, una oración gastronómica.'],
-    aside: ['Oberá, Misiones', 'Triple Frontera'],
+    aside: ['Oberá, Misiones, AR', 'Triple Frontera'],
     story:
       'Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas despiertan los apyká, pequeñas criaturas de madera, y así despierta el lenguaje.',
     storyP:
@@ -91,7 +91,7 @@ const T = {
     press: 'Press kit',
     poemAlt: 'The girl at the Kurusú Jegua',
     lines: ['My Self is a Yopará of stammering Spanish and rough Guaraní.', 'It is a verbal meal, a gastronomic prayer.'],
-    aside: ['Oberá, Misiones', 'Triple Frontier'],
+    aside: ['Oberá, Misiones, AR', 'Triple Frontier'],
     story: 'Where words blend, skins become territory. Upon them the apyká awaken, small wooden creatures, and so language awakens.',
     storyP:
       'A sensory journey through a mestizo identity. Animation and live action, in Guaraní, Spanish, Portuguese and other voices: yopará becoming visible.',
