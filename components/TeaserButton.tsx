@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { TEASER_ID } from '@/lib/data';
 
 export default function TeaserButton({ label, className }: { label: string; className?: string }) {
@@ -22,7 +23,7 @@ export default function TeaserButton({ label, className }: { label: string; clas
       <button type="button" className={className} onClick={() => setOpen(true)}>
         <span className="play" aria-hidden>▶</span> {label}
       </button>
-      {open && (
+      {open && createPortal(
         <div className="tm" role="dialog" aria-modal="true" onClick={() => setOpen(false)}>
           <button className="tm-x" aria-label="Cerrar" onClick={() => setOpen(false)}>×</button>
           <div className="tm-frame" onClick={(e) => e.stopPropagation()}>
@@ -33,7 +34,8 @@ export default function TeaserButton({ label, className }: { label: string; clas
               allowFullScreen
             />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

@@ -1,12 +1,40 @@
 import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
+import Slider, { type Slide } from '@/components/Slider';
 import TeaserButton from '@/components/TeaserButton';
 import { LangSwitch } from '@/components/ui';
 import { EMAIL, POSTER_V, STILLS } from '@/lib/data';
 
 const LOGO = '/img/logo-mi-yo-es-un-yopara.png';
-const STRIP = ['manada', 'patita', 'coati', 'tortugas', 'tatu', 'yaguarete', 'pecari', 'maiz', 'mandarina', 'almidon', 'manito', 'bolsos'] as const;
-const MOSAIC = ['piel', 'manada', 'coati', 'patita', 'ordem', 'manito', 'playmobil', 'yuyos', 'tatu'] as const;
+
+const N = (file: string, cap: string): Slide => ({ src: `/img/stills/${file}.jpg`, cap });
+const O = (k: keyof typeof STILLS): Slide => ({ src: STILLS[k].src, cap: STILLS[k].es });
+const SLIDES: Slide[] = [
+  N('retrato-en-el-altar', 'Retrato en el altar Kurusu Jeguá'),
+  N('animales-sobre-la-piel', 'Animales de madera recorren la piel'),
+  O('manada'),
+  N('cruz-de-neon', 'Cruz de neón en el altar'),
+  N('chipa', 'Chipa'),
+  O('coati'),
+  N('la-muneca', 'La muñeca'),
+  N('criatura-sobre-la-piel', 'Criatura de madera sobre la piel'),
+  N('rosarios-de-chipa', 'Rosarios de chipa y porotos'),
+  O('tatu'),
+  N('mascara-en-el-desierto', 'Máscara en el desierto de piel'),
+  N('bolsos-con-mandioca', 'Bolsos del mercado con mandioca'),
+  O('yaguarete'),
+  N('nina-en-el-altar', 'La niña en el altar'),
+  N('almidon', 'Almidón de mandioca'),
+  O('tortugas'),
+  N('yuyos-en-el-altar', 'Yuyos en el altar'),
+  N('filamentos-de-luz', 'Filamentos de luz'),
+  O('pecari'),
+  O('mandarina'),
+  O('maiz'),
+  O('bolsos'),
+  O('patita'),
+  O('manito'),
+];
 
 export default function HomePage() {
   return (
@@ -61,14 +89,13 @@ export default function HomePage() {
             portugués: el yopará convertido en paisaje.
           </p>
         </div>
-        <div className="h-marquee" aria-hidden>
-          <div className="h-track">
-            {[...STRIP, ...STRIP].map((k, i) => (
-              <img key={k + i} src={STILLS[k].src} alt="" loading="lazy" />
-            ))}
-          </div>
-        </div>
+        <Slider slides={SLIDES} labels={{ prev: 'Anterior', next: 'Siguiente' }} />
       </section>
+
+      {/* DIVISOR */}
+      <figure className="h-divider">
+        <img src="/img/stills/dunas-al-anochecer.jpg" alt="Dunas de piel al anochecer" loading="lazy" />
+      </figure>
 
       {/* TEASER */}
       <section className="h-teaser">
@@ -86,19 +113,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* MOSAIC */}
-      <section className="h-mosaic">
-        <div className="h-wrap">
-          <p className="h-kicker">Fotogramas</p>
-          <div className="h-grid">
-            {MOSAIC.map((k, i) => (
-              <a key={k} href={STILLS[k].src} data-lb data-cap={STILLS[k].es} className={`g${i}`}>
-                <img src={STILLS[k].src} alt={STILLS[k].es} loading="lazy" />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* FICHA */}
       <section className="h-facts">

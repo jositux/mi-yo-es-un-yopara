@@ -1,4 +1,5 @@
-export const SITE_URL = 'https://miyoesunyopara.com';
+export const SITE_URL = 'https://www.miyoesunyopara.com';
+export const OG_IMAGE = '/img/og-mi-yo-es-un-yopara.jpg';
 export const TEASER_ID = 'CzjgdyKqQMA';
 export const EMAIL = 'jm.guaimas@gmail.com';
 export const PHONE = '+54 9 3755 655531';
