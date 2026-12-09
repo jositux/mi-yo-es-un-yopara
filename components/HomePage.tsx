@@ -58,9 +58,9 @@ const T = {
     lines: ['Mi Yo es un Yopará de española balbuceante y guaraní guarango.', 'Es una comida verbal, una oración gastronómica.'],
     aside: ['Oberá, Misiones', 'Triple Frontera'],
     story:
-      'Donde las lenguas se mezclan una piel se vuelve territorio y pequeñas criaturas de madera despiertan sobre ella.',
+      'Donde las palabras se mezclan, las pieles se vuelven territorio. Sobre ellas despiertan los apyká, pequeñas criaturas de madera, y así despierta el lenguaje.',
     storyP:
-      'Un viaje sensorial por una identidad hecha de mezclas. Animación e imagen real, guaraní, español, portugués y otras lenguas: el yopará convertido en paisaje.',
+      'Un viaje sensorial por una identidad mestiza. Animación e imagen real, en guaraní, español, portugués y otras voces: el yopará convertido en paisaje.',
     reel: { label: 'Fotogramas', prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' },
     dividerAlt: 'Yaguareté Apyká sobre la piel',
     watch: 'Ver teaser',
@@ -92,9 +92,9 @@ const T = {
     poemAlt: 'The girl at the Kurusú Jegua',
     lines: ['My Self is a Yopará of stammering Spanish and rough Guaraní.', 'It is a verbal meal, a gastronomic prayer.'],
     aside: ['Oberá, Misiones', 'Triple Frontier'],
-    story: 'Where languages blend, skin becomes territory and small wooden creatures awaken upon it.',
+    story: 'Where words blend, skins become territory. Upon them the apyká awaken, small wooden creatures, and so language awakens.',
     storyP:
-      'A sensory journey through an identity made of mixtures. Animation and live action, Guaraní, Spanish, Portuguese and other languages: yopará turned into landscape.',
+      'A sensory journey through a mestizo identity. Animation and live action, in Guaraní, Spanish, Portuguese and other voices: yopará turned into landscape.',
     reel: { label: 'Stills', prev: 'Previous', next: 'Next', of: 'of', unit: 'stills' },
     dividerAlt: 'Apyká jaguar on the skin',
     watch: 'Watch the teaser',

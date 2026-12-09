@@ -24,7 +24,7 @@ export const FAQ_ES: Faq[] = [
   },
   {
     q: '¿Qué es el Kurusú Jegua?',
-    a: 'Kurusú jegua quiere decir “cruz adornada”. Es parte del Kurusu Ára, el Día de la Cruz que se celebra cada 3 de mayo en Paraguay y la región: la cruz se viste con chipas, rosarios de maní y caramelos, flores y hojas, y después del rezo se reparte entre quienes participan. La tradición llegó con las misiones jesuitas y franciscanas y sigue viva en muchas familias, como la familia Antar de Asunción, a quien la película agradece. En el cierre, filmado en imagen real, aparece un Kurusú Jegua cubierto de chipas, collares de porotos y luces.',
+    a: 'Kurusú jegua quiere decir “cruz adornada”. Es parte del Kurusu Ára, el Día de la Cruz que se celebra cada 3 de mayo en Paraguay y la región: la cruz se viste con chipas, rosarios de maní y caramelos, flores y hojas, y después del rezo se reparte entre quienes participan. La tradición llegó con las misiones jesuitas y franciscanas y sigue viva en muchas familias, como la familia Antar de Asunción, a quien la película agradece. En la película aparece como parte del paisaje de la región.',
   },
   {
     q: '¿Qué es el Museo del Barro?',
@@ -79,7 +79,7 @@ export const FAQ_EN: Faq[] = [
   },
   {
     q: 'What is the Kurusú Jegua?',
-    a: 'Kurusú jegua means “adorned cross”. It belongs to Kurusu Ára, the Day of the Cross celebrated every 3 May in Paraguay and the surrounding region: the cross is dressed with chipa bread, rosaries of peanuts and candies, flowers and leaves, which are shared among everyone after the prayers. The tradition arrived with the Jesuit and Franciscan missions and is still kept by many families, such as the Antar family of Asunción, whom the film thanks. The film closes in live action with a Kurusú Jegua covered in chipa, bean necklaces and lights.',
+    a: 'Kurusú jegua means “adorned cross”. It belongs to Kurusu Ára, the Day of the Cross celebrated every 3 May in Paraguay and the surrounding region: the cross is dressed with chipa bread, rosaries of peanuts and candies, flowers and leaves, which are shared among everyone after the prayers. The tradition arrived with the Jesuit and Franciscan missions and is still kept by many families, such as the Antar family of Asunción, whom the film thanks. In the film it appears as part of the landscape of the region.',
   },
   {
     q: 'What is the Museo del Barro?',
