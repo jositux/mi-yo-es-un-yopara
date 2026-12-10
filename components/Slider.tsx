@@ -4,8 +4,8 @@ import { thumb } from '@/lib/data';
 
 import { useEffect, useRef, useState } from 'react';
 
-/** dl: texto del botón de descarga (opcional, para prensa). */
-export type Slide = { src: string; cap: string; dl?: string };
+import type { Slide } from '@/lib/data';
+export type { Slide };
 
 const Arrow = ({ dir }: { dir: 'l' | 'r' }) => (
   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">

@@ -3,7 +3,7 @@ import Slider from '@/components/Slider';
 import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import {
-  AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, PRESS_GALLERY, STILLS, SUPPORT_EN, SUPPORT_ES, THANKS,
+  AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, reelSlides, SUPPORT_EN, SUPPORT_ES, THANKS,
 } from '@/lib/data';
 
 type Lang = 'es' | 'en';
@@ -64,7 +64,7 @@ const T = {
     downloadJpgLower: 'descargar JPG',
     stillsH: 'Imágenes para prensa',
     zip: 'Descargar todo en ZIP',
-    zipMeta: '18 imágenes · 4,3 MB',
+    zipMeta: '28 fotogramas y 2 afiches · 5,9 MB',
     stillsP: (
       <>
         Fotogramas del cortometraje en JPG, libres para uso periodístico citando <em>Mi yo es un yopará</em>, de Josi
@@ -144,7 +144,7 @@ const T = {
     downloadJpgLower: 'download JPG',
     stillsH: 'Press images',
     zip: 'Download all as ZIP',
-    zipMeta: '18 images · 4.3 MB',
+    zipMeta: '28 stills and 2 posters · 5.9 MB',
     stillsP: (
       <>
         Stills from the film in JPG, free for editorial use with credit to <em>Mi yo es un yopará</em>, by Josi
@@ -253,7 +253,7 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
           <Slider
             inset
             labels={t.reel}
-            slides={PRESS_GALLERY.map((key) => ({ src: STILLS[key].src, cap: lang === 'es' ? STILLS[key].es : STILLS[key].en, dl: t.downloadJpg }))}
+            slides={reelSlides(lang, t.downloadJpg)}
           />
         </Section>
 

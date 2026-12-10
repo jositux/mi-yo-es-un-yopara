@@ -1,45 +1,14 @@
 import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
 import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
-import Slider, { type Slide } from '@/components/Slider';
+import Slider from '@/components/Slider';
 import InlineTeaser from '@/components/InlineTeaser';
 import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
 import { LOGO, Nav, Support } from '@/components/ui';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
-import { CREDITS, STILLS, THANKS } from '@/lib/data';
+import { CREDITS, reelSlides, THANKS } from '@/lib/data';
 
 type Lang = 'es' | 'en';
-
-// Fotogramas nuevos del slider: archivo → [título ES, título EN]
-const NEW: Record<string, [string, string]> = {
-  'retrato-en-el-altar': ['Retrato en el Kurusú Jegua', 'Portrait at the Kurusú Jegua'],
-  'animales-sobre-la-piel': ['Apyká recorren la piel', 'Apyká crossing the skin'],
-  'cruz-de-neon': ['Cruz de neón en el Kurusú Jegua', 'Neon cross at the Kurusú Jegua'],
-  'bandera-micelio': ['Bandera micelio', 'Mycelium flag'],
-  chipa: ['Chipa', 'Chipa'],
-  'la-muneca': ['Linda La Blair', 'Linda La Blair'],
-  'criatura-sobre-la-piel': ['Yaguareté Apyká', 'Apyká jaguar'],
-  'rosarios-de-chipa': ['Rosario de porotos y caramelos', 'Rosary of beans and candies'],
-  'mascara-en-el-desierto': ['Máscara leporino', 'Leporino mask'],
-  'bolsos-con-mandioca': ['Bolsos del mercado con mandioca', 'Market bags with cassava'],
-  'nina-en-el-altar': ['La niña en el Kurusú Jegua', 'The girl at the Kurusú Jegua'],
-  almidon: ['Almidón de mandioca', 'Cassava starch'],
-  'yuyos-en-el-altar': ['Yuyos en el Kurusú Jegua', 'Herbs at the Kurusú Jegua'],
-  'filamentos-de-luz': ['Luz de lenguajes', 'Light of languages'],
-};
-const ORDER: string[] = [
-  'retrato-en-el-altar', 'animales-sobre-la-piel', 'manada', 'cruz-de-neon', 'bandera-micelio', 'chipa', 'coati',
-  'la-muneca', 'criatura-sobre-la-piel', 'rosarios-de-chipa', 'tatu', 'mascara-en-el-desierto', 'bolsos-con-mandioca',
-  'yaguarete', 'nina-en-el-altar', 'almidon', 'tortugas', 'yuyos-en-el-altar', 'filamentos-de-luz', 'pecari',
-  'mandarina', 'maiz', 'bolsos', 'patita', 'manito',
-];
-const slides = (lang: Lang): Slide[] =>
-  ORDER.map((k) => {
-    if (NEW[k]) return { src: `/img/stills/${k}.jpg`, cap: NEW[k][lang === 'es' ? 0 : 1] };
-    const s = STILLS[k as keyof typeof STILLS];
-    return { src: s.src, cap: lang === 'es' ? s.es : s.en };
-  });
-
 
 const LEAD_ROLES = ['Guion y dirección', 'Poema y voz en off', 'Producción general'];
 const LEAD = LEAD_ROLES.map((r) => CREDITS.find(([role]) => role === r)!).filter(Boolean);
@@ -194,7 +163,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
 
       {/* FOTOGRAMAS */}
       <section className="reel" aria-label={t.reel.label} data-reveal>
-        <Slider slides={slides(lang)} labels={t.reel} />
+        <Slider slides={reelSlides(lang)} labels={t.reel} />
       </section>
 
       {/* DIVISOR */}

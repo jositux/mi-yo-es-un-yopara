@@ -1,7 +1,7 @@
 import Lightbox from '@/components/Lightbox';
 import Slider from '@/components/Slider';
 import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
-import { EMAIL, PHONE, POSTER_V, SPONSOR_GALLERY, STILLS } from '@/lib/data';
+import { EMAIL, PHONE, POSTER_V, reelSlides } from '@/lib/data';
 
 type Lang = 'es' | 'en';
 
@@ -154,7 +154,7 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
             <Slider
               inset
               labels={lang === 'es' ? { prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' } : { prev: 'Previous', next: 'Next', of: 'of', unit: 'stills' }}
-              slides={SPONSOR_GALLERY.map((key) => ({ src: STILLS[key].src, cap: lang === 'es' ? STILLS[key].es : STILLS[key].en }))}
+              slides={reelSlides(lang)}
             />
           </div>
           <p style={{ marginTop: 28 }}>
