@@ -1,7 +1,10 @@
 export const SITE_URL = 'https://www.miyoesunyopara.com';
 export const OG_IMAGE = '/img/og-mi-yo-es-un-yopara.jpg';
-/** ID de medición de Google Analytics 4 (G-XXXXXXX). Vacío = GA apagado. */
-export const GA_ID = 'G-CFWZ63DGXG';
+/**
+ * ID de medición de Google Analytics 4. Viene de la variable NEXT_PUBLIC_GA_ID de Vercel,
+ * cargada solo en Production: en las versiones de prueba y en local queda vacío y GA no carga.
+ */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
 
 export const TEASER_MP4 = '/video/teaser-mi-yo-es-un-yopara.mp4';
 export const TEASER_POSTER = '/img/stills/dunas-al-anochecer.jpg';
