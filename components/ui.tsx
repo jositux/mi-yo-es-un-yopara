@@ -40,14 +40,16 @@ export function Nav({
       <Link href={lang === 'en' ? '/en' : '/'} className="nav-logo" aria-label="Mi yo es un yopará · Home" aria-current={active === 'home' ? 'page' : undefined}>
         <img src={LOGO} alt="" width={1400} height={1049} />
       </Link>
-      <div className="nav-links">
-        {links.map(([key, label, href]) => (
-          <Link key={key} href={href} className={active === key ? 'on' : undefined} aria-current={active === key ? 'page' : undefined}>
-            {label}
-          </Link>
-        ))}
+      <div className="nav-right">
+        <div className="nav-links">
+          {links.map(([key, label, href]) => (
+            <Link key={key} href={href} className={active === key ? 'on' : undefined} aria-current={active === key ? 'page' : undefined}>
+              {label}
+            </Link>
+          ))}
+        </div>
+        <LangSwitch lang={lang} esHref={esHref} enHref={enHref} />
       </div>
-      <LangSwitch lang={lang} esHref={esHref} enHref={enHref} />
     </nav>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Familjen_Grotesk, Newsreader } from 'next/font/google';
 import './globals.css';
+import PageTransition from '@/components/PageTransition';
 import Particles from '@/components/Particles';
 import { OG_IMAGE, SITE_URL } from '@/lib/data';
 
@@ -70,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Particles />
+        <PageTransition />
         {children}
       </body>
     </html>
