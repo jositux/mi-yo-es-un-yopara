@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Familjen_Grotesk, Newsreader } from 'next/font/google';
 import './globals.css';
 import PageTransition from '@/components/PageTransition';
@@ -74,6 +76,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Particles />
         <PageTransition />
         {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
