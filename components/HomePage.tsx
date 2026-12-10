@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
 import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
 import Slider, { type Slide } from '@/components/Slider';
-import HeroVideo from '@/components/HeroVideo';
 import InlineTeaser from '@/components/InlineTeaser';
 import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
 import { LOGO, Nav, Support } from '@/components/ui';
@@ -131,7 +130,10 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
       {/* APERTURA */}
       <header className="open">
         <div className="frame frame-open">
-          <HeroVideo />
+          <video className="frame-media h-video" autoPlay muted loop playsInline preload="auto" poster="/img/hero-poster.jpg">
+            <source src="/video/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
+            <source src="/video/hero-loop.mp4" type="video/mp4" />
+          </video>
           <h1 className="open-logo">
             <img src={LOGO} alt="Mi yo es un yopará" width={1400} height={1049} />
           </h1>
