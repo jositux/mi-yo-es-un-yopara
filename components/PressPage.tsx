@@ -76,7 +76,7 @@ const T = {
     sDir: 'Director',
     bio: [
       'Artista e ingeniero de software, creció en la Triple Frontera, un territorio de cruces de lenguas, músicas y memorias que atraviesa su obra. Trabaja entre el arte y la tecnología: instalaciones interactivas, cortometrajes animados y experiencias inmersivas donde se cruzan el sonido, la visualidad 3D y la escritura poética. Su investigación explora las estéticas fronterizas, el cyberpunk latinoamericano y la decolonialidad en el arte contemporáneo.',
-      'Forma parte de Filmar Música y de Poéticas Ensayísticas Decoloniales (PED), es cofundador de Interfaz.co y creó Kube y su Conjunto. Junto a sus equipos recibió los premios India Catalina, Interactive Media Awards, Horizon Interactive Awards, Plataforma Futuro y el Sello Buen Diseño Argentino. Sus proyectos se mostraron en La Marca Original (CCK), el Creative Commons Global Summit (Portugal) y el festival Narrar el Futuro (Colombia).',
+      'Es miembro de la agencia Interfaz.co y cofundador de Kube y su Conjunto. Junto a sus equipos recibió los premios India Catalina, Interactive Media Awards, Horizon Interactive Awards, Plataforma Futuro y el Sello Buen Diseño Argentino. Sus proyectos se mostraron en La Marca Original (CCK), el Creative Commons Global Summit (Portugal) y el festival Narrar el Futuro (Colombia).',
     ],
     sCred: 'Créditos',
     dedic: 'Dedicado a mamá y papá.',
@@ -155,7 +155,7 @@ const T = {
     sDir: 'Director',
     bio: [
       'Artist and software engineer, he grew up in the Triple Frontier, a territory where languages, music and memories cross, and which runs through his work. He works between art and technology: interactive installations, animated short films and immersive experiences that bring together sound, 3D imagery and poetic writing. His research explores border aesthetics, Latin American cyberpunk and decoloniality in contemporary art.',
-      'He is part of Filmar Música and Poéticas Ensayísticas Decoloniales (PED), co-founded Interfaz.co and created Kube y su Conjunto. With his teams he has received the India Catalina, Interactive Media Awards, Horizon Interactive Awards and Plataforma Futuro awards and the Sello Buen Diseño Argentino. His projects have been shown at La Marca Original (CCK), the Creative Commons Global Summit (Portugal) and the Narrar el Futuro festival (Colombia).',
+      'He is a member of the agency Interfaz.co and co-founder of Kube y su Conjunto. With his teams he has received the India Catalina, Interactive Media Awards, Horizon Interactive Awards and Plataforma Futuro awards and the Sello Buen Diseño Argentino. His projects have been shown at La Marca Original (CCK), the Creative Commons Global Summit (Portugal) and the Narrar el Futuro festival (Colombia).',
     ],
     sCred: 'Credits',
     dedic: 'Dedicated to Mom and Dad.',
