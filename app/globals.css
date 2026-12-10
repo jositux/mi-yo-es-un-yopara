@@ -359,3 +359,7 @@ html.is-leaving .page { opacity: 0; }
 .consent div { display: flex; gap: 10px; justify-content: flex-end; }
 .consent .btn { padding: 11px 18px; font-size: 14px; }
 @media (max-width: 520px) { .consent { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+
+/* Logo de apoyo con link: sin subrayado y con un leve cambio al pasar el mouse */
+.support-link, .blk-body .support-link { display: inline-block; border: 0 !important; text-decoration: none; transition: opacity .2s; }
+.support-link:hover { opacity: .75; }

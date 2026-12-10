@@ -68,7 +68,9 @@ export function Support({ label = 'Con el apoyo de', className = 'support' }: { 
   return (
     <div className={className}>
       <span>{label}</span>
-      <img src={LOGO_IAAVIM} alt="Gobierno de Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)" width={1200} height={201} data-sponsor="IAAviM" />
+      <a className="support-link" href="https://www.iaavim.gob.ar/" target="_blank" rel="noopener" data-sponsor="IAAviM">
+        <img src={LOGO_IAAVIM} alt="Gobierno de Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)" width={1200} height={201} />
+      </a>
     </div>
   );
 }
