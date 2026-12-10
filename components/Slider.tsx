@@ -1,5 +1,7 @@
 'use client';
 
+import { thumb } from '@/lib/data';
+
 import { useEffect, useRef, useState } from 'react';
 
 export type Slide = { src: string; cap: string };
@@ -113,7 +115,7 @@ export default function Slider({
         {slides.map((s) => (
           <figure key={s.src} className="sl-item">
             <a href={s.src} data-lb data-cap={s.cap}>
-              <img src={s.src} alt={s.cap} loading="lazy" draggable={false} width={1920} height={1080} />
+              <img src={thumb(s.src)} alt={s.cap} loading="lazy" decoding="async" draggable={false} width={960} height={540} />
             </a>
             <figcaption>{s.cap}</figcaption>
           </figure>

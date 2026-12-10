@@ -131,6 +131,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
       <header className="open">
         <div className="frame frame-open">
           <video className="frame-media h-video" autoPlay muted loop playsInline preload="auto" poster="/img/hero-poster.jpg">
+            <source src="/video/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
             <source src="/video/hero-loop.mp4" type="video/mp4" />
           </video>
           <h1 className="open-logo">
@@ -159,7 +160,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
       {/* POEMA: verso en amarillo, segunda línea en blanco */}
       <section className="poem" id="poema" data-reveal>
         <div className="frame frame-iris">
-          <img className="frame-media" src="/img/stills/nina-en-el-altar.jpg" alt={t.poemAlt} loading="lazy" />
+          <img className="frame-media" src="/img/stills/nina-en-el-altar.jpg" alt={t.poemAlt} loading="lazy" decoding="async" width={1920} height={1069} />
         </div>
         <blockquote className="poem-lines">
           <p className="line" data-reveal style={d(500)}>{t.lines[0]}</p>
@@ -198,7 +199,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
 
       {/* DIVISOR */}
       <figure className="divider" data-reveal>
-        <img src="/img/stills/criatura-sobre-la-piel.jpg" alt={t.dividerAlt} loading="lazy" />
+        <img src="/img/stills/criatura-sobre-la-piel.jpg" alt={t.dividerAlt} loading="lazy" decoding="async" width={1672} height={941} />
       </figure>
 
       {/* CRÉDITOS FINALES */}

@@ -1,6 +1,6 @@
 import Lightbox from '@/components/Lightbox';
 import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
-import { EMAIL, PHONE, POSTER_V, SPONSOR_GALLERY, STILLS } from '@/lib/data';
+import { EMAIL, PHONE, POSTER_V, SPONSOR_GALLERY, STILLS, thumb } from '@/lib/data';
 
 type Lang = 'es' | 'en';
 
@@ -155,7 +155,7 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
               const cap = lang === 'es' ? s.es : s.en;
               return (
                 <a key={key} href={s.src} data-lb data-cap={cap}>
-                  <img loading="lazy" src={s.src} alt={cap} />
+                  <img loading="lazy" decoding="async" src={thumb(s.src)} width={960} height={540} alt={cap} />
                 </a>
               );
             })}

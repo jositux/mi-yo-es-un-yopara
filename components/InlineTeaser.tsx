@@ -44,7 +44,7 @@ export default function InlineTeaser({ label }: { label: string }) {
 
   return (
     <button type="button" className="screen" aria-label={label} onClick={() => setPlaying(true)}>
-      <img src={TEASER_POSTER} alt="" loading="lazy" />
+      <img src={TEASER_POSTER} alt="" loading="lazy" decoding="async" width={1672} height={941} />
       <i><PlayIcon size={22} /></i>
     </button>
   );

@@ -2,7 +2,7 @@ import Lightbox from '@/components/Lightbox';
 import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import {
-  AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, PRESS_GALLERY, STILLS, SUPPORT_EN, SUPPORT_ES, THANKS,
+  AUDIO_ALTAR, CREDITS, thumb, EMAIL, POSTER_H, POSTER_V, PRESS_GALLERY, STILLS, SUPPORT_EN, SUPPORT_ES, THANKS,
 } from '@/lib/data';
 
 type Lang = 'es' | 'en';
@@ -254,7 +254,7 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
               return (
                 <figure key={key}>
                   <a href={s.src} data-lb data-cap={cap}>
-                    <img loading="lazy" src={s.src} alt={`Mi yo es un yopará — ${cap}`} />
+                    <img loading="lazy" decoding="async" src={thumb(s.src)} width={960} height={540} alt={`Mi yo es un yopará — ${cap}`} />
                   </a>
                   <figcaption className="fig-cap">
                     <span>{cap}</span>

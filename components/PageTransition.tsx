@@ -14,7 +14,9 @@ export default function PageTransition() {
   const pathname = usePathname();
 
   useEffect(() => {
-    document.documentElement.classList.remove('is-leaving');
+    const d = document.documentElement;
+    d.classList.remove('is-leaving');
+    d.lang = /^\/en(\/|$)/.test(pathname) ? 'en' : 'es';
   }, [pathname]);
 
   useEffect(() => {

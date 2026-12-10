@@ -9,7 +9,8 @@ const serif = Newsreader({ subsets: ['latin'], weight: ['300', '400'], variable:
 const sans = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-sans', display: 'swap' });
 
 // Activa las apariciones al hacer scroll antes del primer pintado (evita parpadeos).
-const FX = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('fx')}catch(e){}`;
+// También fija el idioma del documento (es/en) según la ruta, para lectores de pantalla y buscadores.
+const FX = `try{var d=document.documentElement;if(/^\\/en(\\/|$)/.test(location.pathname))d.lang='en';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('fx')}catch(e){}`;
 
 const DESCRIPTION =
   'Ensayo audiovisual de Josi Guaimas basado en el poema homónimo de Cristino Bogado. Animación e imagen real sobre la identidad mestiza de la Triple Frontera. Hecho en Oberá, Misiones, Argentina.';

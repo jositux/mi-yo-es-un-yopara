@@ -5,7 +5,7 @@ import { OG_IMAGE } from '@/lib/data';
 import '../home.css';
 
 export const metadata: Metadata = {
-  title: 'Mi yo es un yopará · An audiovisual essay by Josi Guaimas',
+  title: { absolute: 'Mi yo es un yopará · An audiovisual essay by Josi Guaimas' },
   description:
     'An audiovisual essay by Josi Guaimas based on the poem of the same name by Cristino Bogado. Animation and live action about the mixed identity of the Triple Frontier. Made in Oberá, Misiones, Argentina.',
   alternates: { canonical: '/en', languages: { es: '/', en: '/en' } },

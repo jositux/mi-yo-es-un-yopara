@@ -54,11 +54,6 @@ export function Nav({
   );
 }
 
-/** @deprecated se mantiene por compatibilidad: usa Nav */
-export function TopBar({ lang = 'es', esHref, enHref }: { left?: string; lang?: Lang; esHref?: string; enHref?: string }) {
-  return <Nav active={esHref === '/prensa' ? 'prensa' : 'sponsors'} lang={lang} esHref={esHref} enHref={enHref} />;
-}
-
 /** Bloque de página interna: nombre de la sección a la izquierda, contenido a la derecha. */
 export function Section({ label, children }: { n?: string; label: string; children: ReactNode }) {
   return (

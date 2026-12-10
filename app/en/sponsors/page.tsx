@@ -3,7 +3,7 @@ import SponsorsPage from '@/components/SponsorsPage';
 import { OG_IMAGE } from '@/lib/data';
 
 export const metadata: Metadata = {
-  title: 'Sponsors (English)',
+  title: 'Sponsors',
   description:
     'Sponsor Mi yo es un yopará, an audiovisual essay by Josi Guaimas: two years of brand visibility, premiere in May 2027 and a 2027–2028 festival circuit.',
   alternates: { canonical: '/en/sponsors', languages: { es: '/sponsors', en: '/en/sponsors' } },

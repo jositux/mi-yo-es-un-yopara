@@ -1,6 +1,5 @@
 export const SITE_URL = 'https://www.miyoesunyopara.com';
 export const OG_IMAGE = '/img/og-mi-yo-es-un-yopara.jpg';
-export const TEASER_ID = 'CzjgdyKqQMA';
 export const TEASER_MP4 = '/video/teaser-mi-yo-es-un-yopara.mp4';
 export const TEASER_POSTER = '/img/stills/dunas-al-anochecer.jpg';
 export const EMAIL = 'jm.guaimas@gmail.com';
@@ -9,6 +8,9 @@ export const PHONE = '+54 9 3755 655531';
 export const POSTER_V = '/img/mi-yo-es-un-yopara-afiche-800x1200.jpg';
 export const POSTER_H = '/img/mi-yo-es-un-yopara-afiche-horizontal-1200x800.jpg';
 export const AUDIO_ALTAR = '/audio/leandro-yahni-final-kurusu-jegua.mp3';
+
+/** Miniatura liviana (960 px) para grillas y sliders; el original queda para el lightbox y la descarga. */
+export const thumb = (src: string) => '/img/t/' + src.split('/').pop();
 
 const img = (n: string, slug: string) => `/img/mi-yo-es-un-yopara-prensa-${n}-${slug}.jpg`;
 

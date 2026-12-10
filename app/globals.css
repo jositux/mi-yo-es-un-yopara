@@ -32,9 +32,9 @@ img, video { display: block; max-width: 100%; }
 .nav-links a:hover, .nav-links a.on { opacity: 1; }
 .nav-links a:hover::after, .nav-links a.on::after { transform: scaleX(1); }
 .lang { display: flex; gap: 2px; border: 1px solid var(--linea); border-radius: 99px; padding: 3px; }
-.lang a { padding: 7px 12px; border-radius: 99px; color: var(--piel); font: 500 13px/1 var(--sans); letter-spacing: .02em; transition: color .2s; }
-.lang a:hover { color: var(--hueso); }
-.lang a.on { background: var(--hueso); color: #000; }
+.lang a { padding: 7px 12px; border-radius: 99px; color: var(--hueso); opacity: .72; font: 500 13px/1 var(--sans); letter-spacing: .02em; transition: color .2s; }
+.lang a:hover { opacity: 1; }
+.lang a.on { background: var(--hueso); color: #000; opacity: 1; }
 
 /* ---------- Botones ---------- */
 .btn { font: 500 15px/1 var(--sans); white-space: nowrap; padding: 15px 22px; border-radius: 99px; border: 1px solid var(--linea); background: transparent; color: var(--hueso); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; transition: background .2s, border-color .2s; }

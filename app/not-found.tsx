@@ -6,6 +6,7 @@ import './not-found.css';
 export const metadata: Metadata = {
   title: 'Página no encontrada · Page not found',
   robots: { index: false, follow: true },
+  alternates: null,
 };
 
 export default function NotFound() {
@@ -18,7 +19,7 @@ export default function NotFound() {
       </header>
 
       <div className="nf-frame">
-        <img src="/img/stills/filamentos-de-luz.jpg" alt="" />
+        <img src="/img/stills/filamentos-de-luz.jpg" alt="" width={1672} height={941} />
         <p className="nf-code" aria-hidden="true">404</p>
       </div>
 
