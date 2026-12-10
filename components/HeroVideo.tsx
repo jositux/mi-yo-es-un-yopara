@@ -11,7 +11,7 @@ type NetInfo = { saveData?: boolean; effectiveType?: string };
 /**
  * Video del hero con carga diferida: primero se ve la imagen fija y el resto de la página;
  * cuando terminó de cargar lo esencial, baja el video y aparece con un fundido.
- * Con ahorro de datos, conexión muy lenta o "reducir movimiento", se queda la imagen fija.
+ * Con ahorro de datos o conexión muy lenta, se queda la imagen fija.
  */
 export default function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -22,14 +22,20 @@ export default function HeroVideo() {
     if (!v) return;
     const net = (navigator as Navigator & { connection?: NetInfo }).connection;
     const slow = net?.saveData || /(^|-)2g$/.test(net?.effectiveType ?? '');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (slow || still) return;
+    if (slow) return;
 
     let idle = 0;
     const start = () => {
+      // iOS exige que el video esté silenciado e inline como atributo, no solo como propiedad.
+      v.muted = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
       v.src = matchMedia(MOBILE_MQ).matches ? MOBILE.src : DESKTOP.src;
       v.load();
-      v.play().catch(() => {});
+      const tryPlay = () => v.play().catch(() => {});
+      v.addEventListener('canplay', tryPlay, { once: true });
+      tryPlay();
     };
     const schedule = () => {
       const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
