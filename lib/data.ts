@@ -1,5 +1,8 @@
 export const SITE_URL = 'https://www.miyoesunyopara.com';
 export const OG_IMAGE = '/img/og-mi-yo-es-un-yopara.jpg';
+/** ID de medición de Google Analytics 4 (G-XXXXXXX). Vacío = GA apagado. */
+export const GA_ID = 'G-CFWZ63DGXG';
+
 export const TEASER_MP4 = '/video/teaser-mi-yo-es-un-yopara.mp4';
 export const TEASER_POSTER = '/img/stills/dunas-al-anochecer.jpg';
 export const EMAIL = 'jm.guaimas@gmail.com';

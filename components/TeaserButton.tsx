@@ -49,7 +49,7 @@ export default function TeaserButton({
 
   return (
     <>
-      <button type="button" className={className} onClick={() => setOpen(true)} aria-label={ariaLabel}>
+      <button type="button" className={className} onClick={() => setOpen(true)} aria-label={ariaLabel} data-track="ver_teaser">
         {children ?? (
           <>
             <PlayIcon /> {label}
