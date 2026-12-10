@@ -1,8 +1,9 @@
 import Lightbox from '@/components/Lightbox';
+import Slider from '@/components/Slider';
 import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import {
-  AUDIO_ALTAR, CREDITS, thumb, EMAIL, POSTER_H, POSTER_V, PRESS_GALLERY, STILLS, SUPPORT_EN, SUPPORT_ES, THANKS,
+  AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, PRESS_GALLERY, STILLS, SUPPORT_EN, SUPPORT_ES, THANKS,
 } from '@/lib/data';
 
 type Lang = 'es' | 'en';
@@ -59,6 +60,7 @@ const T = {
     posterH: 'Afiche horizontal',
     posterV: 'Afiche vertical (800 × 1200 px):',
     downloadJpg: 'Descargar JPG',
+    reel: { prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' },
     downloadJpgLower: 'descargar JPG',
     stillsH: 'Imágenes para prensa',
     zip: 'Descargar todo en ZIP',
@@ -138,6 +140,7 @@ const T = {
     posterH: 'Horizontal poster',
     posterV: 'Vertical poster (800 × 1200 px):',
     downloadJpg: 'Download JPG',
+    reel: { prev: 'Previous', next: 'Next', of: 'of', unit: 'stills' },
     downloadJpgLower: 'download JPG',
     stillsH: 'Press images',
     zip: 'Download all as ZIP',
@@ -247,23 +250,11 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
             </a>
             <span>{t.zipMeta}</span>
           </p>
-          <div className="p-gal">
-            {PRESS_GALLERY.map((key) => {
-              const s = STILLS[key];
-              const cap = lang === 'es' ? s.es : s.en;
-              return (
-                <figure key={key}>
-                  <a href={s.src} data-lb data-cap={cap}>
-                    <img loading="lazy" decoding="async" src={thumb(s.src)} width={960} height={540} alt={`Mi yo es un yopará — ${cap}`} />
-                  </a>
-                  <figcaption className="fig-cap">
-                    <span>{cap}</span>
-                    <a href={s.src} download title={`${t.downloadJpg}: ${cap}`} aria-label={`${t.downloadJpg}: ${cap}`}>{t.downloadJpg}</a>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
+          <Slider
+            inset
+            labels={t.reel}
+            slides={PRESS_GALLERY.map((key) => ({ src: STILLS[key].src, cap: lang === 'es' ? STILLS[key].es : STILLS[key].en, dl: t.downloadJpg }))}
+          />
         </Section>
 
         <Section label={t.sMusic}>

@@ -4,7 +4,8 @@ import { thumb } from '@/lib/data';
 
 import { useEffect, useRef, useState } from 'react';
 
-export type Slide = { src: string; cap: string };
+/** dl: texto del botón de descarga (opcional, para prensa). */
+export type Slide = { src: string; cap: string; dl?: string };
 
 const Arrow = ({ dir }: { dir: 'l' | 'r' }) => (
   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
@@ -26,9 +27,12 @@ const Arrow = ({ dir }: { dir: 'l' | 'r' }) => (
 export default function Slider({
   slides,
   labels,
+  inset = false,
 }: {
   slides: Slide[];
   labels: { prev: string; next: string; of: string; unit: string };
+  /** true dentro de una columna de contenido (prensa, sponsors): sin margen lateral propio. */
+  inset?: boolean;
 }) {
   const track = useRef<HTMLDivElement>(null);
   const drag = useRef({ down: false, x: 0, left: 0, moved: false });
@@ -73,13 +77,17 @@ export default function Slider({
     if (e.pointerType !== 'mouse') return;
     const el = track.current!;
     drag.current = { down: true, x: e.clientX, left: el.scrollLeft, moved: false };
-    el.classList.add('is-drag');
   };
   const onMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d.down) return;
     const dx = e.clientX - d.x;
-    if (Math.abs(dx) > 5) d.moved = true;
+    // Recién se considera arrastre pasados 5 px: así un clic simple sigue abriendo la imagen.
+    if (!d.moved && Math.abs(dx) > 5) {
+      d.moved = true;
+      track.current!.classList.add('is-drag');
+    }
+    if (!d.moved) return;
     track.current!.scrollLeft = d.left - dx;
   };
   const onUp = () => {
@@ -95,7 +103,7 @@ export default function Slider({
   };
 
   return (
-    <div className="sl">
+    <div className={inset ? 'sl sl-inset' : 'sl'}>
       <div
         ref={track}
         className="sl-track"
@@ -117,7 +125,14 @@ export default function Slider({
             <a href={s.src} data-lb data-cap={s.cap}>
               <img src={thumb(s.src)} alt={s.cap} loading="lazy" decoding="async" draggable={false} width={960} height={540} />
             </a>
-            <figcaption>{s.cap}</figcaption>
+            <figcaption>
+              <span>{s.cap}</span>
+              {s.dl && (
+                <a className="sl-dl" href={s.src} download title={`${s.dl}: ${s.cap}`} aria-label={`${s.dl}: ${s.cap}`}>
+                  <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7M2.5 5 6 8.5 9.5 5M1.5 11h9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                </a>
+              )}
+            </figcaption>
           </figure>
         ))}
       </div>

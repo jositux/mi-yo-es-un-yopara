@@ -1,6 +1,7 @@
 import Lightbox from '@/components/Lightbox';
+import Slider from '@/components/Slider';
 import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
-import { EMAIL, PHONE, POSTER_V, SPONSOR_GALLERY, STILLS, thumb } from '@/lib/data';
+import { EMAIL, PHONE, POSTER_V, SPONSOR_GALLERY, STILLS } from '@/lib/data';
 
 type Lang = 'es' | 'en';
 
@@ -149,16 +150,12 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
           <p className="d-lead">{t.lead4}</p>
           <p>{t.p4}</p>
           <div style={{ marginTop: 32 }}><Teaser title={t.teaser} lang={lang} /></div>
-          <div className="s-strip">
-            {SPONSOR_GALLERY.map((key) => {
-              const s = STILLS[key];
-              const cap = lang === 'es' ? s.es : s.en;
-              return (
-                <a key={key} href={s.src} data-lb data-cap={cap}>
-                  <img loading="lazy" decoding="async" src={thumb(s.src)} width={960} height={540} alt={cap} />
-                </a>
-              );
-            })}
+          <div className="s-reel">
+            <Slider
+              inset
+              labels={lang === 'es' ? { prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' } : { prev: 'Previous', next: 'Next', of: 'of', unit: 'stills' }}
+              slides={SPONSOR_GALLERY.map((key) => ({ src: STILLS[key].src, cap: lang === 'es' ? STILLS[key].es : STILLS[key].en }))}
+            />
           </div>
           <p style={{ marginTop: 28 }}>
             {t.press}{' '}
