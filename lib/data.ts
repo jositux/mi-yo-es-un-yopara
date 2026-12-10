@@ -70,7 +70,7 @@ export const CREDITS: [string, string][] = [
 ];
 
 export const THANKS =
-  'FAyD UNaM · Familia Antar por el Kurusú Jegua · Murga del Monte · Mariano Sardón · Laura Zapalowski · Valeria Darnet · Paula Carlson · Lorena Guaimas · Museo del Barro, Asunción PY · Valeria Anzuate · Marga Cubino · Santi Orti · Yessica Nuñez';
+  'FAyD UNaM · Familia Antar por el Kurusú Jegua · Murga del Monte · Mariano Sardón · Laura Zapalowski · Valeria Darnet · Paula Carlson · Lorena Guaimas · Museo del Barro, Asunción PY · Valeria Anzuate · Marga Cubino · Santi Orti · Yésica Nuñez';
 
 export const SUPPORT_ES = 'Gobierno de Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)';
 export const SUPPORT_EN = 'Government of Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)';
