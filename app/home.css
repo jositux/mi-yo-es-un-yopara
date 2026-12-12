@@ -8,7 +8,7 @@
 /* Halo: negro arriba (menú) y abajo (textos y botones), que se funde con la página */
 .open .frame-open::after { background: linear-gradient(to bottom, rgba(0,0,0,.35) 0%, rgba(0,0,0,.1) 18%, rgba(0,0,0,.1) 62%, rgba(0,0,0,.7) 86%, #000 100%); }
 /* Partículas flotando sobre el video del hero (debajo del logo y los textos) */
-.dust.dust-hero { position: absolute; z-index: 1; inset: 0; mix-blend-mode: screen; }
+.dust.dust-hero { position: absolute; z-index: 1; inset: 0; }
 /* Luz cálida que se desplaza lento sobre el video, como el haz de un proyector */
 .hero-glow { position: absolute; z-index: 1; inset: -20%; pointer-events: none; mix-blend-mode: soft-light; opacity: .65;
   background:
