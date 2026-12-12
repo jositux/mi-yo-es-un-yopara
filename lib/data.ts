@@ -7,6 +7,7 @@ export const OG_IMAGE = '/img/og-mi-yo-es-un-yopara.jpg';
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? '';
 
 export const TEASER_MP4 = '/video/teaser-mi-yo-es-un-yopara.mp4';
+
 export const TEASER_POSTER = '/img/stills/dunas-al-anochecer.jpg';
 export const EMAIL = 'jm.guaimas@gmail.com';
 export const PHONE = '+54 9 3755 655531';
