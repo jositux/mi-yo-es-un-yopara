@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
 import Particles from '@/components/Particles';
-import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
+import { RevealOnScroll } from '@/components/ScrollFx';
 import Slider from '@/components/Slider';
 import InlineTeaser from '@/components/InlineTeaser';
 import TeaserButton, { PlayIcon } from '@/components/TeaserButton';
@@ -135,9 +135,9 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
           <img className="frame-media" src="/img/stills/nina-en-el-altar.jpg" alt={t.poemAlt} loading="lazy" decoding="async" width={1920} height={1069} />
         </div>
         <blockquote className="poem-lines">
-          <p className="line" data-reveal style={d(500)}>{t.lines[0]}</p>
-          <p className="line line-b" data-reveal style={d(1500)}>{t.lines[1]}</p>
-          <cite data-reveal style={d(2300)}>Cristino Bogado</cite>
+          <p className="line" data-reveal style={d(300)}>{t.lines[0]}</p>
+          <p className="line line-b" data-reveal style={d(480)}>{t.lines[1]}</p>
+          <cite data-reveal style={d(660)}>Cristino Bogado</cite>
         </blockquote>
       </section>
 
@@ -149,8 +149,9 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
           <br />
           {t.aside[1]}
         </aside>
-        <ScrubText>{t.story}</ScrubText>
-        <p data-reveal style={d(200)}>{t.storyP}</p>
+        {/* Misma aparición que el resto de la home: fundido escalonado */}
+        <h2 data-reveal style={d(180)}>{t.story.replace(/ (\S+)$/, '\u00a0$1')}</h2>
+        <p data-reveal style={d(360)}>{t.storyP}</p>
       </section>
 
 
