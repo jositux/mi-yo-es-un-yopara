@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
  * Lentas, pocas y suaves. Se pausan si la pestaña no está visible
  * y no se animan si la persona pidió reducir el movimiento.
  */
-export default function Particles() {
+export default function Particles({ className = 'dust', density = 1, glow = 1 }: { className?: string; density?: number; glow?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function Particles() {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // hueso, amarillo subtítulo y un azul frío como la "Luz de lenguajes"
-    const tints = ['237,230,218', '237,230,218', '242,201,76', '150,190,255'];
+    const tints = ['237,230,218', '237,230,218', '196,154,126', '150,190,255'];
     let w = 0, h = 0, dpr = 1, raf = 0, t = 0;
 
     type P = { x: number; y: number; r: number; vx: number; vy: number; a: number; tw: number; ph: number; c: string };
@@ -29,7 +29,7 @@ export default function Particles() {
       r: Math.random() < 0.85 ? 0.6 + Math.random() * 1.3 : 1.8 + Math.random() * 2.2,
       vx: (Math.random() - 0.5) * 0.12,
       vy: -0.04 - Math.random() * 0.16,
-      a: 0.15 + Math.random() * 0.45,
+      a: Math.min(1, (0.15 + Math.random() * 0.45) * glow),
       tw: 0.004 + Math.random() * 0.012,
       ph: Math.random() * Math.PI * 2,
       c: tints[Math.floor(Math.random() * tints.length)],
@@ -44,7 +44,7 @@ export default function Particles() {
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(90, (w * h) / 16000));
+      const n = Math.round(Math.min(90, (w * h) / 16000) * density);
       ps = Array.from({ length: n }, make);
       if (reduce) draw();
     };
@@ -93,5 +93,5 @@ export default function Particles() {
     };
   }, []);
 
-  return <canvas ref={ref} className="dust" aria-hidden="true" />;
+  return <canvas ref={ref} className={className} aria-hidden="true" />;
 }

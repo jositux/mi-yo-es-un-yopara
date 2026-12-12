@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Lightbox from '@/components/Lightbox';
+import Particles from '@/components/Particles';
 import { RevealOnScroll, ScrubText } from '@/components/ScrollFx';
 import Slider from '@/components/Slider';
 import InlineTeaser from '@/components/InlineTeaser';
@@ -98,6 +99,8 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
 
       {/* APERTURA */}
       <header className="open">
+        <div className="hero-glow" aria-hidden="true" />
+        <Particles className="dust dust-hero" glow={1.25} />
         <div className="frame frame-open">
           <video className="frame-media h-video" autoPlay muted loop playsInline preload="auto" poster="/img/hero-poster.jpg">
             <source src="/video/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 700px) and (orientation: portrait)" />
