@@ -44,7 +44,7 @@ export const STILLS: Record<string, Still> = {
 
 // Fotogramas nuevos del slider: archivo → [título ES, título EN]
 const NEW: Record<string, [string, string]> = {
-  'retrato-en-el-altar': ['Retrato en el Kurusú Jegua', 'Portrait at the Kurusú Jegua'],
+  'retrato-en-el-kurusu-jegua': ['Retrato en el Kurusú Jegua', 'Portrait at the Kurusú Jegua'],
   'animales-sobre-la-piel': ['Apyká recorren la piel', 'Apyká crossing the skin'],
   'cruz-de-neon': ['Cruz de neón en el Kurusú Jegua', 'Neon cross at the Kurusú Jegua'],
   'bandera-micelio': ['Bandera micelio', 'Mycelium flag'],
@@ -61,7 +61,7 @@ const NEW: Record<string, [string, string]> = {
 };
 /** Orden de la galería: el mismo en home, prensa y sponsors. */
 const ORDER: string[] = [
-  'retrato-en-el-altar', 'animales-sobre-la-piel', 'manada', 'cruz-de-neon', 'bandera-micelio', 'chipa', 'coati',
+  'retrato-en-el-kurusu-jegua', 'animales-sobre-la-piel', 'manada', 'cruz-de-neon', 'bandera-micelio', 'chipa', 'coati',
   'la-muneca', 'criatura-sobre-la-piel', 'rosarios-de-chipa', 'tatu', 'mascara-en-el-desierto', 'bolsos-con-mandioca',
   'yaguarete', 'nina-en-el-altar', 'almidon', 'tortugas', 'yuyos-en-el-altar', 'filamentos-de-luz', 'pecari',
   'mandarina', 'maiz', 'bolsos', 'patita', 'manito', 'piel', 'ordem', 'playmobil',

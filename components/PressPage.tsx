@@ -64,7 +64,7 @@ const T = {
     downloadJpgLower: 'descargar JPG',
     stillsH: 'Imágenes para prensa',
     zip: 'Descargar todo en ZIP',
-    zipMeta: '28 fotogramas y 2 afiches · 5,9 MB',
+    zipMeta: '28 fotogramas y 2 afiches · 6 MB',
     stillsP: (
       <>
         Fotogramas del cortometraje en JPG, libres para uso periodístico citando <em>Mi yo es un yopará</em>, de Josi
@@ -144,7 +144,7 @@ const T = {
     downloadJpgLower: 'download JPG',
     stillsH: 'Press images',
     zip: 'Download all as ZIP',
-    zipMeta: '28 stills and 2 posters · 5.9 MB',
+    zipMeta: '28 stills and 2 posters · 6 MB',
     stillsP: (
       <>
         Stills from the film in JPG, free for editorial use with credit to <em>Mi yo es un yopará</em>, by Josi
