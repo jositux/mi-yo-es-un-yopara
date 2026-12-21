@@ -35,7 +35,6 @@ const T = {
     creditMob: 'Dirigido por Josi Guaimas',
     basedMob: 'Basado en el poema de Cristino Bogado',
     teaser: 'Ver teaser',
-    press: 'Press kit',
     down: 'Bajar',
     sound: 'Sonido del teaser',
     lines: ['Mi Yo es un Yopará de española balbuceante y guaraní guarango.', 'Es una comida verbal, una oración gastronómica.'],
@@ -78,7 +77,6 @@ const T = {
     creditMob: 'Directed by Josi Guaimas',
     basedMob: 'Based on the poem by Cristino Bogado',
     teaser: 'Watch teaser',
-    press: 'Press kit',
     down: 'Scroll down',
     sound: 'Teaser sound',
     lines: ['My Self is a Yopará of stammering Spanish and rough Guaraní.', 'It is a verbal meal, a gastronomic prayer.'],
@@ -139,7 +137,7 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
 
   return (
     <div className="home" lang={lang}>
-      <Nav active="home" home lang={lang} esHref="/" enHref="/en" pressKit={t.press} />
+      <Nav active="home" home lang={lang} esHref="/" enHref="/en" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       {/* 1. APERTURA */}

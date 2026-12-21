@@ -42,8 +42,6 @@ button { font: inherit; color: inherit; }
 .pill { font: 400 15px/1 var(--sans); text-transform: uppercase; letter-spacing: .03em; background: #fff; color: var(--tinta); border-radius: 99px; padding: 11px 16px 10px; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; box-shadow: 0 1px 0 rgba(58,38,24,.08); transition: background .2s, color .2s; }
 .pill:hover { background: var(--papel-2); }
 .pill.on { background: var(--tierra); color: var(--papel); }
-.pill-cta { background: var(--chipa); color: var(--madera); font-weight: 700; }
-.pill-cta:hover { background: var(--papel); }
 .lang { justify-self: end; display: flex; background: #fff; border-radius: 99px; padding: 3px; }
 .lang a { font: 400 14px/1 var(--sans); padding: 9px 12px 8px; border-radius: 99px; color: var(--tinta-2); transition: color .2s; }
 .lang a:hover { color: var(--tinta); }

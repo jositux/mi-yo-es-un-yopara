@@ -26,7 +26,6 @@ export function LangSwitch({ lang, esHref, enHref }: { lang: Lang; esHref: strin
 
 /**
  * Menú flotante en tres zonas: logo a la izquierda, píldoras al centro y EN | ES a la derecha.
- * En la home suma la píldora "Press kit" como llamada a la acción.
  * El logo es blanco sobre video y fondos oscuros y se tiñe (on-light) sobre el papel.
  */
 export function Nav({
@@ -35,14 +34,12 @@ export function Nav({
   esHref = '/',
   enHref = '/en',
   home = false,
-  pressKit,
 }: {
   active?: 'home' | 'prensa' | 'sponsors';
   lang?: Lang;
   esHref?: string;
   enHref?: string;
   home?: boolean;
-  pressKit?: string;
 }) {
   const press = lang === 'es' ? '/prensa' : '/en/press';
   const links: ['prensa' | 'sponsors', string, string][] = [
@@ -60,9 +57,6 @@ export function Nav({
             {label}
           </Link>
         ))}
-        {home && pressKit && (
-          <Link href={press} className="pill pill-cta">{pressKit}</Link>
-        )}
       </div>
       <LangSwitch lang={lang} esHref={esHref} enHref={enHref} />
     </nav>
