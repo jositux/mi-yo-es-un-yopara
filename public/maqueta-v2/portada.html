@@ -519,7 +519,9 @@ body { background-image: var(--noise); background-size: 200px 200px; }
     const s = slot.getBoundingClientRect(), k = stick.getBoundingClientRect();
     const end = Math.max(1, tz.getBoundingClientRect().top + scrollY);   // scroll en el que la sección llega arriba
     const p = still ? 1 : ease(Math.min(1, Math.max(0, scrollY / end)));
-    const eh = Math.min(vw * 9 / 16, vh), et = k.top + (k.height - eh) / 2; // destino: a todo el ancho, centrado en la sección
+    // Destino: a todo el ancho. En pantallas horizontales llena todo el escenario (el video se recorta con object-fit: cover,
+    // sin franjas arriba y abajo); en verticales conserva el 16:9 completo, centrado, para no recortar casi todo el cuadro.
+    const eh = vw > vh ? k.height : Math.min(vw * 9 / 16, vh), et = k.top + (k.height - eh) / 2;
     const box = { l: lerp(s.left, 0, p), t: lerp(s.top, et, p), w: lerp(s.width, vw, p), h: lerp(s.height, eh, p) };
     Object.assign(frame.style, { left: box.l + 'px', top: box.t + 'px', width: box.w + 'px', height: box.h + 'px', borderRadius: lerp(12, 0, p) + 'px' });
     frame.style.setProperty('--p', p.toFixed(3));
