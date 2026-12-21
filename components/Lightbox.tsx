@@ -91,7 +91,7 @@ export default function Lightbox({ labels }: { labels: { close: string; prev: st
 
   return (
     <div
-      className={shown ? 'lb open' : 'lb'}
+      className={shown ? 'lb is-open' : 'lb'}
       role="dialog"
       aria-modal="true"
       onClick={(e) => e.target === e.currentTarget && close()}
