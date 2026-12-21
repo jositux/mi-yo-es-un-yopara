@@ -49,9 +49,7 @@ body { background-image: var(--noise); background-size: 200px 200px; }
 /* ---------- Botones ---------- */
 .btn { font: 700 15px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; border-radius: 99px; padding: 16px 24px 15px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid currentColor; transition: transform .25s, background .2s; }
 .btn:hover { transform: translateY(-2px); }
-.btn-chipa { background: var(--chipa); color: var(--madera); border-color: var(--chipa); }
 .btn-tierra { background: var(--tierra); color: var(--papel); border-color: var(--tierra); }
-.btn-ghost-light { color: var(--papel); border-color: rgba(239,230,216,.55); }
 .btn svg { width: 12px; height: 12px; }
 
 /* ---------- 1. Apertura ---------- */
@@ -135,9 +133,9 @@ body { background-image: var(--noise); background-size: 200px 200px; }
 .sl-count { margin: 0; font: 400 15px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--fg2); }
 .sl-count b { color: var(--acc); font-weight: 700; }
 /* Flecha para seguir bajando, a la derecha del contador: lleva al final de la tira anclada */
-.reel-down { flex: none; width: 56px; height: 56px; border-radius: 99px; border: 1px solid var(--fg); color: var(--fg); display: grid; place-items: center; transition: background .2s, color .2s; animation: bob 2.4s ease-in-out infinite; }
-.reel-down:hover { background: var(--fg); color: var(--bg); }
-.reel-down:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.reel-down { flex: none; width: 56px; height: 56px; border-radius: 99px; border: 1px solid var(--chipa); background: var(--chipa); color: var(--madera); display: grid; place-items: center; transition: background .2s, color .2s; animation: bob 2.4s ease-in-out infinite; }
+.reel-down:hover { background: var(--papel); border-color: var(--papel); color: var(--madera); }
+.reel-down:focus-visible { outline: 2px solid var(--papel); outline-offset: 3px; }
 @keyframes bob { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 
 /* ---------- 6. Divisor ---------- */
@@ -175,8 +173,6 @@ body { background-image: var(--noise); background-size: 200px 200px; }
 .close { margin-top: var(--sec-in); padding-top: 32px; border-top: 1px solid var(--linea-clara); display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
 .support { display: flex; align-items: center; gap: 18px; font: 400 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .1em; opacity: .9; }
 .support img { width: 230px; height: auto; }
-.faq-link { font: 400 15px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; border-bottom: 1px solid var(--chipa); padding-bottom: 4px; }
-.cta { display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ---------- Apariciones ---------- */
 /* ---------- Preguntas frecuentes (dentro del cierre oscuro) ---------- */
@@ -250,8 +246,6 @@ body { background-image: var(--noise); background-size: 200px 200px; }
   .ficha { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
-  /* Móvil: el cierre muestra solo el apoyo; Prensa y Sponsors siguen en el menú y las preguntas quedan justo arriba */
-  .close .faq-link, .close .cta { display: none; }
   body { font-size: 19px; }
   .nav { top: 12px; gap: 6px; }
   .pill { font-size: 12px; padding: 9px 9px 8px; letter-spacing: .01em; }
@@ -463,11 +457,6 @@ body { background-image: var(--noise); background-size: 200px 200px; }
 
     <div class="close">
       <div class="support"><span>Con el apoyo de</span><a href="#"><img src="/img/logo-iaavim-blanco.png" alt="Gobierno de Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)"></a></div>
-      <a class="faq-link" href="#preguntas">Preguntas frecuentes</a>
-      <div class="cta stg">
-        <a class="btn btn-chipa" href="#">Press kit completo</a>
-        <a class="btn btn-ghost-light" href="#">Ser sponsor</a>
-      </div>
     </div>
   </div>
 </section>
@@ -627,8 +616,7 @@ body { background-image: var(--noise); background-size: 200px 200px; }
   // Al acercarse la sección se cargan todos los fotogramas, para que la tira no muestre huecos al recorrerla
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { cards.forEach((c) => { c.querySelector('img').loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(reel);
 
-  // Preguntas frecuentes: el enlace del cierre sube a la sección con Lenis, y cada respuesta se abre y cierra con su altura animada
-  document.querySelector('.faq-link').addEventListener('click', (e) => { e.preventDefault(); smoothTo(document.getElementById('preguntas').getBoundingClientRect().top + scrollY - 110, 1.4); });
+  // Preguntas frecuentes: cada respuesta se abre y cierra con su altura animada
   // Al llegar desde otra página con #preguntas: se salta a la sección cuando la tira de fotogramas ya tiene su alto
   if (location.hash === '#preguntas') addEventListener('load', () => { sizeReel(); const y = document.getElementById('preguntas').getBoundingClientRect().top + scrollY - 110; lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
   document.querySelectorAll('.faq-list details').forEach((d) => {
