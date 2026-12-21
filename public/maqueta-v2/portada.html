@@ -250,6 +250,8 @@ body { background-image: var(--noise); background-size: 200px 200px; }
   .ficha { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
+  /* Móvil: el cierre muestra solo el apoyo; Prensa y Sponsors siguen en el menú y las preguntas quedan justo arriba */
+  .close .faq-link, .close .cta { display: none; }
   body { font-size: 19px; }
   .nav { top: 12px; gap: 6px; }
   .pill { font-size: 12px; padding: 9px 9px 8px; letter-spacing: .01em; }
@@ -440,7 +442,7 @@ body { background-image: var(--noise); background-size: 200px 200px; }
       <header class="faq-head">
         <h2 id="faq-t" class="mask">Preguntas frecuentes</h2>
         <p class="rv">Lo esencial sobre Mi yo es un yopará: qué es, de qué trata, cuándo se estrena y cómo acompañarlo.</p>
-        <p class="faq-more rv">Para más información, imágenes y créditos completos, visitá el <a href="prensa.html">press kit</a>.</p>
+        <p class="faq-more rv">Para más información, imágenes y créditos completos, visitá <a href="prensa.html">Prensa</a>.</p>
       </header>
       <div class="faq-list stg">
         <details open><summary>¿Qué es Mi yo es un yopará?<i aria-hidden="true"></i></summary><div class="faq-a"><p>Es un ensayo audiovisual de 14:44 minutos dirigido por Josi Guaimas, que cruza animación e imagen real. Está basado en el poema homónimo del escritor paraguayo Cristino Bogado y fue hecho en Oberá, Misiones, Argentina, en 2026.</p></div></details>
