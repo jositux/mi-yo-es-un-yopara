@@ -45,6 +45,7 @@
   // Efectos por cuadro
   const scrubs = still ? [] : [...document.querySelectorAll('[data-scrub]')].map((el) => ({ el, items: splitWords(el, 'sw2') }));
   const coverFig = document.querySelector('.cover-fig');
+  const oneCol = matchMedia('(max-width: 900px)');
   const timeline = document.querySelector('.time');
   const frame = () => {
     const vh = innerHeight;
@@ -63,7 +64,16 @@
       const p = clamp01((vh * .88 - r.top) / (vh * .43 + r.height)), n = items.length, soft = 4;
       items.forEach((w, i) => { w.style.opacity = (.14 + .86 * clamp01((p * (n + soft) - i) / soft)).toFixed(3); });
     });
-    if (coverFig && scrollY < vh * 1.5) coverFig.style.transform = `translate3d(0, ${(scrollY * .12).toFixed(1)}px, 0)`;
+    // Parallax del afiche de portada: solo con dos columnas (en una columna empujaría el afiche sobre el bloque siguiente),
+    // y nunca más allá del borde inferior de la portada
+    if (coverFig && scrollY < vh * 1.5) {
+      if (oneCol.matches) coverFig.style.transform = '';
+      else {
+        const cover = coverFig.parentElement;
+        const room = Math.max(0, cover.offsetTop + cover.offsetHeight - (coverFig.offsetTop + coverFig.offsetHeight) - 24);
+        coverFig.style.transform = `translate3d(0, ${Math.min(scrollY * .12, room).toFixed(1)}px, 0)`;
+      }
+    }
     if (timeline) {
       const r = timeline.getBoundingClientRect();
       timeline.style.setProperty('--p', clamp01((vh * .6 - r.top) / r.height).toFixed(4));

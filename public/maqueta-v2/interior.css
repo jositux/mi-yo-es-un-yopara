@@ -69,7 +69,7 @@ button { font: inherit; color: inherit; }
 .poster img { width: 100%; height: auto; transition: scale 1.2s var(--ease); }
 .poster a:hover img, .frame:hover img { scale: 1.03; }
 .poster figcaption, .fig-cap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; font: 400 14px/1.3 var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-2); }
-.dl { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px 10px; border-radius: 99px; background: var(--tinta); color: var(--papel); font: 700 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; transition: background .2s, transform .35s var(--ease); }
+.dl { display: inline-flex; flex: none; white-space: nowrap; align-items: center; gap: 8px; padding: 11px 16px 10px; border-radius: 99px; background: var(--tinta); color: var(--papel); font: 700 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .06em; transition: background .2s, transform .35s var(--ease); }
 .dl:hover { background: var(--tierra); transform: translateY(-2px); }
 .dl svg { width: 12px; height: 12px; }
 
