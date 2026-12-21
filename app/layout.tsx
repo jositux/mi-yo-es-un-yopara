@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { Familjen_Grotesk, Newsreader } from 'next/font/google';
+import { Instrument_Serif, Pragati_Narrow } from 'next/font/google';
+import 'lenis/dist/lenis.css';
 import './globals.css';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import PageTransition from '@/components/PageTransition';
-import Particles from '@/components/Particles';
+import Motion from '@/components/Motion';
 import { OG_IMAGE, SITE_URL } from '@/lib/data';
 
-const serif = Newsreader({ subsets: ['latin'], weight: ['300', '400'], variable: '--font-serif', display: 'swap' });
-const sans = Familjen_Grotesk({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-sans', display: 'swap' });
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--font-serif', display: 'swap' });
+const sans = Pragati_Narrow({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-sans', display: 'swap' });
 
 // Activa las apariciones al hacer scroll antes del primer pintado (evita parpadeos).
 // También fija el idioma del documento (es/en) según la ruta, para lectores de pantalla y buscadores.
@@ -65,7 +66,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-video-preview': -1 } },
 };
 
-export const viewport: Viewport = { themeColor: '#000000' };
+export const viewport: Viewport = { themeColor: '#EFE6D8' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -74,8 +75,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: FX }} />
       </head>
       <body>
-        <Particles />
         <PageTransition />
+        <Motion />
         {children}
         <Analytics />
         <SpeedInsights />

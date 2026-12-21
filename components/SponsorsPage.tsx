@@ -1,6 +1,7 @@
 import Lightbox from '@/components/Lightbox';
 import Slider from '@/components/Slider';
 import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
+import { Mask, Scrub } from '@/components/Words';
 import { EMAIL, PHONE, POSTER_V, reelSlides } from '@/lib/data';
 
 type Lang = 'es' | 'en';
@@ -105,78 +106,116 @@ export default function SponsorsPage({ lang }: { lang: Lang }) {
     <div lang={lang} className="inner">
       <Nav active="sponsors" lang={lang} esHref="/sponsors" enHref="/en/sponsors" />
 
-      <header className="d-cover">
-        <Poster src={POSTER_V} caption={t.poster} />
-        <div className="d-intro">
-          <h1>{t.h1a} Mi yo es un yopará</h1>
-          <p>{t.intro}</p>
-          <div className="d-meta">
-            {t.meta.map(([k, v]) => (
-              <div key={k}><b>{k}</b><span>{v}</span></div>
-            ))}
+      <div className="sheet paper">
+        <header className="cover">
+          <div className="cover-txt">
+            <Mask as="h1">
+              <span className="pre">{t.h1a}</span> Mi yo es un <span className="t2">yopará</span>
+            </Mask>
+            <p className="cover-intro rv">{t.intro}</p>
+            <dl className="meta stg lines">
+              {t.meta.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="rv">
+              <Support label={lang === 'es' ? 'Con el apoyo de' : 'Supported by'} />
+            </div>
           </div>
-          <Support className="d-support" label={lang === 'es' ? 'Con el apoyo de' : 'Supported by'} />
-        </div>
-      </header>
-
-      <main className="d-wrap">
-        <Section n="01" label={t.s1}>
-          <h2>{t.h1}</h2>
-          <div className="s-price"><strong>{t.price}</strong><span>{t.priceNote}</span></div>
-          <div className="s-inc">
-            {t.inc.map(([tag, title, text]) => (
-              <div key={title}><i>{tag}</i><b>{title}</b><span>{text}</span></div>
-            ))}
+          <div className="cover-fig">
+            <Poster src={POSTER_V} caption={t.poster} />
           </div>
-        </Section>
+        </header>
 
-        <Section n="02" label={t.s2}>
-          <h2>{t.h2}</h2>
-          <p className="d-lead">{t.lead2}</p>
-          <p>{t.p2}</p>
-        </Section>
+        <main>
+          <Section n="01" label={t.s1}>
+            <Mask>{t.h1}</Mask>
+            <div className="price">
+              <strong>{t.price}</strong>
+              <span>{t.priceNote}</span>
+            </div>
+            <div className="inc stg">
+              {t.inc.map(([tag, title, text]) => (
+                <div key={title}>
+                  <i>{tag}</i>
+                  <b>{title}</b>
+                  <span>{text}</span>
+                </div>
+              ))}
+            </div>
+          </Section>
 
-        <Section n="03" label={t.s3}>
-          <h2>{t.h3}</h2>
-          <ul className="s-time">
-            {t.time.map(([when, what, note]) => (
-              <li key={when + what}><b>{when}</b><span>{what}<small>{note}</small></span></li>
-            ))}
-          </ul>
-        </Section>
+          <Section n="02" label={t.s2}>
+            <div className="txt">
+              <Mask>{t.h2}</Mask>
+              <Scrub className="lead">{t.lead2}</Scrub>
+              <p className="rv">{t.p2}</p>
+            </div>
+          </Section>
 
-        <Section n="04" label={t.s4}>
-          <h2>Mi yo es un yopará</h2>
-          <p className="d-lead">{t.lead4}</p>
-          <p>{t.p4}</p>
-          <div style={{ marginTop: 32 }}><Teaser title={t.teaser} lang={lang} /></div>
-          <div className="s-reel">
+          <Section n="03" label={t.s3}>
+            <Mask>{t.h3}</Mask>
+            <ul className="time stg">
+              {t.time.map(([when, what, note]) => (
+                <li key={when + what}>
+                  <b>{when}</b>
+                  <span>
+                    {what}
+                    <small>{note}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+
+          <Section n="04" label={t.s4}>
+            <div className="txt">
+              <Mask>Mi yo es un yopará</Mask>
+              <Scrub className="lead">{t.lead4}</Scrub>
+              <p className="rv">{t.p4}</p>
+            </div>
+            <div className="teaser-in">
+              <Teaser title={t.teaser} lang={lang} />
+            </div>
             <Slider
               inset
               labels={lang === 'es' ? { prev: 'Anterior', next: 'Siguiente', of: 'de', unit: 'fotogramas' } : { prev: 'Previous', next: 'Next', of: 'of', unit: 'stills' }}
               slides={reelSlides(lang)}
             />
-          </div>
-          <p style={{ marginTop: 28 }}>
-            {t.press}{' '}
-            <a href={lang === 'es' ? '/prensa' : '/en/press'}>{lang === 'es' ? 'miyoesunyopara.com/prensa' : 'miyoesunyopara.com/en/press'}</a>
-          </p>
-        </Section>
+            <p className="note rv press-link">
+              {t.press}{' '}
+              <a className="ln" href={lang === 'es' ? '/prensa' : '/en/press'}>{lang === 'es' ? 'miyoesunyopara.com/prensa' : 'miyoesunyopara.com/en/press'}</a>
+            </p>
+          </Section>
 
-        <Section n="05" label={t.s5}>
-          <h2>Josi Guaimas</h2>
-          <p>{t.bio}</p>
-        </Section>
+          <Section n="05" label={t.s5}>
+            <div className="txt">
+              <Mask>Josi Guaimas</Mask>
+              <p className="rv">{t.bio}</p>
+            </div>
+          </Section>
 
-        <Section n="06" label={t.s6}>
-          <h2>{t.h6}</h2>
-          <p className="d-lead">{t.lead6}</p>
-          <a className="s-cta" href={mail}>{t.cta}</a>
-          <p style={{ marginTop: 24 }}>
-            Josi Guaimas · <a href={mail}>{EMAIL}</a> · {PHONE}
-          </p>
-        </Section>
-      </main>
+          <Section n="06" label={t.s6}>
+            <Mask>{t.h6}</Mask>
+            <p className="lead rv">{t.lead6}</p>
+            <div className="rv">
+              <a className="btn btn-tierra cta-big" href={mail}>
+                {t.cta}
+                <svg viewBox="0 0 12 12" aria-hidden="true">
+                  <path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
+            </div>
+            <p className="contact-line rv">
+              Josi Guaimas · <a className="ln" href={mail}>{EMAIL}</a> · {PHONE}
+            </p>
+          </Section>
+          <div className="sheet-end" />
+        </main>
+      </div>
 
       <Footer lang={lang} />
       <Lightbox labels={t.lb} />

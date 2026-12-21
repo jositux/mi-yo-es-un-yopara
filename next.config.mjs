@@ -22,6 +22,9 @@ const nextConfig = {
     return [
       { source: '/sponsors-en', destination: '/en/sponsors', permanent: true },
       { source: '/prensa-mi-yo', destination: '/prensa', permanent: true },
+      // Las preguntas frecuentes ahora viven en la home de cada idioma
+      { source: '/preguntas', destination: '/#preguntas', permanent: true },
+      { source: '/en/faq', destination: '/en#preguntas', permanent: true },
     ];
   },
 };

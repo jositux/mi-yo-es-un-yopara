@@ -6,7 +6,6 @@ const PAIRS: { es: string; en: string | null; priority: number }[] = [
   { es: '/', en: '/en', priority: 1 },
   { es: '/prensa', en: '/en/press', priority: 0.9 },
   { es: '/sponsors', en: '/en/sponsors', priority: 0.7 },
-  { es: '/preguntas', en: '/en/faq', priority: 0.8 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

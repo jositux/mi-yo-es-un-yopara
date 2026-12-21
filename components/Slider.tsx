@@ -70,7 +70,7 @@ export default function Slider({
   const move = (dir: number) => {
     const el = track.current;
     if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: 'smooth' });
+    el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const onDown = (e: React.PointerEvent) => {
@@ -103,7 +103,7 @@ export default function Slider({
   };
 
   return (
-    <div className={inset ? 'sl sl-inset' : 'sl'}>
+    <div className={inset ? 'sl sl-inset rv' : 'sl rv'}>
       <div
         ref={track}
         className="sl-track"
@@ -120,8 +120,9 @@ export default function Slider({
         onClickCapture={onClickCapture}
         onDragStart={(e) => e.preventDefault()}
       >
-        {slides.map((s) => (
-          <figure key={s.src} className="sl-item">
+        {slides.map((s, i) => (
+          // Las imágenes fuera de la vista se atenúan (efecto de la referencia, sin cambiar la lógica)
+          <figure key={s.src} className={i + 1 < view.first || i + 1 > view.last ? 'sl-item off' : 'sl-item'}>
             <a href={s.src} data-lb data-cap={s.cap}>
               <img src={thumb(s.src)} alt={s.cap} loading="lazy" decoding="async" draggable={false} width={960} height={540} />
             </a>

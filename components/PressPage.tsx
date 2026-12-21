@@ -1,6 +1,7 @@
 import Lightbox from '@/components/Lightbox';
 import Slider from '@/components/Slider';
-import { Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
+import { DownloadIcon, Footer, Nav, Poster, Section, Support, Teaser } from '@/components/ui';
+import { Mask, Scrub } from '@/components/Words';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import {
   AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, reelSlides, SUPPORT_EN, SUPPORT_ES, THANKS,
@@ -181,119 +182,147 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
     <div className="inner" lang={lang}>
       <Nav active="prensa" lang={lang} esHref="/prensa" enHref="/en/press" />
 
-      <header className="d-cover">
-        <Poster src={POSTER_V} caption={t.poster} download={t.download} />
-        <div className="d-intro">
-          <h1>Mi yo es un yopará</h1>
-          <p>{t.intro}</p>
-          <div className="d-meta">
-            {t.meta.map(([k, v]) => (
-              <div key={k}><b>{k}</b><span>{v}</span></div>
-            ))}
+      <div className="sheet paper">
+        <header className="cover">
+          <div className="cover-txt">
+            <Mask as="h1">
+              Mi yo es un <span className="t2">yopará</span>
+            </Mask>
+            <p className="cover-intro rv">{t.intro}</p>
+            <dl className="meta stg lines">
+              {t.meta.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="rv">
+              <Support label={t.support} />
+            </div>
           </div>
-          <Support className="d-support" label={t.support} />
-        </div>
-      </header>
-
-      <main className="d-wrap">
-        <Section label={t.sTeaser}>
-          <Teaser title={t.teaser} lang={lang} />
-        </Section>
-
-        <Section label={t.sSyn}>
-          <h2>{t.synH}</h2>
-          <p className="d-lead">{t.synLead}</p>
-          <p>{t.synP}</p>
-        </Section>
-
-        <Section label={t.sFicha}>
-          <div className="p-ficha">
-            {t.ficha.map(([k, v]) => (
-              <div key={k}><b>{k}</b><span>{v}</span></div>
-            ))}
+          <div className="cover-fig">
+            <Poster src={POSTER_V} caption={t.poster} download={t.download} />
           </div>
-        </Section>
+        </header>
 
-        <Section label={t.sWork}>
-          <h2>{t.workH}</h2>
-          {t.work.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
-          <blockquote className="d-quote">
-            {t.quote}
-            <cite>Cristino Bogado</cite>
-          </blockquote>
-        </Section>
+        <main>
+          <Section label={t.sTeaser}>
+            <Teaser title={t.teaser} lang={lang} />
+          </Section>
 
-        <Section label={t.sImg}>
-          <h2>{t.postersH}</h2>
-          <p>{t.postersP}</p>
-          <figure style={{ margin: '0 0 12px' }}>
-            <a href={POSTER_H} data-lb data-cap={t.posterH} style={{ display: 'block', cursor: 'zoom-in' }}>
-              <img src={POSTER_H} width={1200} height={800} alt={`Mi yo es un yopará — ${t.posterH}`} style={{ width: '100%', height: 'auto', display: 'block' }} />
-            </a>
-            <figcaption className="fig-cap">
-              <span>{t.posterH} · 1200 × 800 px</span>
-              <a href={POSTER_H} download>{t.downloadJpg}</a>
-            </figcaption>
-          </figure>
-          <p style={{ fontSize: 14, color: 'var(--humo)', marginBottom: 56 }}>
-            {t.posterV} <a href={POSTER_V} download>{t.downloadJpgLower}</a>
-          </p>
+          <Section label={t.sSyn}>
+            <div className="txt">
+              <Mask>{t.synH}</Mask>
+              <Scrub className="lead">{t.synLead}</Scrub>
+              <p className="rv">{t.synP}</p>
+            </div>
+          </Section>
 
-          <h2>{t.stillsH}</h2>
-          <p>{t.stillsP}</p>
-          <p className="zip">
-            <a className="btn btn-light" href="/descargas/mi-yo-es-un-yopara-imagenes-prensa.zip" download>
-              <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7M2.5 5 6 8.5 9.5 5M1.5 11h9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-              {t.zip}
-            </a>
-            <span>{t.zipMeta}</span>
-          </p>
-          <Slider
-            inset
-            labels={t.reel}
-            slides={reelSlides(lang, t.downloadJpg)}
-          />
-        </Section>
+          <Section label={t.sFicha}>
+            <dl className="rows stg lines">
+              {t.ficha.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </Section>
 
-        <Section label={t.sMusic}>
-          <div className="d-audio">
-            <div className="t"><span>{t.track}</span><span>3:10</span></div>
-            <p className="n">{t.trackBy}</p>
-            <p>{t.trackP}</p>
-            <audio controls preload="metadata" src={AUDIO_ALTAR} />
-          </div>
-        </Section>
+          <Section label={t.sWork}>
+            <div className="txt">
+              <Mask>{t.workH}</Mask>
+              {t.work.map((p) => (
+                <p key={p.slice(0, 24)} className="rv">{p}</p>
+              ))}
+              <blockquote className="quote">
+                <Scrub>{t.quote}</Scrub>
+                <cite className="rv">Cristino Bogado</cite>
+              </blockquote>
+            </div>
+          </Section>
 
-        <Section label={t.sDir}>
-          <h2>Josi Guaimas</h2>
-          {t.bio.map((p) => (
-            <p key={p.slice(0, 24)}>{p}</p>
-          ))}
-        </Section>
+          <Section label={t.sImg}>
+            <Mask>{t.postersH}</Mask>
+            <p className="rv">{t.postersP}</p>
+            <figure className="ph-h rv">
+              <a className="frame" href={POSTER_H} data-lb data-cap={t.posterH}>
+                <img src={POSTER_H} width={1200} height={800} alt={`Mi yo es un yopará — ${t.posterH}`} loading="lazy" />
+              </a>
+              <figcaption className="fig-cap">
+                <span>{t.posterH} · 1200 × 800 px</span>
+                <a className="dl" href={POSTER_H} download>
+                  <DownloadIcon />
+                  {t.downloadJpg}
+                </a>
+              </figcaption>
+            </figure>
+            <p className="note rv">
+              {t.posterV}{' '}
+              <a className="ln" href={POSTER_V} download>{t.downloadJpgLower}</a>
+            </p>
 
-        <Section label={t.sCred}>
-          <p className="d-lead" style={{ marginBottom: 28 }}>{t.dedic}</p>
-          <div className="p-cred">
-            {CREDITS.map(([r, n]) => (
-              <div key={r + n}><b>{role(r)}</b><span>{name(n)}</span></div>
-            ))}
-          </div>
-          <h3>{t.thanksH}</h3>
-          <p>{thanks}</p>
-          <h3>{t.supportH}</h3>
-          <p>{t.supportList}</p>
-          <p style={{ marginTop: 36, color: 'var(--humo)' }}>{t.made}</p>
-        </Section>
+            <Mask>{t.stillsH}</Mask>
+            <p className="rv">{t.stillsP}</p>
+            <p className="zip rv">
+              <a className="btn btn-tierra" href="/descargas/mi-yo-es-un-yopara-imagenes-prensa.zip" download>
+                <DownloadIcon />
+                {t.zip}
+              </a>
+              <span>{t.zipMeta}</span>
+            </p>
+            <Slider inset labels={t.reel} slides={reelSlides(lang, t.downloadJpg)} />
+          </Section>
 
-        <Section label={t.sContact}>
-          <p className="d-lead">
-            Josi Guaimas<br />
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </p>
-        </Section>
-      </main>
+          <Section label={t.sMusic}>
+            <div className="music dark rv">
+              <div className="t">
+                <span>{t.track}</span>
+                <span>3:10</span>
+              </div>
+              <p className="n">{t.trackBy}</p>
+              <p>{t.trackP}</p>
+              <audio controls preload="metadata" src={AUDIO_ALTAR} />
+            </div>
+          </Section>
+
+          <Section label={t.sDir}>
+            <Mask>Josi Guaimas</Mask>
+            <div className="bio">
+              {t.bio.map((p) => (
+                <p key={p.slice(0, 24)} className="rv">{p}</p>
+              ))}
+            </div>
+          </Section>
+
+          <Section label={t.sCred}>
+            <Mask as="p" className="dedic">{t.dedic}</Mask>
+            <dl className="rows stg lines">
+              {CREDITS.map(([r, n]) => (
+                <div key={r + n}>
+                  <dt>{role(r)}</dt>
+                  <dd>{name(n)}</dd>
+                </div>
+              ))}
+            </dl>
+            <h3 className="rv">{t.thanksH}</h3>
+            <p className="thanks rv">{thanks}</p>
+            <h3 className="rv">{t.supportH}</h3>
+            <p className="rv">{t.supportList}</p>
+            <p className="note rv made">{t.made}</p>
+          </Section>
+
+          <Section label={t.sContact}>
+            <p className="contact rv">
+              Josi Guaimas
+              <br />
+              <a className="ln" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </p>
+          </Section>
+          <div className="sheet-end" />
+        </main>
+      </div>
 
       <Footer lang={lang} />
       <Lightbox labels={t.lb} />

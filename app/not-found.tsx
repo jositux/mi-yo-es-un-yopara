@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="nf">
+    <main className="nf paper">
       <header className="nf-top">
         <Link href="/" aria-label="Mi yo es un yopará">
           <img src={LOGO} alt="Mi yo es un yopará" width={1400} height={1049} />
@@ -34,7 +34,7 @@ export default function NotFound() {
       </p>
 
       <nav className="nf-links" aria-label="Volver · Go back">
-        <Link href="/" className="btn btn-light">Volver al inicio · Back to home</Link>
+        <Link href="/" className="btn btn-tierra">Volver al inicio · Back to home</Link>
         <Link href="/prensa" className="btn">Prensa · Press</Link>
         <Link href="/sponsors" className="btn">Sponsors</Link>
       </nav>
