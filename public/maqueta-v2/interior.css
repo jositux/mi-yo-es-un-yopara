@@ -100,6 +100,9 @@ button { font: inherit; color: inherit; }
 .rows dt { font: 700 13px/1.35 var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--tierra); }
 .rows dd { margin: 0; font: 400 21px/1.3 var(--serif); }
 .rows.one { grid-template-columns: 1fr; }
+/* Si la lista abre el bloque, su primera fila no lleva raya propia: ya está la raya superior del bloque */
+.blk-body > .rows:first-child > div:nth-child(-n+2)::before { display: none; }
+.blk-body > .rows.one:first-child > div:nth-child(2)::before { display: block; }
 
 /* Cita */
 .quote { margin: var(--sec-in) 0 0; padding: 0; }
@@ -200,6 +203,7 @@ button { font: inherit; color: inherit; }
   .blk-body { padding-top: 0; }
   .blk-body::before { display: none; }
   .rows { grid-template-columns: 1fr; }
+  .blk-body > .rows:first-child > div:nth-child(-n+2)::before { display: block; } /* sin raya de bloque, vuelve la de la fila */
   .sl-item { flex-basis: 84%; }
 }
 @media (max-width: 600px) {
