@@ -188,7 +188,7 @@ button { font: inherit; color: inherit; }
 
 /* Fotogramas en columna (Slider): 3 por vista en escritorio, 1 en móvil */
 .sl { margin-top: 32px; }
-.sl .sl-track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; outline: none; padding-bottom: 4px; }
+.sl .sl-track { display: flex; gap: 20px; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; outline: none; padding-bottom: 4px; }
 .sl .sl-track::-webkit-scrollbar { display: none; }
 .sl .sl-track.is-drag { cursor: grabbing; scroll-snap-type: none; }
 .sl .sl-track.is-drag a { pointer-events: none; }

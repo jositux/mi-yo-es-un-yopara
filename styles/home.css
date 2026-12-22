@@ -231,9 +231,11 @@
 @media (max-width: 900px), (pointer: coarse) {
   .reel-pin { --gap: 12px; --w: min(84vw, 640px, calc((100svh - 150px) * 4 / 3)); margin-bottom: 72px; }
   .reel-stick { position: static; height: auto; overflow: visible; display: block; padding: 24px 0 0; }
-  .reel-pin .sl-track { width: 100%; padding: 0 calc((100% - var(--w)) / 2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; will-change: auto; }
+  .reel-pin .sl-track { width: 100%; padding: 0 calc((100% - var(--w)) / 2); overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; will-change: auto; }
   .reel-pin .sl-track::-webkit-scrollbar { display: none; }
   .reel-pin .sl-item { scroll-snap-align: center; scroll-snap-stop: always; }
+  /* Aparecen solo con fundido: si suben, la tira queda con desborde vertical y el dedo la mueve a ella en vez de a la página */
+  .fx .reel-pin .sl-item { transform: none; transition: opacity .6s ease-out; transition-delay: 0s; }
   .reel-pin .sl-item img, .reel-pin .sl-item:hover img { scale: 1; translate: none; }
   .reel-pin .sl-bar { justify-content: center; margin-top: 18px; }
   .reel-down { display: none; }
