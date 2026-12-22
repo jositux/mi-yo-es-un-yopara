@@ -158,6 +158,7 @@ export default function HomeFx() {
     };
 
     let inFull = false;
+    let launchUntil = 0;
     const grow = () => {
       if (inFull) return; // a pantalla completa manda el reproductor del navegador
       if (flowMq.matches) {
@@ -170,6 +171,7 @@ export default function HomeFx() {
         const r = vid.getBoundingClientRect();
         const seen = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.max(1, r.height);
         // Dos umbrales, para que no arranque y pare en el borde
+        if (performance.now() < launchUntil) return; // recién tocaron «Ver teaser»: ya suena mientras la página baja
         const go = !still && scrollY > 4 && seen > (playing ? 0.15 : 0.5);
         if (go !== playing) {
           playing = go;
@@ -215,8 +217,18 @@ export default function HomeFx() {
       e.preventDefault();
       smoothTo(tz.getBoundingClientRect().top + scrollY, 1.4);
     };
-    cta.addEventListener('click', toTeaser);
-    mini.addEventListener('click', toTeaser);
+    // «Ver teaser»: arranca con sonido en el mismo toque, que es cuando el navegador lo permite
+    const watch = (e: Event) => {
+      toTeaser(e);
+      if (still) return;
+      userMuted = false;
+      wantSound = true;
+      playing = true;
+      if (flowMq.matches) launchUntil = performance.now() + 2200;
+      start();
+    };
+    cta.addEventListener('click', watch);
+    mini.addEventListener('click', watch);
     const cue = $<HTMLAnchorElement>('.cue');
     cue.addEventListener('click', toTeaser);
     const onSnd = () => {
@@ -295,7 +307,8 @@ export default function HomeFx() {
     vid.addEventListener('webkitendfullscreen', leftFull);
     document.addEventListener('fullscreenchange', onFsChange);
     offs.push(() => {
-      mini.removeEventListener('click', toTeaser);
+      mini.removeEventListener('click', watch);
+      cta.removeEventListener('click', watch);
       full.removeEventListener('click', enterFull);
       vid.removeEventListener('click', tapVideo);
       vid.removeEventListener('webkitendfullscreen', leftFull);
@@ -353,7 +366,9 @@ export default function HomeFx() {
     const down = reel.querySelector<HTMLAnchorElement>('.reel-down')!;
     const onDown = (e: Event) => {
       e.preventDefault();
-      smoothTo(dvd.getBoundingClientRect().top + scrollY, 2.2);
+      // La foto del divisor llena la pantalla y parece el final: se frena más abajo, con los créditos ya a la vista
+      const cred = $<HTMLElement>('.credits');
+      smoothTo(cred.getBoundingClientRect().top + scrollY - innerHeight * 0.36, 2.4);
     };
     down.addEventListener('click', onDown);
     rstick.addEventListener('scroll', counter, { passive: true });
@@ -476,7 +491,6 @@ export default function HomeFx() {
       window.clearTimeout(jumpT2);
       stopFade();
       vid.pause();
-      cta.removeEventListener('click', toTeaser);
       cue.removeEventListener('click', toTeaser);
       snd.removeEventListener('click', onSnd);
       down.removeEventListener('click', onDown);
