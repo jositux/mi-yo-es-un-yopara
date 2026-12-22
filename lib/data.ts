@@ -109,8 +109,12 @@ export const CREDITS: [string, string][] = [
   ['Vestuario muñeca', 'Natalia Ruiz'],
 ];
 
-export const THANKS =
-  'Familia Antar por el Kurusú Jegua · FAyD UNaM · Museo del Barro, Asunción PY · Murga del Monte · Poéticas Ensayísticas Decoloniales · Taller de Investigación y Desarrollo de Arte · Interfaz · Valeria Darnet · Valeria Anzuate · Mariano Sardón · Laura Zapalowski · Lorena Guaimas · Paula Carlson · Yésica Nuñez · Juan Marín · Santi Orti · Marga Cubino · Andrea Dulko · Zenci Ming · Nori Pedrozo · Tam Hassenruc';
+/** Agradecimientos: primero familia e instituciones, después las personas (en celular se muestran distinto). */
+export const THANKS_ORGS =
+  'Familia Antar por el Kurusú Jegua · FAyD UNaM · Museo del Barro, Asunción PY · Murga del Monte · Poéticas Ensayísticas Decoloniales · Taller de Investigación y Desarrollo de Arte · Interfaz';
+export const THANKS_PEOPLE =
+  'Valeria Darnet · Valeria Anzuate · Mariano Sardón · Laura Zapalowski · Lorena Guaimas · Paula Carlson · Yésica Nuñez · Juan Marín · Santi Orti · Marga Cubino · Andrea Dulko · Zenci Ming · Nori Pedrozo · Tam Hassenruc';
+export const THANKS = `${THANKS_ORGS} · ${THANKS_PEOPLE}`;
 
 export const SUPPORT_ES = 'Gobierno de Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)';
 export const SUPPORT_EN = 'Government of Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)';

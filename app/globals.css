@@ -330,9 +330,11 @@ html.is-leaving .page { opacity: 0; }
   .fx .w > span { transition-duration: .8s; transition-delay: calc(var(--i, 0) * 30ms); }
 }
 
-/* Agradecimientos: en celular los nombres van corridos, separados por comas */
+/* Agradecimientos en celular: instituciones una debajo de la otra, personas corridas y separadas por comas */
 .sep-m { display: none; }
 @media (max-width: 600px) {
   .sep-d { display: none; }
   .sep-m { display: inline; }
+  .thanks .org { display: block; }
+  .thanks .org:has(+ :not(.org)) { margin-bottom: 18px; }
 }

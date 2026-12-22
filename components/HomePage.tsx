@@ -6,10 +6,11 @@ import { Mask, Scrub } from '@/components/Words';
 import { LOGO, Nav, Support } from '@/components/ui';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import { FAQ_EN, FAQ_ES } from '@/lib/faq';
-import { CREDITS, reelSlides, SITE_URL, TEASER_MP4, TEASER_POSTER, THANKS, thumb } from '@/lib/data';
+import { CREDITS, reelSlides, SITE_URL, TEASER_MP4, TEASER_POSTER, THANKS, THANKS_ORGS, thumb } from '@/lib/data';
 
 type Lang = 'es' | 'en';
 
+const ORGS = THANKS_ORGS.split(' · ').length;
 const LEAD_ROLES = ['Guion y dirección', 'Poema y voz en off', 'Producción general'];
 const LEAD = LEAD_ROLES.map((r) => CREDITS.find(([role]) => role === r)!).filter(Boolean);
 const MUSIC = CREDITS.filter(([role]) => role.startsWith('Música'));
@@ -305,9 +306,9 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
             <Mask as="h3">{t.thanks}</Mask>
             <ul className="stg">
               {THANKS.split(' · ').map((n, i, all) => (
-                <li key={n}>
+                <li key={n} className={i < ORGS ? 'org' : undefined}>
                   {lang === 'en' ? thanksEn(n) : n}
-                  {i < all.length - 1 && <span className="sep-m">, </span>}
+                  {i >= ORGS && i < all.length - 1 && <span className="sep-m">, </span>}
                 </li>
               ))}
             </ul>

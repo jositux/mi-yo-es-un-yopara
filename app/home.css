@@ -187,6 +187,9 @@
   .credits .rows > div { grid-template-columns: 1fr; gap: 4px; }
   .credits .thanks ul { columns: 1; line-height: 1.45; }
   .credits .thanks li { display: inline; }
+  .credits .thanks li.org { display: block; }
+  /* aire entre las instituciones y las personas */
+  .credits .thanks li.org:has(+ li:not(.org)) { margin-bottom: 18px; }
   .ficha { grid-template-columns: 1fr; }
   .credits .close { flex-direction: column; align-items: center; }
   .credits .support { flex-direction: column; }

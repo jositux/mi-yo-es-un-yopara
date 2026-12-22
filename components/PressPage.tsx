@@ -4,7 +4,7 @@ import { DownloadIcon, Footer, Nav, Poster, Section, Support, Teaser } from '@/c
 import { Mask, Scrub } from '@/components/Words';
 import { NAME_EN, ROLE_EN, thanksEn } from '@/lib/credits-en';
 import {
-  AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, reelSlides, SUPPORT_EN, SUPPORT_ES, THANKS,
+  AUDIO_ALTAR, CREDITS, EMAIL, POSTER_H, POSTER_V, reelSlides, SUPPORT_EN, SUPPORT_ES, THANKS, THANKS_ORGS,
 } from '@/lib/data';
 
 type Lang = 'es' | 'en';
@@ -172,6 +172,8 @@ const T = {
   },
 };
 
+const ORGS = THANKS_ORGS.split(' · ').length;
+
 export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
   const t = T[lang];
   const role = (r: string) => (lang === 'es' ? r : ROLE_EN[r] ?? r);
@@ -309,12 +311,12 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
             <h3 className="rv">{t.thanksH}</h3>
             <p className="thanks rv">
               {thanks.split(' · ').map((n, i, all) => (
-                <span key={n}>
+                <span key={n} className={i < ORGS ? 'org' : undefined}>
                   {n}
                   {i < all.length - 1 && (
                     <>
                       <span className="sep-d"> · </span>
-                      <span className="sep-m">, </span>
+                      {i >= ORGS && <span className="sep-m">, </span>}
                     </>
                   )}
                 </span>
