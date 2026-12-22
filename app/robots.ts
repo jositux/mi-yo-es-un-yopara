@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/data';
+import { SITE_URL } from '@/lib/site';
 
 // Buscadores y asistentes de IA pueden leer todo el sitio (en español y en inglés).
 const AI_BOTS = [

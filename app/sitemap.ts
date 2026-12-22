@@ -1,21 +1,36 @@
 import type { MetadataRoute } from 'next';
-import { SITE_URL } from '@/lib/data';
+import { reelSlides } from '@/lib/content/stills';
+import { ROUTES, type Lang, type PageKey } from '@/lib/i18n';
+import { alternates } from '@/lib/seo/metadata';
+import { POSTER_H, POSTER_V, SITE_URL, TEASER_MP4, TEASER_POSTER } from '@/lib/site';
 
-// Cada página con su versión en el otro idioma (hreflang).
-const PAIRS: { es: string; en: string | null; priority: number }[] = [
-  { es: '/', en: '/en', priority: 1 },
-  { es: '/prensa', en: '/en/press', priority: 0.9 },
-  { es: '/sponsors', en: '/en/sponsors', priority: 0.7 },
-];
+/** Fecha del último cambio de contenido. Actualizarla al cambiar textos: Google ignora fechas que cambian solas. */
+const UPDATED = '2026-12-21';
+const PRIORITY: Record<PageKey, number> = { home: 1, press: 0.9, sponsors: 0.7 };
+const abs = (path: string) => SITE_URL + path;
 
+/** Todas las páginas con su versión en el otro idioma, las imágenes de prensa y el teaser. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return PAIRS.flatMap(({ es, en, priority }) => {
-    const languages = en ? { es: `${SITE_URL}${es}`, en: `${SITE_URL}${en}`, 'x-default': `${SITE_URL}${es}` } : undefined;
-    const base = { lastModified: now, changeFrequency: 'monthly' as const, alternates: languages ? { languages } : undefined };
-    return [
-      { url: `${SITE_URL}${es}`, priority, ...base },
-      ...(en ? [{ url: `${SITE_URL}${en}`, priority: Math.max(0.5, priority - 0.1), ...base }] : []),
-    ];
-  });
+  return (Object.keys(ROUTES) as PageKey[]).flatMap((page) =>
+    (['es', 'en'] as Lang[]).map((lang) => ({
+      url: abs(ROUTES[page][lang]),
+      lastModified: UPDATED,
+      priority: PRIORITY[page],
+      alternates: { languages: Object.fromEntries(Object.entries(alternates(page)).map(([l, p]) => [l, abs(p)])) },
+      ...(page === 'press' ? { images: [POSTER_V, POSTER_H, ...reelSlides(lang).map((s) => s.src)].map(abs) } : {}),
+      ...(page === 'home'
+        ? {
+            videos: [
+              {
+                title: 'Mi yo es un yopará — Teaser',
+                thumbnail_loc: abs(TEASER_POSTER),
+                description: lang === 'es' ? 'Teaser oficial de Mi yo es un yopará, de Josi Guaimas.' : 'Official teaser for Mi yo es un yopará, by Josi Guaimas.',
+                content_loc: abs(TEASER_MP4),
+                duration: 30,
+              },
+            ],
+          }
+        : {}),
+    })),
+  );
 }

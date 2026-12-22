@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // La 404 vive en app/global-not-found.tsx: hay un layout raíz por idioma
+  experimental: { globalNotFound: true },
   async headers() {
     return [
       {
