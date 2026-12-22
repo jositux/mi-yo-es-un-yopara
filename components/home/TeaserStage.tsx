@@ -10,7 +10,7 @@ export default function TeaserStage({ lang }: { lang: Lang }) {
     <section className="tz" id="teaser">
       <div className="tz-stick" />
       <div className="tz-frame">
-        <video muted playsInline loop preload="metadata" poster={TEASER_POSTER} title="Mi yo es un yopará — Teaser">
+        <video muted playsInline loop preload="metadata" poster={TEASER_POSTER} aria-label="Mi yo es un yopará — Teaser">
           <source src={TEASER_MP4} type="video/mp4" />
         </video>
         <div className="tz-label">

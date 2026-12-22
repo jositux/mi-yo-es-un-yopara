@@ -31,7 +31,7 @@ export default function InlineTeaser({ label }: { label: string }) {
           ref={ref}
           src={TEASER_MP4}
           poster={TEASER_POSTER}
-          title="Mi yo es un yopará — Teaser"
+          aria-label="Mi yo es un yopará — Teaser"
           controls
           autoPlay
           playsInline
