@@ -6,7 +6,7 @@ import { useEffect } from 'react';
 
 /**
  * Movimiento común a todo el sitio (rediseño v2):
- *  - scroll suave con Lenis (una sola instancia),
+ *  - scroll suave con Lenis (una sola instancia), solo con mouse: en pantallas táctiles manda el scroll nativo,
  *  - apariciones al entrar en pantalla (.rv, .stg, .mask, .blk, .unveil, .reel-pin) con red de seguridad,
  *  - texto que se enciende palabra por palabra con el scroll ([data-scrub]),
  *  - logo del menú teñido sobre el papel en las páginas internas.
@@ -43,6 +43,8 @@ export function lenisResize() {
   window.__lenis?.resize();
 }
 
+const touch = () => window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
 const TARGETS = '.rv, .stg, .mask, .unveil, .blk, .reel-pin';
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
@@ -52,7 +54,7 @@ export default function Motion() {
 
   // Lenis y el bucle de cuadros: una sola vez para todo el sitio
   useEffect(() => {
-    if (!reduced() && !window.__lenis) window.__lenis = new Lenis({ autoRaf: true, anchors: false });
+    if (!reduced() && !touch() && !window.__lenis) window.__lenis = new Lenis({ autoRaf: true, anchors: false });
     let raf = 0;
     const tick = () => {
       raf = 0;
@@ -77,7 +79,7 @@ export default function Motion() {
       if (!location.hash) lenis.scrollTo(0, { immediate: true, force: true });
       lenis.resize();
       lenis.start();
-    }
+    } else if (!location.hash) window.scrollTo(0, 0);
 
     document.querySelectorAll<HTMLElement>('.rv').forEach((el) => {
       const sib = Array.from(el.parentElement?.children ?? []).filter((c) => c.classList.contains('rv'));

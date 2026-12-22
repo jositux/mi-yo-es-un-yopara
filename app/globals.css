@@ -321,3 +321,11 @@ html.is-leaving .page { opacity: 0; }
   .btn, .dl, .poster img, .frame img, .screen img, .sl .sl-item img, .inc > div, .time li::before, .lb, .lb img { transition: none; }
   .time::after { transform: none; }
 }
+
+/* En pantallas táctiles las apariciones van sin desenfoque y más cortas: el dedo va rápido y el texto tiene que llegar antes */
+@media (hover: none) and (pointer: coarse) {
+  .fx .rv { transform: translate3d(0, 24px, 0); filter: none; transition: opacity .55s ease-out, transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 50ms); }
+  .fx .stg > * { transform: translate3d(0, 14px, 0); filter: none; transition: opacity .5s ease-out, transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 30ms); }
+  .fx .rv.in, .fx .stg.in > * { transform: none; }
+  .fx .w > span { transition-duration: .8s; transition-delay: calc(var(--i, 0) * 30ms); }
+}

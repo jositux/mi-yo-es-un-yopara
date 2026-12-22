@@ -362,6 +362,16 @@ export default function HomeFx() {
     const dvd = $<HTMLElement>('#divisor');
     const divImg = dvd.querySelector<HTMLImageElement>('img')!;
     const heroIn = $<HTMLElement>('.open h1');
+    // Fuera de la vista, la apertura se detiene del todo (video y luz): si no, sigue gastando durante toda la página
+    const open = $<HTMLElement>('.open');
+    const heroVid = $<HTMLVideoElement>('.h-video');
+    const ioHero = new IntersectionObserver(([e]) => {
+      open.classList.toggle('is-off', !e.isIntersecting);
+      if (e.isIntersecting) heroVid.play().catch(() => {});
+      else heroVid.pause();
+    });
+    ioHero.observe(open);
+    offs.push(() => ioHero.disconnect());
     const heroCredit = $<HTMLElement>('.credit');
     const parallax = () => {
       if (still) return;

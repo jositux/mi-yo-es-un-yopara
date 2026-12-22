@@ -218,3 +218,7 @@
   .tz-full span { display: inline; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; }
 }
 @media (max-width: 340px) { .tz-full { width: 38px; padding: 0; justify-content: center; } .tz-full span { display: none; } }
+
+/* Rendimiento: la luz y el indicador de la apertura se detienen cuando no se ven; en táctil la luz queda quieta */
+.open.is-off .hero-glow, .open.is-off .cue { animation-play-state: paused; }
+@media (hover: none) and (pointer: coarse) { .hero-glow { animation: none; } }

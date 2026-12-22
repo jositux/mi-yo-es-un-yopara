@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 /**
  * Partículas de luz flotando en el negro, como polvo en el haz del proyector.
  * Lentas, pocas y suaves. Se pausan si la pestaña no está visible
+ * o el canvas quedó fuera de la vista. En pantallas táctiles van a media velocidad de cuadros,
  * y no se animan si la persona pidió reducir el movimiento.
  */
 export default function Particles({ className = 'dust', density = 1, glow = 1 }: { className?: string; density?: number; glow?: number }) {
@@ -18,7 +19,25 @@ export default function Particles({ className = 'dust', density = 1, glow = 1 }:
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // hueso, amarillo subtítulo y un azul frío como la "Luz de lenguajes"
     const tints = ['237,230,218', '237,230,218', '196,154,126', '150,190,255'];
-    let w = 0, h = 0, dpr = 1, raf = 0, t = 0;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    let w = 0, h = 0, dpr = 1, raf = 0, t = 0, last = 0, seen = true;
+
+    // Cada color se dibuja una sola vez y después se copia: mucho más liviano que un degradado por punto y por cuadro
+    const S = 32;
+    const sprites = Object.fromEntries(
+      [...new Set(tints)].map((c) => {
+        const s = document.createElement('canvas');
+        s.width = s.height = S;
+        const x = s.getContext('2d')!;
+        const g = x.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+        g.addColorStop(0, `rgba(${c},1)`);
+        g.addColorStop(0.35, `rgba(${c},.35)`);
+        g.addColorStop(1, `rgba(${c},0)`);
+        x.fillStyle = g;
+        x.fillRect(0, 0, S, S);
+        return [c, s];
+      }),
+    );
 
     type P = { x: number; y: number; r: number; vx: number; vy: number; a: number; tw: number; ph: number; c: string };
     let ps: P[] = [];
@@ -36,7 +55,9 @@ export default function Particles({ className = 'dust', density = 1, glow = 1 }:
     });
 
     const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // En celular la barra del navegador cambia el alto al deslizar: no hace falta rehacer todo
+      if (w === window.innerWidth && Math.abs(h - window.innerHeight) < 160) return;
+      dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
       w = window.innerWidth;
       h = window.innerHeight;
       canvas.width = w * dpr;
@@ -53,41 +74,46 @@ export default function Particles({ className = 'dust', density = 1, glow = 1 }:
       ctx.clearRect(0, 0, w, h);
       for (const p of ps) {
         const alpha = p.a * (0.55 + 0.45 * Math.sin(t * p.tw * 60 + p.ph));
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-        g.addColorStop(0, `rgba(${p.c},${alpha})`);
-        g.addColorStop(0.35, `rgba(${p.c},${alpha * 0.35})`);
-        g.addColorStop(1, `rgba(${p.c},0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.drawImage(sprites[p.c], p.x - p.r * 4, p.y - p.r * 4, p.r * 8, p.r * 8);
       }
+      ctx.globalAlpha = 1;
     };
 
-    const step = () => {
-      t += 1 / 60;
+    const step = (now: number) => {
+      raf = requestAnimationFrame(step);
+      if (touch && now - last < 30) return;
+      const k = Math.min(3, last ? (now - last) / (1000 / 60) : 1); // misma velocidad a cualquier cadencia
+      last = now;
+      t += k / 60;
       for (const p of ps) {
-        p.x += p.vx + Math.sin(t * 0.3 + p.ph) * 0.05;
-        p.y += p.vy;
+        p.x += (p.vx + Math.sin(t * 0.3 + p.ph) * 0.05) * k;
+        p.y += p.vy * k;
         if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
         if (p.x < -10) p.x = w + 10;
         if (p.x > w + 10) p.x = -10;
       }
       draw();
-      raf = requestAnimationFrame(step);
     };
 
     const onVis = () => {
       cancelAnimationFrame(raf);
-      if (!document.hidden && !reduce) raf = requestAnimationFrame(step);
+      last = 0;
+      if (!document.hidden && seen && !reduce) raf = requestAnimationFrame(step);
     };
 
     resize();
     if (!reduce) raf = requestAnimationFrame(step);
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      onVis();
+    });
+    io.observe(canvas);
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', onVis);
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', onVis);
     };
