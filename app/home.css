@@ -37,21 +37,25 @@
 .tz-stick { position: sticky; top: 0; height: 100svh; }
 .tz-frame { --p: 0; position: fixed; z-index: 40; left: 0; top: 0; width: 0; height: 0; overflow: hidden; border-radius: 12px; background: var(--madera); box-shadow: 0 14px 40px rgba(46,29,20,calc(.35 * (1 - var(--p)))); will-change: left, top, width, height; }
 .tz-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tz-frame video:fullscreen { object-fit: contain; background: #000; }
 .tz-cta { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; background: linear-gradient(transparent 45%, rgba(46,29,20,.65)); color: var(--papel); font: 700 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; gap: 8px; opacity: calc(1 - var(--p) * 4); }
 .tz-cta svg { width: 10px; height: 10px; }
 /* Ya expandido, la leyenda invisible no debe tapar los clics del botón de sonido */
 .tz-frame.is-big .tz-cta { visibility: hidden; pointer-events: none; }
-.tz-frame:not(.is-big) .tz-sound, .tz-frame:not(.is-big) .tz-label { visibility: hidden; }
+.tz-frame:not(.is-big) .tz-btns, .tz-frame:not(.is-big) .tz-label { visibility: hidden; }
 .tz-label { position: absolute; left: var(--pad); bottom: clamp(14px, 3vw, 36px); display: flex; align-items: baseline; gap: 14px; color: var(--papel); text-shadow: 0 1px 16px rgba(46,29,20,.6); opacity: calc(var(--p) * 1.4 - .2); pointer-events: none; }
 .tz-label h2 { margin: 0; font: 400 clamp(36px, 5vw, 80px)/.9 var(--serif); }
 .tz-label > span { font: 700 20px/1 var(--sans); letter-spacing: .06em; color: var(--chipa); font-variant-numeric: tabular-nums; }
-.tz-sound { position: absolute; right: var(--pad); bottom: clamp(14px, 3vw, 36px); width: 52px; height: 52px; padding: 0; border-radius: 99px; border: 1px solid rgba(239,230,216,.6); background: rgba(46,29,20,.35); color: var(--papel); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: calc(var(--p) * 1.4 - .2); transition: background .2s, color .2s, border-color .2s; }
-.tz-sound:hover { background: var(--chipa); color: var(--madera); border-color: var(--chipa); }
+.tz-mini { display: none; }
+.tz-btns { position: absolute; right: var(--pad); bottom: clamp(14px, 3vw, 36px); display: flex; gap: 10px; opacity: calc(var(--p) * 1.4 - .2); }
+.tz-sound, .tz-full { width: 52px; height: 52px; padding: 0; border-radius: 99px; border: 1px solid rgba(239,230,216,.6); background: rgba(46,29,20,.35); color: var(--papel); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .2s, color .2s, border-color .2s; }
+.tz-full span { display: none; }
+.tz-sound:hover, .tz-full:hover { background: var(--chipa); color: var(--madera); border-color: var(--chipa); }
 .tz-sound .on { display: none; }
 .tz-sound[aria-pressed="true"] .on { display: block; }
 .tz-sound[aria-pressed="true"] .off { display: none; }
 /* Sin movimiento: el teaser queda quieto en su sección, con controles nativos */
-.tz-frame.is-still .tz-sound, .tz-frame.is-still .tz-cta { display: none; }
+.tz-frame.is-still .tz-btns, .tz-frame.is-still .tz-cta { display: none; }
 
 /* ---------- 3. Poema ---------- */
 .poem { padding: var(--sec) var(--pad); max-width: var(--max); margin: 0 auto; text-align: center; }
@@ -189,3 +193,22 @@
   .story-meta { flex-wrap: wrap; gap: 4px 16px; }
   .thumb { border-radius: 7px; }
 }
+
+/* ---------- Teaser fijo: pantallas táctiles o angostas (mismo criterio que flowMq en HomeFx) ---------- */
+@media (max-width: 900px), (pointer: coarse) {
+  .tz-mini { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 12px; box-shadow: 0 14px 40px rgba(46,29,20,.35); }
+  .tz-mini img { width: 100%; height: 100%; object-fit: cover; }
+  .tz-mini span { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 8px; padding-bottom: 10px; background: linear-gradient(transparent 45%, rgba(46,29,20,.65)); color: var(--papel); font: 700 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; }
+  .tz-mini svg { width: 10px; height: 10px; }
+  .tz { height: auto; padding: 92px 0 56px; }
+  .tz-stick { display: none; }
+  .tz-frame { position: relative; z-index: 0; width: 100%; height: auto; border-radius: 0; background: none; box-shadow: none; will-change: auto; display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 18px; overflow: visible; }
+  .tz-frame video { grid-column: 1 / -1; height: auto; aspect-ratio: 16 / 9; max-height: calc(100svh - 110px); object-fit: contain; background: var(--madera); cursor: pointer; }
+  .tz-frame .tz-cta { display: none; }
+  .tz-label, .tz-btns { position: static; opacity: 1; }
+  .tz-label { padding-left: var(--pad); }
+  .tz-btns { padding-right: var(--pad); }
+  .tz-full { width: auto; padding: 0 18px 0 16px; display: flex; align-items: center; gap: 9px; }
+  .tz-full span { display: inline; font: 700 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; }
+}
+@media (max-width: 340px) { .tz-full { width: 52px; padding: 0; justify-content: center; } .tz-full span { display: none; } }

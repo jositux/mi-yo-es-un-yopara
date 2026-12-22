@@ -37,6 +37,7 @@ const T = {
     teaser: 'Ver teaser',
     down: 'Bajar',
     sound: 'Sonido del teaser',
+    enlarge: 'Agrandar',
     lines: ['Mi Yo es un Yopará de española balbuceante y guaraní guarango.', 'Es una comida verbal, una oración gastronómica.'],
     aside: ['Oberá, Misiones, AR', 'Triple Frontera'],
     story: (
@@ -79,6 +80,7 @@ const T = {
     teaser: 'Watch teaser',
     down: 'Scroll down',
     sound: 'Teaser sound',
+    enlarge: 'Enlarge',
     lines: ['My Self is a Yopará of stammering Spanish and rough Guaraní.', 'It is a verbal meal, a gastronomic prayer.'],
     aside: ['Oberá, Misiones, AR', 'Triple Frontier'],
     story: (
@@ -158,7 +160,15 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
             <span className="desk">{t.based}</span>
             <span className="mob">{t.basedMob}</span>
           </p>
-          <span className="tz-slot" aria-hidden="true" />
+          <span className="tz-slot">
+            {/* En pantallas táctiles la miniatura es fija; en las demás la cubre el marco que crece */}
+            <a className="tz-mini" href="#teaser" data-track="ver_teaser">
+              <img src={TEASER_POSTER} alt="" width={1920} height={1080} />
+              <span>
+                <PlayTri /> {t.teaser}
+              </span>
+            </a>
+          </span>
         </div>
         <a href="#teaser" className="cue" aria-label={t.down} />
       </header>
@@ -166,29 +176,37 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
       {/* 2. TEASER: nace en la apertura y crece con el scroll hasta ocupar todo el ancho */}
       <section className="tz" id="teaser">
         <div className="tz-stick" />
-      </section>
-      <div className="tz-frame">
-        <video muted playsInline loop preload="metadata" poster={TEASER_POSTER} title="Mi yo es un yopará — Teaser">
-          <source src={TEASER_MP4} type="video/mp4" />
-        </video>
-        <div className="tz-label">
-          <h2>Teaser</h2>
-          <span>30 s</span>
+        <div className="tz-frame">
+          <video muted playsInline loop preload="metadata" poster={TEASER_POSTER} title="Mi yo es un yopará — Teaser">
+            <source src={TEASER_MP4} type="video/mp4" />
+          </video>
+          <div className="tz-label">
+            <h2>Teaser</h2>
+            <span>30 s</span>
+          </div>
+          <div className="tz-btns">
+            <button type="button" className="tz-full" aria-label={`${t.enlarge} teaser`} data-track="teaser_agrandar">
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M11 2h5v5M16 2l-5.5 5.5M7 16H2v-5M2 16l5.5-5.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>{t.enlarge}</span>
+            </button>
+            <button type="button" className="tz-sound" aria-pressed="false" aria-label={t.sound}>
+              <svg className="off" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+                <path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" strokeWidth="1.6" fill="none" />
+              </svg>
+              <svg className="on" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
+                <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth="1.6" fill="none" />
+              </svg>
+            </button>
+          </div>
+          <a className="tz-cta" href="#teaser" data-track="ver_teaser">
+            <PlayTri /> {t.teaser}
+          </a>
         </div>
-        <button type="button" className="tz-sound" aria-pressed="false" aria-label={t.sound}>
-          <svg className="off" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-            <path d="M17 9l5 6M22 9l-5 6" stroke="currentColor" strokeWidth="1.6" fill="none" />
-          </svg>
-          <svg className="on" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" />
-            <path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth="1.6" fill="none" />
-          </svg>
-        </button>
-        <a className="tz-cta" href="#teaser" data-track="ver_teaser">
-          <PlayTri /> {t.teaser}
-        </a>
-      </div>
+      </section>
 
       {/* 3. POEMA */}
       <section className="poem" id="poema">

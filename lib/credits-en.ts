@@ -18,7 +18,6 @@ export const ROLE_EN: Record<string, string> = {
   'Música altar': 'Music, altar',
   'Sonido de campo y foley': 'Field sound and foley',
   'Producción de campo': 'Field producer',
-  'Asistente de producción': 'Production assistant',
   'Técnicos altar': 'Altar crew',
   Iluminación: 'Lighting',
   'Foto fija': 'Stills photographer',

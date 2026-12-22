@@ -45,10 +45,16 @@ export default function HomeFx() {
     /* ---------- Teaser que crece ---------- */
     const tz = $<HTMLElement>('.tz');
     const stick = $<HTMLElement>('.tz-stick');
+    const mini = $<HTMLAnchorElement>('.tz-mini');
+    // Pantallas táctiles o angostas: el teaser queda quieto en su sección. Un marco fijo recalculado con cada
+    // scroll llega tarde al dedo y tiembla. Mismo criterio que la media query "Teaser fijo" de home.css.
+    const flowMq = matchMedia('(max-width: 900px), (pointer: coarse)');
+    let wasFlow = false;
     const slot = $<HTMLElement>('.tz-slot');
     const frame = $<HTMLElement>('.tz-frame');
     const vid = frame.querySelector('video')!;
     const snd = frame.querySelector<HTMLButtonElement>('.tz-sound')!;
+    const full = frame.querySelector<HTMLButtonElement>('.tz-full')!;
     const cta = frame.querySelector<HTMLAnchorElement>('.tz-cta')!;
     // Cuenta regresiva: el rótulo "30 s" muestra los segundos que faltan mientras el teaser avanza
     const left = frame.querySelector<HTMLElement>('.tz-label > span')!;
@@ -69,39 +75,29 @@ export default function HomeFx() {
       frame.classList.add('is-still');
     }
 
-    // Volumen con fundido. En iOS `volume` es de solo lectura: ahí el fundido va por Web Audio (GainNode).
-    let gain: GainNode | null = null;
+    // Volumen con fundido. En iOS `volume` es de solo lectura: ahí el sonido se prende y se apaga sin fundido.
     let level = 0;
-    const iosVolume = (() => {
+    const fixedVolume = (() => {
       const prev = vid.volume;
       vid.volume = 0.5;
-      const ro = vid.volume === prev && prev !== 0.5;
+      const ro = vid.volume !== 0.5;
       vid.volume = prev;
       return ro;
     })();
     const setVol = (v: number) => {
       level = v;
-      if (iosVolume) {
-        if (!gain) {
-          try {
-            const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-            const ctx = new Ctx();
-            const src = ctx.createMediaElementSource(vid);
-            gain = ctx.createGain();
-            src.connect(gain).connect(ctx.destination);
-          } catch {
-            return;
-          }
-        }
-        gain.gain.value = v;
-        if (gain.context.state === 'suspended') (gain.context as AudioContext).resume().catch(() => {});
-      } else vid.volume = v;
+      if (!fixedVolume) vid.volume = v;
     };
     let fadeTimer = 0;
     const stopFade = () => window.clearInterval(fadeTimer);
     // Con temporizador y no con requestAnimationFrame, para que termine aunque la pestaña quede en segundo plano
     const fadeTo = (target: number, ms: number, done?: () => void) => {
       stopFade();
+      if (fixedVolume) {
+        setVol(target);
+        done?.();
+        return;
+      }
       const from = level;
       const t0 = performance.now();
       fadeTimer = window.setInterval(() => {
@@ -114,6 +110,7 @@ export default function HomeFx() {
       }, 30);
     };
     let userMuted = false;
+    let wantSound = false; // la persona prendió el sonido a propósito
     let playing = false;
     const setMuted = (m: boolean) => {
       vid.muted = m;
@@ -129,7 +126,8 @@ export default function HomeFx() {
     const start = () => {
       stopFade();
       const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
-      if (!userMuted && ua?.hasBeenActive) soundIn();
+      // En táctil arranca siempre en silencio: el sonido se prende con el botón o al agrandar
+      if (!userMuted && ua?.hasBeenActive && (wantSound || !flowMq.matches)) soundIn();
       else setMuted(true);
       vid.play().catch(() => {
         stopFade();
@@ -159,7 +157,28 @@ export default function HomeFx() {
       nav.classList.toggle('on-light', !big && !dark);
     };
 
+    let inFull = false;
     const grow = () => {
+      if (inFull) return; // a pantalla completa manda el reproductor del navegador
+      if (flowMq.matches) {
+        if (!wasFlow) {
+          wasFlow = true;
+          frame.removeAttribute('style');
+          frame.style.setProperty('--p', '1');
+          frame.classList.add('is-big');
+        }
+        const r = vid.getBoundingClientRect();
+        const seen = (Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)) / Math.max(1, r.height);
+        // Dos umbrales, para que no arranque y pare en el borde
+        const go = !still && scrollY > 4 && seen > (playing ? 0.15 : 0.5);
+        if (go !== playing) {
+          playing = go;
+          if (go) start();
+          else stop();
+        }
+        return;
+      }
+      wasFlow = false;
       const vw = docEl.clientWidth;
       const vh = innerHeight;
       const s = slot.getBoundingClientRect();
@@ -188,7 +207,7 @@ export default function HomeFx() {
       }
     };
     const unlock = (e: Event) => {
-      if (snd.contains(e.target as Node) || userMuted || !vid.muted || !playing) return;
+      if (flowMq.matches || frame.querySelector('.tz-btns')!.contains(e.target as Node) || userMuted || !vid.muted || !playing) return;
       soundIn();
     };
     (['pointerdown', 'keydown', 'touchend'] as const).forEach((t) => on(t, unlock, { passive: true }));
@@ -197,15 +216,18 @@ export default function HomeFx() {
       smoothTo(tz.getBoundingClientRect().top + scrollY, 1.4);
     };
     cta.addEventListener('click', toTeaser);
+    mini.addEventListener('click', toTeaser);
     const cue = $<HTMLAnchorElement>('.cue');
     cue.addEventListener('click', toTeaser);
     const onSnd = () => {
       if (userMuted || vid.muted) {
         userMuted = false;
+        wantSound = true;
         soundIn();
         if (vid.paused) vid.play().catch(() => {});
       } else {
         userMuted = true;
+        wantSound = false;
         snd.setAttribute('aria-pressed', 'false');
         fadeTo(0, FADE_OUT, () => {
           vid.muted = true;
@@ -213,6 +235,72 @@ export default function HomeFx() {
       }
     };
     snd.addEventListener('click', onSnd);
+
+    // Agrandar: pantalla completa con los controles del navegador y con sonido (el toque lo permite)
+    type IosVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+    const enterFull = () => {
+      const v = vid as IosVideo;
+      stopFade();
+      const opened = () => {
+        inFull = true;
+        vid.controls = true;
+        userMuted = false;
+        setVol(1);
+        setMuted(false);
+        vid.play().catch(() => {});
+      };
+      if (vid.requestFullscreen) {
+        opened();
+        vid.requestFullscreen()
+          .then(() => {
+            // En Android gira solo a horizontal; donde no se puede, no pasa nada
+            const o = screen.orientation as ScreenOrientation & { lock?: (t: string) => Promise<void> };
+            if (flowMq.matches) o?.lock?.('landscape').catch(() => {});
+          })
+          .catch(leftFull);
+      } else if (v.webkitEnterFullscreen) {
+        opened();
+        try {
+          v.webkitEnterFullscreen();
+        } catch {
+          leftFull(); // iPhone: todavía no cargó los datos del video
+        }
+      }
+    };
+    const leftFull = () => {
+      if (!inFull) return;
+      inFull = false;
+      vid.controls = still;
+      userMuted = vid.muted;
+      wantSound = !vid.muted;
+      level = fixedVolume ? 1 : vid.volume;
+      snd.setAttribute('aria-pressed', String(!vid.muted));
+      // Al salir (y girar el teléfono) la página puede quedar corrida: se vuelve al teaser
+      window.setTimeout(() => {
+        const r = frame.getBoundingClientRect();
+        if (flowMq.matches && (r.bottom < 80 || r.top > innerHeight - 80)) frame.scrollIntoView({ block: 'center' });
+        playing = !still;
+        if (playing && vid.paused) vid.play().catch(() => {});
+        sizeReel();
+      }, 350);
+    };
+    const onFsChange = () => {
+      if (!document.fullscreenElement) leftFull();
+    };
+    const tapVideo = () => {
+      if (flowMq.matches && !still && !inFull) enterFull();
+    };
+    full.addEventListener('click', enterFull);
+    vid.addEventListener('click', tapVideo);
+    vid.addEventListener('webkitendfullscreen', leftFull);
+    document.addEventListener('fullscreenchange', onFsChange);
+    offs.push(() => {
+      mini.removeEventListener('click', toTeaser);
+      full.removeEventListener('click', enterFull);
+      vid.removeEventListener('click', tapVideo);
+      vid.removeEventListener('webkitendfullscreen', leftFull);
+      document.removeEventListener('fullscreenchange', onFsChange);
+    });
 
     /* ---------- Fotogramas anclados ---------- */
     const reel = $<HTMLElement>('.reel-pin');

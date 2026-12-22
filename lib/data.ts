@@ -100,7 +100,6 @@ export const CREDITS: [string, string][] = [
   ['Música altar', 'Leandro Yahni'],
   ['Sonido de campo y foley', 'Héctor Borges'],
   ['Producción de campo', 'Judith Aguirre'],
-  ['Asistente de producción', 'Héctor Borges'],
   ['Técnicos altar', 'July Weirich, Mica Chávez, Judith Aguirre, Roberto Rivas Meza, Alejandro Krawczuk'],
   ['Iluminación', 'Alejandro Krawczuk, Martin Hut'],
   ['Foto fija', 'Gastón López'],
@@ -111,7 +110,7 @@ export const CREDITS: [string, string][] = [
 ];
 
 export const THANKS =
-  'Familia Antar por el Kurusú Jegua · FAyD UNaM · Museo del Barro, Asunción PY · Murga del Monte · Poéticas Ensayísticas Decoloniales · Mariano Sardón · Laura Zapalowski · Valeria Darnet · Paula Carlson · Lorena Guaimas · Valeria Anzuate · Marga Cubino · Santi Orti · Yésica Nuñez · Andrea Dulko · Nori Pedrozo · Tam Hassenruc';
+  'Familia Antar por el Kurusú Jegua · FAyD UNaM · Museo del Barro, Asunción PY · Murga del Monte · Poéticas Ensayísticas Decoloniales · Taller de Investigación y Desarrollo de Arte · Mariano Sardón · Laura Zapalowski · Valeria Darnet · Paula Carlson · Lorena Guaimas · Valeria Anzuate · Marga Cubino · Santi Orti · Yésica Nuñez · Andrea Dulko · Nori Pedrozo · Tam Hassenruc';
 
 export const SUPPORT_ES = 'Gobierno de Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)';
 export const SUPPORT_EN = 'Government of Misiones · Instituto de Artes Audiovisuales de Misiones (IAAviM)';
