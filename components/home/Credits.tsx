@@ -1,4 +1,5 @@
 import Faq from '@/components/home/Faq';
+import MadeBy from '@/components/layout/MadeBy';
 import Logo from '@/components/ui/Logo';
 import Rows from '@/components/ui/Rows';
 import Support from '@/components/ui/Support';
@@ -65,6 +66,7 @@ export default function Credits({ lang }: { lang: Lang }) {
         <div className="close">
           <Support lang={lang} />
         </div>
+        <MadeBy lang={lang} />
       </div>
     </section>
   );

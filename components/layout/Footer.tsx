@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import MadeBy from '@/components/layout/MadeBy';
 import Logo from '@/components/ui/Logo';
 import Support from '@/components/ui/Support';
 import { UI } from '@/lib/content/ui';
@@ -18,6 +19,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         <span>{UI[lang].madeIn}</span>
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
       </p>
+      <MadeBy lang={lang} />
     </footer>
   );
 }

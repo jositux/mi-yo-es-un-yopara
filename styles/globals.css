@@ -218,6 +218,13 @@ button { font: inherit; color: inherit; }
 .sfoot-meta a { color: var(--papel); transition: color .2s; }
 .sfoot-meta a:hover { color: var(--chipa); }
 
+/* Firma del estudio: última línea, más discreta que los apoyos */
+.made-by { margin: clamp(40px, 4vw, 64px) 0 0; display: flex; justify-content: center; align-items: center; gap: 12px; font: 400 13px/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: rgba(239,230,216,.6); }
+.made-by a { display: block; padding: 8px 0; color: rgba(239,230,216,.8); transition: color .2s; }
+.made-by a:hover { color: var(--chipa); }
+/* El margen negativo compensa la antena del logo: centra el texto con la caja */
+.made-by svg { display: block; width: auto; height: 26px; margin-top: -5px; }
+
 /* ---------- Lightbox ---------- */
 .lb { position: fixed; inset: 0; z-index: 1000; overflow: hidden; display: grid; grid-template-rows: 1fr auto; place-items: center; padding: 70px var(--pad) 28px; background: rgb(30 19 13 / .96); color: var(--papel); opacity: 0; visibility: hidden; transition: opacity .45s var(--ease), visibility 0s .45s; }
 .lb.is-open { opacity: 1; visibility: visible; transition: opacity .45s var(--ease); }

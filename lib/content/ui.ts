@@ -9,6 +9,7 @@ export const UI: Record<Lang, {
   press: string;
   faq: string;
   madeIn: string;
+  developedBy: string;
   langs: string;
 }> = {
   es: {
@@ -19,6 +20,7 @@ export const UI: Record<Lang, {
     press: 'Prensa',
     faq: 'Preguntas frecuentes',
     madeIn: 'Hecho en Oberá, Misiones, Argentina',
+    developedBy: 'Desarrollado por',
     langs: 'Idioma',
   },
   en: {
@@ -29,6 +31,7 @@ export const UI: Record<Lang, {
     press: 'Press',
     faq: 'FAQ',
     madeIn: 'Made in Oberá, Misiones, Argentina',
+    developedBy: 'Developed by',
     langs: 'Language',
   },
 };
