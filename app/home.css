@@ -208,7 +208,13 @@
   .tz-label, .tz-btns { position: static; opacity: 1; }
   .tz-label { padding-left: var(--pad); }
   .tz-btns { padding-right: var(--pad); }
-  .tz-full { width: auto; padding: 0 18px 0 16px; display: flex; align-items: center; gap: 9px; }
-  .tz-full span { display: inline; font: 700 14px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; }
+  /* Botones discretos; el ::after agranda la zona que se toca */
+  .tz-btns { gap: 8px; }
+  .tz-sound, .tz-full { position: relative; width: 38px; height: 38px; border-color: rgba(239,230,216,.35); }
+  .tz-sound::after, .tz-full::after { content: ''; position: absolute; inset: -5px -4px; }
+  .tz-sound svg { width: 16px; height: 16px; }
+  .tz-full svg { width: 12px; height: 12px; }
+  .tz-full { width: auto; padding: 0 13px 0 12px; display: flex; align-items: center; gap: 7px; }
+  .tz-full span { display: inline; font: 400 12px/1 var(--sans); text-transform: uppercase; letter-spacing: .05em; }
 }
-@media (max-width: 340px) { .tz-full { width: 52px; padding: 0; justify-content: center; } .tz-full span { display: none; } }
+@media (max-width: 340px) { .tz-full { width: 38px; padding: 0; justify-content: center; } .tz-full span { display: none; } }
