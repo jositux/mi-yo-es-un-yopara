@@ -10,7 +10,7 @@ const ES: Faq[] = [
   },
   {
     q: '¿Qué significa yopará?',
-    a: 'Jopará quiere decir “mezcla” en guaraní y se pronuncia yopará. Así se llama al habla cotidiana que combina guaraní y español en Paraguay, y que muchos consideran su tercera lengua: nació del contacto entre ambos idiomas hace más de dos siglos. Paraguay tiene al guaraní y al español como lenguas oficiales, y según la Encuesta Permanente de Hogares 2022, alrededor de un tercio de la población mezcla los dos en casa. La mezcla cruza también a Misiones y a la Triple Frontera, donde se suma el portugués. En la película, el yopará es la metáfora de una identidad mestiza hecha de lenguas, objetos y memorias.',
+    a: 'Yopará viene de jopará, que en guaraní quiere decir “mezcla”. Es el habla viva de la Triple Frontera, donde el guaraní, el español, el portugués y otras lenguas se cruzan en una misma frase. En Paraguay la palabra nombra sobre todo al encuentro del guaraní y el español, que muchos consideran la tercera lengua del país: tiene más de dos siglos y, según la Encuesta Permanente de Hogares 2022, alrededor de un tercio de la población mezcla los dos idiomas en casa. En la película, el yopará es la metáfora de una identidad mestiza hecha de lenguas, objetos y memorias.',
   },
   {
     q: '¿De qué trata la película?',
@@ -65,7 +65,7 @@ const EN: Faq[] = [
   },
   {
     q: 'What does yopará mean?',
-    a: 'Jopará means “mixture” in Guaraní and is pronounced yopará. It names the everyday speech that blends Guaraní and Spanish in Paraguay, often called the country’s third language, which grew out of contact between the two over more than two centuries. Guaraní and Spanish are both official languages of Paraguay, and according to the 2022 Permanent Household Survey about a third of the population mixes them at home. The blend also reaches Misiones and the Triple Frontier, where Portuguese joins in. In the film, yopará is a metaphor for a mixed identity made of languages, objects and memories.',
+    a: 'Yopará comes from jopará, the Guaraní word for “mixture”. It is the living speech of the Triple Frontier, where Guaraní, Spanish, Portuguese and other languages cross within a single sentence. In Paraguay the word refers above all to the meeting of Guaraní and Spanish, often called the country’s third language: it goes back more than two centuries and, according to the 2022 Permanent Household Survey, about a third of the population mixes the two at home. In the film, yopará is a metaphor for a mixed identity made of languages, objects and memories.',
   },
   {
     q: 'What is the film about?',

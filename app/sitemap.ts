@@ -5,7 +5,7 @@ import { alternates } from '@/lib/seo/metadata';
 import { POSTER_H, POSTER_V, SITE_URL, TEASER_MP4, TEASER_POSTER } from '@/lib/site';
 
 /** Fecha del último cambio de contenido. Actualizarla al cambiar textos: Google ignora fechas que cambian solas. */
-const UPDATED = '2026-12-21';
+const UPDATED = '2026-12-22';
 const PRIORITY: Record<PageKey, number> = { home: 1, press: 0.9, sponsors: 0.7 };
 const abs = (path: string) => SITE_URL + path;
 

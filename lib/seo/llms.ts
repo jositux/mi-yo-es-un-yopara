@@ -15,9 +15,9 @@ export const llms = () => `# Mi yo es un yopará
 >
 > An audiovisual essay (14:44 min) directed by Josi Guaimas, based on the poem of the same name by Paraguayan writer Cristino Bogado. It combines animation and live action. Made in Oberá, Misiones, Argentina (2026). Premiere: May 2027; international festivals 2027–2028. Supported by the Instituto de Artes Audiovisuales de Misiones (IAAviM) and the Government of Misiones.
 
-"Yopará" (o "jopará") es la mezcla cotidiana de guaraní y español hablada en Paraguay y en la Triple Frontera; en la película es la metáfora de una identidad mestiza. Idiomas de la obra: guaraní, español, portugués y otras lenguas.
+"Yopará" (o "jopará") es la mezcla cotidiana de guaraní, español, portugués y otras lenguas que se habla en la Triple Frontera (en Paraguay nombra sobre todo al cruce de guaraní y español); en la película es la metáfora de una identidad mestiza. Idiomas de la obra: guaraní, español, portugués y otras lenguas.
 
-"Yopará" (or "jopará") is the everyday blend of Guaraní and Spanish spoken in Paraguay and the Triple Frontier; in the film it stands for a mixed identity. Languages in the film: Guaraní, Spanish, Portuguese and other languages.
+"Yopará" (or "jopará") is the everyday blend of Guaraní, Spanish, Portuguese and other languages spoken in the Triple Frontier (in Paraguay it refers above all to the mix of Guaraní and Spanish); in the film it stands for a mixed identity. Languages in the film: Guaraní, Spanish, Portuguese and other languages.
 
 ## Español
 

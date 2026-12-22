@@ -14,8 +14,8 @@ export const PRESS = {
     synH: 'Un yo hecho de lenguas mezcladas',
     synLead: (
       <>
-        El yopará, la mezcla cotidiana de guaraní y español, es la metáfora de un yo mestizo y fragmentado, atravesado
-        por las lenguas, los objetos y las memorias de la Triple Frontera. <em>Mi yo es un yopará</em> es un
+        El yopará, la mezcla cotidiana de guaraní, español, portugués y otras lenguas, es la metáfora de un yo mestizo y
+        fragmentado, atravesado por las voces, los objetos y las memorias de la Triple Frontera. <em>Mi yo es un yopará</em> es un
         cortometraje experimental que cruza animación e imagen real para convertir ese poema en paisaje.
       </>
     ),
@@ -91,8 +91,8 @@ export const PRESS = {
     synH: 'A self made of blended languages',
     synLead: (
       <>
-        Yopará, the everyday blend of Guaraní and Spanish, is the metaphor for a mixed and fragmented self, shaped by
-        the languages, objects and memories of the Triple Frontier. <em>Mi yo es un yopará</em> is an experimental
+        Yopará, the everyday blend of Guaraní, Spanish, Portuguese and other languages, is the metaphor for a mixed and
+        fragmented self, shaped by the voices, objects and memories of the Triple Frontier. <em>Mi yo es un yopará</em> is an experimental
         short film that combines animation and live action to turn that poem into landscape.
       </>
     ),
