@@ -185,7 +185,8 @@
   .reel-pin { --gap: 12px; --w: min(calc(100vw - 2 * var(--pad) - 24px), calc((100svh - 330px) * 4 / 3)); }
   .credits .lead { grid-template-columns: 1fr; gap: 28px; }
   .credits .rows > div { grid-template-columns: 1fr; gap: 4px; }
-  .credits .thanks ul { columns: 1; }
+  .credits .thanks ul { columns: 1; line-height: 1.45; }
+  .credits .thanks li { display: inline; }
   .ficha { grid-template-columns: 1fr; }
   .credits .close { flex-direction: column; align-items: center; }
   .credits .support { flex-direction: column; }

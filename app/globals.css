@@ -329,3 +329,10 @@ html.is-leaving .page { opacity: 0; }
   .fx .rv.in, .fx .stg.in > * { transform: none; }
   .fx .w > span { transition-duration: .8s; transition-delay: calc(var(--i, 0) * 30ms); }
 }
+
+/* Agradecimientos: en celular los nombres van corridos, separados por comas */
+.sep-m { display: none; }
+@media (max-width: 600px) {
+  .sep-d { display: none; }
+  .sep-m { display: inline; }
+}

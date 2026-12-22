@@ -304,8 +304,11 @@ export default function HomePage({ lang = 'es' }: { lang?: Lang }) {
           <div className="thanks">
             <Mask as="h3">{t.thanks}</Mask>
             <ul className="stg">
-              {THANKS.split(' · ').map((n) => (
-                <li key={n}>{lang === 'en' ? thanksEn(n) : n}</li>
+              {THANKS.split(' · ').map((n, i, all) => (
+                <li key={n}>
+                  {lang === 'en' ? thanksEn(n) : n}
+                  {i < all.length - 1 && <span className="sep-m">, </span>}
+                </li>
               ))}
             </ul>
           </div>

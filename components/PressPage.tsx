@@ -307,7 +307,19 @@ export default function PressPage({ lang = 'es' }: { lang?: Lang }) {
               ))}
             </dl>
             <h3 className="rv">{t.thanksH}</h3>
-            <p className="thanks rv">{thanks}</p>
+            <p className="thanks rv">
+              {thanks.split(' · ').map((n, i, all) => (
+                <span key={n}>
+                  {n}
+                  {i < all.length - 1 && (
+                    <>
+                      <span className="sep-d"> · </span>
+                      <span className="sep-m">, </span>
+                    </>
+                  )}
+                </span>
+              ))}
+            </p>
             <h3 className="rv">{t.supportH}</h3>
             <p className="rv">{t.supportList}</p>
             <p className="note rv made">{t.made}</p>
